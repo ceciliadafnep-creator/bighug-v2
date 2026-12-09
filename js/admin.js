@@ -1,5 +1,5 @@
 /* Painel Administrativo BigHug CEGs (Soft Kawaii + Minimal Cute)
- * - Autenticação 100% validada no backend (Google Apps Script)
+ * - Autenticação individual (usuário + senha SHA-256) validada no Hub (Internacionais)
  * - Tokens temporários salvos apenas em sessionStorage (nunca salva senha)
  */
 const AdminPanel = (() => {
@@ -73,14 +73,14 @@ const AdminPanel = (() => {
 
   async function fazerLogin(evt) {
     if (evt) evt.preventDefault();
-    const nome = (document.getElementById("adminLoginNome")?.value || "").trim() || "Admin";
+    const usuario = (document.getElementById("adminLoginNome")?.value || "").trim();
     const password = document.getElementById("adminLoginPass")?.value || "";
     const btn = document.getElementById("btnAdminEntrar");
     const errEl = document.getElementById("adminLoginErro");
 
-    if (!password) {
+    if (!usuario || !password) {
       SoundFX.play("error");
-      acionarShake(document.getElementById("adminLoginPass"));
+      acionarShake(document.querySelector("#modalAdminLogin .modal-panel"));
       return;
     }
 
@@ -91,22 +91,19 @@ const AdminPanel = (() => {
     }
 
     try {
-      const [resInter, resNac] = await Promise.all([
-        postApi(API_URL_INTER, { action: "adminLogin", password, adminName: nome }),
-        postApi(API_URL_NACIONAL, { action: "adminLogin", password, adminName: nome })
-      ]);
+      const resInter = await postApi(API_URL_INTER, { action: "adminLogin", usuario, password });
 
-      if (!resInter.sucesso || !resNac.sucesso) {
-        throw new Error(resInter.erro || resNac.erro || "Senha incorreta.");
+      if (!resInter.sucesso) {
+        throw new Error(resInter.erro || "Usuário ou senha incorretos.");
       }
 
       sessionStorage.setItem(KEY_TOK_INTER, resInter.token);
-      sessionStorage.setItem(KEY_TOK_NAC, resNac.token);
-      sessionStorage.setItem(KEY_ADMIN_NAME, resInter.admin || nome);
+      sessionStorage.setItem(KEY_TOK_NAC, resInter.token);
+      sessionStorage.setItem(KEY_ADMIN_NAME, resInter.admin || usuario);
 
       SoundFX.play("success");
       fecharModalSuave("modalAdminLogin");
-      mostrarToast(`Bem-vinda, ${resInter.admin || nome}!`, "sucesso");
+      mostrarToast(`Bem-vinda, ${resInter.admin || usuario}!`, "sucesso");
       setTimeout(() => mostrarTelaPainel(), 240);
     } catch (err) {
       SoundFX.play("error");
@@ -181,7 +178,7 @@ const AdminPanel = (() => {
     if (!silencioso) SoundFX.play("filter");
     abaAtual = aba;
 
-    const abas = ["comprovantes", "fotos", "feedbacks", "equipe", "repasses", "logs"];
+    const abas = ["comprovantes", "fotos", "feedbacks", "equipe", "repasses", "logs", "acessos"];
     abas.forEach(a => {
       const btn = document.getElementById(`adm-tab-${a}`);
       const sec = document.getElementById(`adm-sec-${a}`);
@@ -199,6 +196,7 @@ const AdminPanel = (() => {
     else if (aba === "feedbacks") carregarFeedbacksAdmin();
     else if (aba === "equipe") carregarEquipeAdmin();
     else if (aba === "logs") carregarLogsAdmin();
+    else if (aba === "acessos") carregarUsuariosAdmin();
   }
 
   /* ==========================================
@@ -309,7 +307,6 @@ const AdminPanel = (() => {
 
           for (const it of comp.itens) {
             if (!it.ceg || !it.parcela) continue;
-            // Tenta primeiro nas Nacionais, depois nas Internacionais
             const rNac = await postApi(API_URL_NACIONAL, {
               action: "adminMarcarPagamento",
               token: getTokenNac(),
@@ -802,12 +799,90 @@ const AdminPanel = (() => {
     }
   }
 
+  /* ==========================================
+     6. ACESSOS / STAFF
+     ========================================== */
+  async function carregarUsuariosAdmin() {
+    const box = document.getElementById("admListaUsuarios");
+    if (!box) return;
+    box.innerHTML = `<div class="p-6 text-center text-xs text-soft-muted">Carregando acessos...</div>`;
+    try {
+      const res = await postApi(API_URL_INTER, { action: "adminListarUsuarios", token: getTokenInter() });
+      const lista = res.usuarios || [];
+      box.innerHTML = lista.map(u => `
+        <div class="bg-white rounded-2xl border border-soft-border px-4 py-3 flex items-center justify-between gap-3 shadow-card">
+          <div>
+            <p class="font-display text-sm font-semibold text-soft-ink">${u.nome} <span class="text-xs font-normal text-soft-faint">(@${u.usuario})</span></p>
+            <span class="text-[10px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-2 py-0.5 rounded-full">${u.cargo}</span>
+          </div>
+          <button type="button" onclick="AdminPanel.excluirUsuarioAdmin('${u.usuario}')" class="text-[11px] font-bold bg-soft-pink-soft text-soft-pink-deep px-3 py-1.5 rounded-xl cursor-pointer">Remover</button>
+        </div>`).join("");
+    } catch (err) {
+      box.innerHTML = `<div class="p-6 text-center text-xs font-bold text-soft-pink-deep">Erro: ${err.message}</div>`;
+    }
+  }
+
+  async function salvarUsuarioAdmin() {
+    const usuario = (document.getElementById("admUsrLogin").value || "").trim();
+    const nome = (document.getElementById("admUsrNome").value || "").trim();
+    const cargo = (document.getElementById("admUsrCargo").value || "").trim() || "Staff";
+    const senha = document.getElementById("admUsrSenha").value || "";
+    const btn = document.getElementById("btnAdmSalvarUsr");
+
+    if (!usuario) { mostrarToast("Informe o usuário.", "aviso"); return; }
+
+    btn.disabled = true;
+    btn.textContent = "Salvando...";
+    try {
+      const res = await postApi(API_URL_INTER, {
+        action: "adminSalvarUsuario",
+        token: getTokenInter(),
+        usuario, nome: nome || usuario, cargo, senha
+      });
+      if (!res.sucesso) throw new Error(res.erro);
+      document.getElementById("admUsrLogin").value = "";
+      document.getElementById("admUsrNome").value = "";
+      document.getElementById("admUsrCargo").value = "";
+      document.getElementById("admUsrSenha").value = "";
+      SoundFX.play("success");
+      mostrarToast("Acesso salvo com sucesso!", "sucesso");
+      carregarUsuariosAdmin();
+    } catch (err) {
+      SoundFX.play("error");
+      mostrarToast("Erro: " + err.message, "erro");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Salvar Acesso";
+    }
+  }
+
+  function excluirUsuarioAdmin(usuario) {
+    pedirConfirmacao({
+      titulo: "Remover acesso?",
+      mensagem: `O usuário "${usuario}" não poderá mais entrar no Painel Administrativo.`,
+      textoBotao: "Remover acesso",
+      perigoso: true,
+      onConfirm: async () => {
+        try {
+          const res = await postApi(API_URL_INTER, { action: "adminExcluirUsuario", token: getTokenInter(), usuario });
+          if (!res.sucesso) throw new Error(res.erro);
+          SoundFX.play("click");
+          mostrarToast("Acesso removido.", "aviso");
+          carregarUsuariosAdmin();
+        } catch (err) {
+          mostrarToast("Erro: " + err.message, "erro");
+        }
+      }
+    });
+  }
+
   return {
     abrir, fazerLogin, sair, trocarAba, executarConfirmacao,
     carregarComprovantes, visualizarComprovante, aprovarComprovante, rejeitarComprovante,
     inicializarAbaFotos, carregarFotosCegAdmin, enviarFotoCeg, renomearFotoCeg, excluirFotoCeg,
     carregarFeedbacksAdmin, adicionarFeedback, editarFeedback, excluirFeedback,
     carregarEquipeAdmin, prepararEdicaoMembro, limparFormMembro, salvarMembroEquipe, moverMembro, excluirMembro,
-    carregarLogsAdmin
+    carregarLogsAdmin,
+    carregarUsuariosAdmin, salvarUsuarioAdmin, excluirUsuarioAdmin
   };
 })();
