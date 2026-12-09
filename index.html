@@ -75,7 +75,7 @@
   <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-6 z-[95] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
   <!-- ========================================================= -->
-  <!-- BARRA SUPERIOR: MARCA + ASSINATURA + CONTROLE DE SOM      -->
+  <!-- BARRA SUPERIOR: MARCA + CONTROLE DE SOM                   -->
   <!-- ========================================================= -->
   <nav class="anim-nav sticky top-0 z-30 bg-soft-bg/85 backdrop-blur-md border-b border-soft-border/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2.5">
@@ -109,23 +109,6 @@
           <span id="iconToggleSom" class="inline-flex"></span>
           <span id="labelToggleSom" class="hidden sm:inline">Sons</span>
         </button>
-
-        <!-- Assinatura Oficial da Criadora no Cabeçalho -->
-        <a
-          href="https://instagram.com/fbcrisimhere"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-ripple
-          onclick="SoundFX.play('click')"
-          class="btn-interactive btn-sheen group inline-flex items-center gap-1.5 text-xs font-bold text-soft-pink-deep bg-gradient-to-r from-soft-pink-soft via-white to-soft-lilac-soft hover:border-soft-pink px-3.5 py-1.5 rounded-full border border-soft-pink-border shadow-2xs shrink-0">
-          <svg class="w-3.5 h-3.5 icon-nudge shrink-0" viewBox="0 0 24 24" fill="none">
-            <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.6"/>
-            <circle cx="12" cy="12" r="3.8" fill="#FFFFFF" stroke="#7A4E63" stroke-width="1.6"/>
-            <circle cx="16.8" cy="7.3" r="1.1" fill="#7A4E63"/>
-          </svg>
-          <span class="hidden sm:inline text-soft-muted font-semibold">Criado por</span>
-          <span>@fbcrisimhere</span>
-        </a>
       </div>
     </div>
   </nav>
@@ -197,8 +180,8 @@
       </div>
     </header>
 
-    <!-- ESTADO INICIAL: 3 CARDS + ASSINATURA DELICADA -->
-    <section id="estadoInicial" class="section-fade space-y-5">
+    <!-- ESTADO INICIAL: 3 CARDS -->
+    <section id="estadoInicial" class="section-fade">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="welcome-card-anim group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover hover:-translate-y-1 transition-all duration-200" style="--delay: 420ms;">
           <div class="w-11 h-11 rounded-2xl bg-soft-blue-soft border border-soft-blue-border flex items-center justify-center shrink-0 icon-nudge">
@@ -242,28 +225,6 @@
             <p class="text-xs text-soft-muted mt-1 leading-relaxed">Saiba quando seus itens chegam na GOM e solicite envio em um clique.</p>
           </div>
         </div>
-      </div>
-
-      <!-- Selo Oficial da Criadora na Tela Inicial -->
-      <div class="welcome-card-anim flex justify-center" style="--delay: 680ms;">
-        <a
-          href="https://instagram.com/fbcrisimhere"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-ripple
-          onclick="SoundFX.play('click')"
-          class="btn-interactive group inline-flex items-center gap-2.5 bg-white/90 hover:bg-soft-pink-soft/80 border border-soft-pink-border hover:border-soft-pink px-4 py-2 rounded-full shadow-card text-xs">
-          <span class="w-6 h-6 rounded-full bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center shrink-0 icon-nudge">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
-              <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.6"/>
-              <circle cx="12" cy="12" r="3.8" fill="#FFFFFF" stroke="#7A4E63" stroke-width="1.6"/>
-              <circle cx="16.8" cy="7.3" r="1.1" fill="#7A4E63"/>
-            </svg>
-          </span>
-          <span class="text-soft-muted font-semibold">Portal oficial criado e mantido por</span>
-          <strong class="text-soft-pink-deep font-extrabold">@fbcrisimhere</strong>
-          <svg class="w-3.5 h-3.5 text-soft-pink transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
       </div>
     </section>
 
@@ -495,7 +456,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- RODAPÉ COM ASSINATURA OFICIAL                             -->
+  <!-- RODAPÉ COM ASSINATURA OFICIAL (INSTAGRAM)                 -->
   <!-- ========================================================= -->
   <footer class="mt-auto border-t border-soft-border/70 bg-white/60 backdrop-blur-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-soft-muted">
@@ -511,13 +472,13 @@
         rel="noopener noreferrer"
         data-ripple
         onclick="SoundFX.play('click')"
-        class="btn-interactive group inline-flex items-center gap-2 bg-soft-pink-soft/80 hover:bg-soft-pink-soft border border-soft-pink-border px-3.5 py-1.5 rounded-full transition-colors">
-        <svg class="w-3.5 h-3.5 icon-nudge shrink-0" viewBox="0 0 24 24" fill="none">
-          <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.6"/>
-          <circle cx="12" cy="12" r="3.8" fill="#FFFFFF" stroke="#7A4E63" stroke-width="1.6"/>
-          <circle cx="16.8" cy="7.3" r="1.1" fill="#7A4E63"/>
+        class="btn-interactive group inline-flex items-center gap-2 bg-soft-pink-soft/80 hover:bg-soft-pink-soft border border-soft-pink-border hover:border-soft-pink px-3.5 py-1.5 rounded-full transition-colors">
+        <svg class="w-4 h-4 text-soft-pink-deep icon-nudge shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
         </svg>
-        <span class="font-semibold text-soft-muted">Criado com carinho por</span>
+        <span class="font-semibold text-soft-muted">Criado por</span>
         <strong class="font-extrabold text-soft-pink-deep">@fbcrisimhere</strong>
       </a>
     </div>
@@ -965,7 +926,7 @@
     </div>
   </div>
 
-  <!-- Scripts Modulares (Caminhos relativos compatíveis com GitHub Pages) -->
+  <!-- Scripts Modulares -->
   <script src="./js/config.js" defer></script>
   <script src="./js/sounds.js" defer></script>
   <script src="./js/ui.js" defer></script>
