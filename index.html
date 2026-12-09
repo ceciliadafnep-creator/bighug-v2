@@ -10,43 +10,58 @@
       theme: {
         extend: {
           colors: {
-            kawaii: {
-              cream: '#FFF9F6',
+            soft: {
+              bg: '#FFFBF9',
               paper: '#FFFFFF',
-              ink: '#4A2E3D',
-              muted: '#826475',
-              faint: '#B094A4',
-              // Paleta assinatura BigHug + complementares kawaii
-              pink: '#FFC4CF',
-              'pink-bright': '#FF85A8',
-              'pink-deep': '#D94B78',
-              'pink-soft': '#FFF1F6',
-              'pink-border': '#FAD2DF',
-              blue: '#CFE2F3',
-              'blue-bright': '#75B8EB',
-              'blue-deep': '#3B7DB5',
-              'blue-soft': '#EFF7FE',
-              'blue-border': '#C6E0F7',
-              yellow: '#FFF2CC',
-              'yellow-bright': '#F6B84C',
-              'yellow-deep': '#B37218',
+              blush: '#FFF6F9',
+              border: '#F1E2E8',
+              'border-hover': '#EBBFD0',
+              divider: '#F7ECF0',
+              ink: '#432D3A',
+              muted: '#7D6373',
+              faint: '#A991A0',
+              // Rosa pastel principal
+              pink: '#F27BA0',
+              'pink-hover': '#E5668E',
+              'pink-pastel': '#FFC4CF',
+              'pink-soft': '#FFF2F6',
+              'pink-border': '#F7D2DF',
+              'pink-deep': '#C94A74',
+              // Azul bebê complementar
+              blue: '#6BAEE3',
+              'blue-pastel': '#CFE2F3',
+              'blue-soft': '#F1F7FD',
+              'blue-border': '#D3E5F7',
+              'blue-deep': '#3F79AD',
+              // Lavanda complementar
+              lilac: '#9E7AE8',
+              'lilac-pastel': '#E6D8FF',
+              'lilac-soft': '#F6F2FF',
+              'lilac-border': '#E1D2FC',
+              'lilac-deep': '#6F4EC2',
+              // Amarelo manteiga (avisos / pendentes)
+              yellow: '#E6A73C',
+              'yellow-pastel': '#FFF2CC',
               'yellow-soft': '#FFFBF0',
-              'yellow-border': '#F7DF9E',
-              lilac: '#E5D4FF',
-              'lilac-bright': '#A782F2',
-              'lilac-deep': '#6F48C7',
-              'lilac-soft': '#F6F0FF',
-              'lilac-border': '#DCC8FC',
-              mint: '#C7F2DF',
-              'mint-bright': '#4EC79A',
-              'mint-deep': '#208762',
-              'mint-soft': '#EEFCF6',
-              'mint-border': '#BCEBD6'
+              'yellow-border': '#F6E2AE',
+              'yellow-deep': '#A96F1A',
+              // Verde menta (pagamentos concluídos)
+              mint: '#42BA8F',
+              'mint-pastel': '#CAF2E0',
+              'mint-soft': '#EFFBF6',
+              'mint-border': '#C8EAD9',
+              'mint-deep': '#21825F'
             }
           },
           fontFamily: {
             display: ['Fredoka', 'Nunito', 'sans-serif'],
-            sans: ['Nunito', 'Fredoka', 'sans-serif']
+            sans: ['Nunito', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'card': '0 2px 6px -2px rgba(96, 56, 77, 0.04), 0 10px 26px -14px rgba(155, 86, 118, 0.14)',
+            'card-hover': '0 6px 14px -4px rgba(96, 56, 77, 0.06), 0 18px 34px -14px rgba(229, 102, 142, 0.20)',
+            'soft-btn': '0 6px 18px -6px rgba(242, 123, 160, 0.45)',
+            'modal': '0 24px 60px -16px rgba(67, 45, 58, 0.24)'
           }
         }
       }
@@ -54,12 +69,11 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-      --ink: #4A2E3D;
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
     }
 
     html {
@@ -67,232 +81,85 @@
     }
 
     body {
-      font-family: 'Nunito', sans-serif;
-      background-color: #FFF9F6;
-      color: #4A2E3D;
+      font-family: 'Nunito', system-ui, sans-serif;
+      background-color: #FFFBF9;
+      color: #432D3A;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      /* Papel quadriculado delicado de papelaria coreana */
-      background-image:
-        linear-gradient(rgba(255, 196, 207, 0.22) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 196, 207, 0.22) 1px, transparent 1px);
-      background-size: 28px 28px;
-      background-position: center top;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Nuvens pastéis suaves atrás da folha quadriculada */
-    .pastel-sky {
+    /* Fundo suave e arejado, sem quadriculado carregado */
+    .soft-backdrop {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 8% 8%, rgba(255, 196, 207, 0.45) 0%, transparent 36%),
-        radial-gradient(circle at 92% 10%, rgba(207, 226, 243, 0.55) 0%, transparent 38%),
-        radial-gradient(circle at 88% 86%, rgba(229, 212, 255, 0.48) 0%, transparent 40%),
-        radial-gradient(circle at 12% 84%, rgba(255, 242, 204, 0.55) 0%, transparent 38%);
+        radial-gradient(ellipse 60% 42% at 12% 0%, rgba(255, 196, 207, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 38% at 90% 4%, rgba(207, 226, 243, 0.32) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 86% 92%, rgba(230, 216, 255, 0.26) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 35% at 10% 90%, rgba(255, 242, 204, 0.30) 0%, transparent 65%);
     }
 
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Botão plush 3D estilo app kawaii */
-    .btn-plush-pink {
-      background: linear-gradient(180deg, #FF99B7 0%, #FF78A0 100%);
-      border: 2px solid #E85E88;
-      box-shadow: 0 4px 0 #E85E88, 0 8px 18px -6px rgba(232, 94, 136, 0.45);
-      transition: transform 0.16s var(--ease-spring), box-shadow 0.16s ease, filter 0.16s ease;
-    }
-    .btn-plush-pink:hover:not(:disabled) {
-      filter: brightness(1.03);
-      transform: translateY(-1px);
-      box-shadow: 0 5px 0 #E85E88, 0 12px 22px -6px rgba(232, 94, 136, 0.52);
-    }
-    .btn-plush-pink:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #E85E88, 0 3px 8px -4px rgba(232, 94, 136, 0.4);
-    }
-
-    .btn-plush-cream {
-      background: #FFFFFF;
-      border: 2px solid #F4CDD9;
-      box-shadow: 0 3px 0 #F4CDD9;
-      transition: transform 0.16s var(--ease-spring), box-shadow 0.16s ease, background-color 0.16s ease;
-    }
-    .btn-plush-cream:hover:not(:disabled) {
-      background: #FFF4F8;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 0 #F0BDCE;
-    }
-    .btn-plush-cream:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #F0BDCE;
-    }
-
-    .btn-plush-lilac {
-      background: #F6F0FF;
-      border: 2px solid #D5BEFC;
-      box-shadow: 0 3px 0 #D5BEFC;
-      transition: transform 0.16s var(--ease-spring), box-shadow 0.16s ease, background-color 0.16s ease;
-    }
-    .btn-plush-lilac:hover:not(:disabled) {
-      background: #EFE4FF;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 0 #C5A6FA;
-    }
-    .btn-plush-lilac:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #C5A6FA;
-    }
-
-    .btn-plush-blue {
-      background: #EFF7FE;
-      border: 2px solid #BBD9F5;
-      box-shadow: 0 3px 0 #BBD9F5;
-      transition: transform 0.16s var(--ease-spring), box-shadow 0.16s ease, background-color 0.16s ease;
-    }
-    .btn-plush-blue:hover:not(:disabled) {
-      background: #E2F1FD;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 0 #A4CCF0;
-    }
-    .btn-plush-blue:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #A4CCF0;
-    }
-
-    /* Fita Washi Tape decorativa */
-    .washi-tape {
-      position: absolute;
-      height: 22px;
-      width: 84px;
-      opacity: 0.88;
-      pointer-events: none;
-      border-radius: 3px;
-      box-shadow: 0 2px 6px rgba(74, 46, 61, 0.08);
-    }
-    .washi-blue {
-      background: repeating-linear-gradient(
-        -45deg,
-        rgba(207, 226, 243, 0.92),
-        rgba(207, 226, 243, 0.92) 7px,
-        rgba(255, 255, 255, 0.72) 7px,
-        rgba(255, 255, 255, 0.72) 14px
-      );
-      border: 1px solid rgba(164, 204, 240, 0.7);
-    }
-    .washi-yellow {
-      background: repeating-linear-gradient(
-        45deg,
-        rgba(255, 242, 204, 0.95),
-        rgba(255, 242, 204, 0.95) 7px,
-        rgba(255, 255, 255, 0.72) 7px,
-        rgba(255, 255, 255, 0.72) 14px
-      );
-      border: 1px solid rgba(246, 217, 138, 0.75);
-    }
-    .washi-pink {
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 2px, transparent 2.5px) 0 0 / 10px 10px,
-                  rgba(255, 196, 207, 0.88);
-      border: 1px solid rgba(247, 166, 185, 0.65);
-    }
-
-    /* Borda estilo correio aéreo kawaii para o banner Na GOM */
-    .airmail-frame {
-      background:
-        linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-        repeating-linear-gradient(
-          -45deg,
-          #FF9AB6 0px, #FF9AB6 10px,
-          #FFFFFF 10px, #FFFFFF 16px,
-          #9BCBF4 16px, #9BCBF4 26px,
-          #FFFFFF 26px, #FFFFFF 32px
-        ) border-box;
-      border: 3px solid transparent;
-    }
-
-    /* Sombras fofas de papelaria */
-    .card-stationery {
-      box-shadow: 0 6px 0 rgba(247, 205, 219, 0.55), 0 14px 28px -14px rgba(154, 96, 125, 0.18);
-    }
-
-    .ceg-card {
-      box-shadow: 0 5px 0 rgba(246, 210, 223, 0.65), 0 12px 24px -14px rgba(154, 96, 125, 0.16);
-      transition: transform 0.26s var(--ease-spring), box-shadow 0.26s ease, border-color 0.22s ease;
-    }
-
-    .ceg-card:hover {
-      transform: translateY(-4px);
-      border-color: #F4A9C1;
-      box-shadow: 0 8px 0 rgba(247, 196, 214, 0.75), 0 20px 32px -14px rgba(217, 75, 120, 0.22);
-    }
-
-    .ceg-card.aberto {
-      border-color: #F29AB7;
-      box-shadow: 0 7px 0 rgba(247, 196, 214, 0.78), 0 20px 36px -14px rgba(217, 75, 120, 0.24);
-    }
-
-    /* Animações divertidas e suaves */
-    @keyframes floatCute {
-      0%, 100% { transform: translateY(0) rotate(-6deg); }
-      50% { transform: translateY(-5px) rotate(4deg); }
-    }
-    .float-cute {
-      animation: floatCute 3.8s ease-in-out infinite;
-    }
-
-    @keyframes floatCuteAlt {
-      0%, 100% { transform: translateY(0) rotate(8deg); }
-      50% { transform: translateY(-6px) rotate(-3deg); }
-    }
-    .float-cute-alt {
-      animation: floatCuteAlt 4.4s ease-in-out infinite;
-    }
-
-    @keyframes bowTilt {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(5deg); }
-    }
-    .bow-wiggle {
-      transform-origin: center;
-      animation: bowTilt 4s ease-in-out infinite;
-    }
-
-    @keyframes iconBounce {
+    /* Microinteração delicada nos ícones (apenas ao interagir, nunca em loop) */
+    @keyframes iconNudge {
       0%, 100% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(-3px) scale(1.1); }
-      70% { transform: translateY(0) scale(0.96); }
+      45% { transform: translateY(-2px) scale(1.07); }
+      75% { transform: translateY(0) scale(0.98); }
     }
-    .group:hover .icon-wiggle {
-      animation: iconBounce 0.48s var(--ease-spring);
+    .group:hover .icon-nudge {
+      animation: iconNudge 0.42s var(--ease-spring);
     }
 
-    @keyframes revealUp {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    /* Entrada suave dos blocos */
+    @keyframes revealSoft {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .reveal-up {
+    .reveal-soft {
       opacity: 0;
-      animation: revealUp 0.5s var(--ease-out-soft) forwards;
+      animation: revealSoft 0.48s var(--ease-out-soft) forwards;
     }
 
-    @keyframes cardPopIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+    /* Entrada escalonada dos cards na grade */
+    @keyframes cardEnterSoft {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .ceg-card-anim {
       opacity: 0;
-      animation: cardPopIn 0.46s var(--ease-spring) forwards;
+      animation: cardEnterSoft 0.42s var(--ease-out-soft) forwards;
     }
 
-    /* Transição da grade ao trocar filtro/página */
+    /* Transição da grade ao trocar filtro ou página */
     .grid-stage {
-      transition: opacity 0.2s ease, transform 0.24s var(--ease-out-soft);
+      transition: opacity 0.18s ease, transform 0.22s var(--ease-out-soft);
     }
     .grid-stage.is-transitioning {
       opacity: 0;
-      transform: translateY(10px) scale(0.99);
+      transform: translateY(6px);
+    }
+
+    /* Cards de CEG: limpos, leves e elegantes */
+    .ceg-card {
+      transition:
+        transform 0.24s var(--ease-out-soft),
+        box-shadow 0.24s var(--ease-out-soft),
+        border-color 0.2s ease;
+    }
+    .ceg-card:hover {
+      transform: translateY(-3px);
+      border-color: #EBBFD0;
+      box-shadow: 0 6px 14px -4px rgba(96, 56, 77, 0.06), 0 18px 34px -14px rgba(229, 102, 142, 0.20);
+    }
+    .ceg-card.aberto {
+      border-color: #E7B3C8;
+      box-shadow: 0 6px 16px -4px rgba(96, 56, 77, 0.06), 0 20px 36px -14px rgba(229, 102, 142, 0.22);
     }
 
     /* Expansão fluida do card */
@@ -300,7 +167,7 @@
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.38s var(--ease-out-soft), opacity 0.28s ease;
+      transition: grid-template-rows 0.36s var(--ease-out-soft), opacity 0.24s ease;
     }
     .ceg-card.aberto .detalhes-wrapper {
       grid-template-rows: 1fr;
@@ -310,72 +177,74 @@
       overflow: hidden;
     }
     .detalhes-stagger {
-      transform: translateY(-8px);
+      transform: translateY(-6px);
       opacity: 0;
-      transition: transform 0.34s var(--ease-out-soft) 0.06s, opacity 0.28s ease 0.06s;
+      transition: transform 0.32s var(--ease-out-soft) 0.05s, opacity 0.26s ease 0.05s;
     }
     .ceg-card.aberto .detalhes-stagger {
       transform: translateY(0);
       opacity: 1;
     }
     .seta-indicador {
-      transition: transform 0.36s var(--ease-spring), background-color 0.2s ease;
+      transition: transform 0.32s var(--ease-spring);
     }
     .ceg-card.aberto .seta-indicador {
       transform: rotate(180deg);
     }
 
-    /* Filtros com aparência de etiquetas / adesivos */
+    /* Filtros minimalistas com transição suave */
     .filtro-btn {
-      transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    .filtro-btn:hover {
-      transform: translateY(-1.5px);
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.16s var(--ease-spring);
     }
     .filtro-btn:active {
-      transform: translateY(2px) scale(0.96);
+      transform: scale(0.96);
     }
 
-    /* Pop do total selecionado */
+    /* Micro-pop no total selecionado */
     @keyframes valuePop {
       0% { transform: scale(1); }
-      45% { transform: scale(1.12); color: #D94B78; }
+      45% { transform: scale(1.07); color: #C94A74; }
       100% { transform: scale(1); }
     }
     .value-pop {
-      animation: valuePop 0.34s var(--ease-spring);
+      animation: valuePop 0.3s var(--ease-spring);
     }
 
-    /* Skeleton pastel */
-    @keyframes shimmerPastel {
+    /* Skeleton suave */
+    @keyframes shimmerSoft {
       0% { background-position: -450px 0; }
       100% { background-position: 450px 0; }
     }
-    .skeleton-pastel {
-      background: linear-gradient(90deg, #FFEFF4 25%, #EFF7FE 50%, #F6F0FF 75%);
+    .skeleton-soft {
+      background: linear-gradient(90deg, #FAF1F5 25%, #FFF8FA 50%, #F3F6FB 75%);
       background-size: 900px 100%;
-      animation: shimmerPastel 1.5s infinite linear;
+      animation: shimmerSoft 1.6s infinite linear;
     }
 
-    /* Modais kawaii */
+    /* Modais: abertura e saída suaves */
     .modal-backdrop {
       opacity: 0;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.22s ease;
     }
     .modal-backdrop.modal-visible {
       opacity: 1;
     }
     .modal-panel {
       opacity: 0;
-      transform: translateY(20px) scale(0.93);
-      transition: transform 0.34s var(--ease-spring), opacity 0.24s ease;
+      transform: translateY(14px) scale(0.96);
+      transition: transform 0.28s var(--ease-out-soft), opacity 0.22s ease;
     }
     .modal-backdrop.modal-visible .modal-panel {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    /* Sucesso SVG desenhado */
+    /* Animação SVG de sucesso no comprovante */
     @keyframes drawCheck {
       from { stroke-dashoffset: 36; }
       to { stroke-dashoffset: 0; }
@@ -383,78 +252,76 @@
     .check-path {
       stroke-dasharray: 36;
       stroke-dashoffset: 36;
-      animation: drawCheck 0.48s var(--ease-out-soft) 0.1s forwards;
+      animation: drawCheck 0.44s var(--ease-out-soft) 0.08s forwards;
     }
 
-    @keyframes successBounce {
-      0% { opacity: 0; transform: scale(0.88) translateY(6px); }
+    @keyframes successPop {
+      0% { opacity: 0; transform: scale(0.94) translateY(4px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .success-bounce {
-      animation: successBounce 0.4s var(--ease-spring) forwards;
+    .success-pop {
+      animation: successPop 0.34s var(--ease-out-soft) forwards;
     }
 
-    /* Explosão de estrelinhas e coraçõezinhos */
-    @keyframes sparkleFly {
+    /* Estrelinhas sutis ao concluir ações (cópia / envio) */
+    @keyframes sparkleSoft {
       0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.4) rotate(0deg);
-      }
-      70% {
-        opacity: 1;
+        opacity: 0.95;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
       }
       100% {
         opacity: 0;
-        transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+        transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot));
       }
     }
     .sparkle-particle {
       position: fixed;
       pointer-events: none;
       z-index: 90;
-      animation: sparkleFly 0.85s var(--ease-out-soft) forwards;
+      animation: sparkleSoft 0.72s var(--ease-out-soft) forwards;
     }
 
-    /* Toasts fofos */
+    /* Toasts */
     @keyframes toastIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.92); }
+      from { opacity: 0; transform: translateY(12px) scale(0.95); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes toastOut {
       from { opacity: 1; transform: translateY(0) scale(1); }
-      to { opacity: 0; transform: translateY(10px) scale(0.94); }
+      to { opacity: 0; transform: translateY(8px) scale(0.96); }
     }
     .toast-item {
-      animation: toastIn 0.34s var(--ease-spring) forwards;
+      animation: toastIn 0.28s var(--ease-out-soft) forwards;
     }
     .toast-item.toast-out {
-      animation: toastOut 0.24s ease forwards;
+      animation: toastOut 0.2s ease forwards;
     }
 
-    /* Foto Polaroid card */
+    /* Galeria de fotos */
     .foto-card {
-      box-shadow: 0 5px 0 rgba(246, 210, 223, 0.7), 0 12px 24px -12px rgba(154, 96, 125, 0.2);
-      transition: transform 0.26s var(--ease-spring), box-shadow 0.26s ease;
+      transition: transform 0.24s var(--ease-out-soft), box-shadow 0.24s ease, border-color 0.2s ease;
     }
     .foto-card:hover {
-      transform: translateY(-3px) rotate(-0.4deg);
+      transform: translateY(-2px);
+      border-color: #EBBFD0;
+      box-shadow: 0 12px 24px -14px rgba(155, 86, 118, 0.22);
     }
 
     /* Scrollbars delicadas */
     .custom-scroll::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
     }
     .custom-scroll::-webkit-scrollbar-track {
-      background: #FFF1F6;
+      background: #FFF4F8;
       border-radius: 999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: #F7B7CA;
+      background: #EBC3D2;
       border-radius: 999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #FF85A8;
+      background: #F27BA0;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -471,39 +338,38 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal-up, .ceg-card-anim, .modal-backdrop, .modal-panel, .detalhes-stagger {
+      .reveal-soft, .ceg-card-anim, .modal-backdrop, .modal-panel, .detalhes-stagger {
         opacity: 1 !important;
         transform: none !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen relative selection:bg-kawaii-pink/70 selection:text-kawaii-ink">
+<body class="min-h-screen relative selection:bg-soft-pink-pastel/60 selection:text-soft-ink">
 
-  <div class="pastel-sky"></div>
+  <div class="soft-backdrop"></div>
 
   <!-- Container de Toasts -->
-  <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-6 z-[80] flex flex-col items-center sm:items-end gap-2.5 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-6 z-[80] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
   <!-- ========================================================= -->
-  <!-- BARRA SUPERIOR DE PAPELARIA                               -->
+  <!-- BARRA SUPERIOR MINIMAL CUTE                               -->
   <!-- ========================================================= -->
-  <nav class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b-2 border-kawaii-pink-border/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Selinho com lacinho kawaii -->
-        <span class="w-10 h-10 rounded-2xl bg-kawaii-pink-soft border-2 border-kawaii-pink flex items-center justify-center shadow-[0_3px_0_#F7B8CA] shrink-0">
-          <svg class="w-6 h-6 bow-wiggle" viewBox="0 0 28 28" fill="none">
-            <path d="M14 14C10 9 4.5 9 4.5 14C4.5 19 10 19 14 14Z" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M14 14C18 9 23.5 9 23.5 14C23.5 19 18 19 14 14Z" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M12.5 16L9.5 22.5M15.5 16L18.5 22.5" stroke="#5E3648" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="14" cy="14" r="3" fill="#FF85A8" stroke="#5E3648" stroke-width="1.8"/>
+  <nav class="sticky top-0 z-30 bg-soft-bg/85 backdrop-blur-md border-b border-soft-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-15 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0 group">
+        <!-- Lacinho assinatura BigHug (ponto estratégico de decoração) -->
+        <span class="w-9 h-9 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center shrink-0 icon-nudge">
+          <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
+            <path d="M14 14C10.2 9.4 5 9.4 5 14C5 18.6 10.2 18.6 14 14Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M14 14C17.8 9.4 23 9.4 23 14C23 18.6 17.8 18.6 14 14Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12.6 16L10 21.8M15.4 16L18 21.8" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2.7" fill="#F27BA0" stroke="#7A4E63" stroke-width="1.5"/>
           </svg>
         </span>
         <div class="flex items-center gap-2 truncate">
-          <span class="font-display font-bold text-lg text-kawaii-pink-deep tracking-tight truncate">BigHug CEGs</span>
-          <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-kawaii-blue-deep bg-kawaii-blue-soft border border-kawaii-blue px-2.5 py-0.5 rounded-full">
-            <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.1 7.6L18 8.3L13.5 12.1L14.8 18L10 14.9L5.2 18L6.5 12.1L2 8.3L7.9 7.6L10 2Z" fill="#FFE082" stroke="#5E3648" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="font-display font-semibold text-[17px] text-soft-ink tracking-tight truncate">BigHug CEGs</span>
+          <span class="hidden sm:inline-block text-[11px] font-semibold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-2.5 py-0.5 rounded-full">
             Portal do Joiner
           </span>
         </div>
@@ -513,10 +379,9 @@
         href="https://x.com/fbcrisimhere"
         target="_blank"
         rel="noopener noreferrer"
-        class="group btn-plush-cream inline-flex items-center gap-1.5 text-xs font-extrabold text-kawaii-pink-deep px-3.5 py-1.5 rounded-full shrink-0">
-        <svg class="w-4 h-4 icon-wiggle shrink-0" viewBox="0 0 24 24" fill="none">
-          <path d="M12 20C12 20 4.5 15.2 4.5 9.6C4.5 6.9 6.6 5 9 5C10.5 5 11.5 5.8 12 6.8C12.5 5.8 13.5 5 15 5C17.4 5 19.5 6.9 19.5 9.6C19.5 15.2 12 20 12 20Z" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8" stroke-linejoin="round"/>
-          <circle cx="8.5" cy="8.5" r="1.1" fill="#FFFFFF"/>
+        class="group inline-flex items-center gap-1.5 text-xs font-semibold text-soft-pink-deep bg-white hover:bg-soft-pink-soft px-3.5 py-1.5 rounded-full border border-soft-pink-border transition-all active:scale-95 shrink-0">
+        <svg class="w-3.5 h-3.5 icon-nudge shrink-0" viewBox="0 0 24 24" fill="none">
+          <path d="M12 19.8C12 19.8 4.8 15.2 4.8 9.8C4.8 7.2 6.8 5.4 9.1 5.4C10.5 5.4 11.5 6.1 12 7.1C12.5 6.1 13.5 5.4 14.9 5.4C17.2 5.4 19.2 7.2 19.2 9.8C19.2 15.2 12 19.8 12 19.8Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
         </svg>
         <span>@fbcrisimhere</span>
       </a>
@@ -524,77 +389,45 @@
   </nav>
 
   <!-- ========================================================= -->
-  <!-- CONTEÚDO PRINCIPAL (GRADE LARGA + ESTÉTICA STATIONERY)    -->
+  <!-- CONTEÚDO PRINCIPAL                                        -->
   <!-- ========================================================= -->
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-9">
 
-    <!-- CABEÇALHO KAWAII EM CARTÃO DE PAPELARIA COM WASHI TAPE -->
-    <header class="reveal-up mb-8 relative">
-      <!-- Fitas washi decorativas nos cantos -->
-      <div class="washi-tape washi-blue -top-2.5 left-7 -rotate-6 hidden sm:block z-10"></div>
-      <div class="washi-tape washi-yellow -top-2.5 right-8 rotate-6 hidden sm:block z-10"></div>
+    <!-- CABEÇALHO PRINCIPAL + CONSULTA (PROTAGONISMO NA MARCA) -->
+    <header class="reveal-soft mb-7">
+      <div class="bg-white rounded-[28px] border border-soft-border shadow-card p-6 md:p-8 lg:p-9 relative overflow-hidden">
+        <!-- Filete superior delicado nas cores assinatura BigHug -->
+        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-soft-pink-pastel via-soft-yellow-pastel to-soft-blue-pastel"></div>
 
-      <div class="bg-white rounded-[32px] border-2 border-kawaii-pink-border card-stationery p-6 md:p-8 lg:p-9 relative overflow-hidden">
-        <!-- Detalhes suaves de fundo no cartão -->
-        <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-kawaii-blue/35 pointer-events-none"></div>
-        <div class="absolute right-20 -bottom-14 w-40 h-40 rounded-full bg-kawaii-yellow/55 pointer-events-none"></div>
-        <div class="absolute -left-10 -bottom-12 w-36 h-36 rounded-full bg-kawaii-lilac/35 pointer-events-none"></div>
-
-        <!-- Estrelinhas adesivas flutuantes -->
-        <svg class="hidden md:block w-8 h-8 absolute top-5 right-8 float-cute pointer-events-none" viewBox="0 0 32 32" fill="none">
-          <path d="M16 3L19.1 11.6L28 13L21.2 18.8L23.2 27.6L16 23L8.8 27.6L10.8 18.8L4 13L12.9 11.6L16 3Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8" stroke-linejoin="round"/>
-          <circle cx="13.5" cy="14" r="1.2" fill="#5E3648"/>
-          <circle cx="18.5" cy="14" r="1.2" fill="#5E3648"/>
-          <path d="M14.8 16.5C15.5 17.2 16.5 17.2 17.2 16.5" stroke="#5E3648" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
-
-        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          <!-- Esquerda: Marca e boas-vindas -->
-          <div class="lg:col-span-6 space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-kawaii-pink-deep bg-kawaii-pink-soft border-2 border-kawaii-pink px-3.5 py-1 rounded-full">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
-                  <rect x="4" y="8" width="16" height="12" rx="3" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8"/>
-                  <path d="M3 8.5C3 7.1 4.1 6 5.5 6H18.5C19.9 6 21 7.1 21 8.5V10H3V8.5Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/>
-                  <path d="M12 6V20" stroke="#5E3648" stroke-width="1.8"/>
-                  <path d="M12 6C10.4 3.5 7.5 3.8 7.5 5.4C7.5 6.4 9.5 6 12 6Z" fill="#FF85A8" stroke="#5E3648" stroke-width="1.6"/>
-                  <path d="M12 6C13.6 3.5 16.5 3.8 16.5 5.4C16.5 6.4 14.5 6 12 6Z" fill="#FF85A8" stroke="#5E3648" stroke-width="1.6"/>
-                </svg>
-                <span>Consulta de Claims</span>
-              </span>
-
-              <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-lilac-deep bg-kawaii-lilac-soft border border-kawaii-lilac-border px-2.5 py-1 rounded-full">
-                <span>Nacionais &amp; Inters</span>
-              </span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <!-- Marca BigHug -->
+          <div class="lg:col-span-6 space-y-2.5">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-3 py-1 rounded-full">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2.5L11.9 7.6L17.3 8.2L13.1 11.8L14.3 17.2L10 14.4L5.7 17.2L6.9 11.8L2.7 8.2L8.1 7.6L10 2.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+              <span>Consulta de Claims</span>
             </div>
 
-            <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-kawaii-pink-deep tracking-tight leading-[1.12] drop-shadow-[0_2px_0_rgba(255,196,207,0.85)]">
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-[40px] font-semibold text-soft-pink-deep tracking-tight leading-[1.14]">
               ⠀︵⠀𝓑ighug cegs ⠀◌Ⳋ𝅄
             </h1>
 
-            <p class="text-sm md:text-[15px] text-kawaii-muted font-semibold leading-relaxed max-w-md">
-              Digite seu <strong class="text-kawaii-pink-deep font-extrabold">@</strong> para acompanhar suas caixinhas, prazos, pagamentos e envios com todo o carinho da BigHug.
+            <p class="text-sm text-soft-muted leading-relaxed max-w-md">
+              Digite seu <strong class="text-soft-pink-deep font-bold">@</strong> para acompanhar seus itens, prazos, pagamentos e envios em um só lugar.
             </p>
-
-            <!-- Trio de pontinhos assinatura BigHug (#ffc4cf, #fff2cc, #cfe2f3) -->
-            <div class="flex items-center gap-2 pt-0.5">
-              <span class="w-8 h-2 rounded-full bg-kawaii-pink border border-[#f2a8b8]"></span>
-              <span class="w-8 h-2 rounded-full bg-kawaii-yellow border border-[#edd285]"></span>
-              <span class="w-8 h-2 rounded-full bg-kawaii-blue border border-[#a9cce8]"></span>
-              <span class="w-8 h-2 rounded-full bg-kawaii-lilac border border-[#cbb0fa]"></span>
-            </div>
           </div>
 
-          <!-- Direita: Caixa de busca fofa -->
+          <!-- Campo de Consulta Refinado -->
           <div class="lg:col-span-6">
-            <div class="bg-kawaii-pink-soft/85 p-2.5 rounded-[26px] border-2 border-kawaii-pink transition-all duration-200 focus-within:bg-white focus-within:border-kawaii-pink-bright focus-within:ring-4 focus-within:ring-kawaii-pink/50">
-              <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="bg-soft-blush/70 p-2 rounded-[22px] border border-soft-pink-border/90 transition-all duration-200 focus-within:bg-white focus-within:border-soft-pink focus-within:ring-4 focus-within:ring-soft-pink-pastel/35">
+              <div class="flex flex-col sm:flex-row gap-2">
                 <div class="relative flex-1 flex items-center group">
                   <span class="absolute left-3.5 pointer-events-none flex items-center">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                      <circle cx="11" cy="11" r="6.5" fill="#FFFFFF" stroke="#5E3648" stroke-width="1.9"/>
-                      <path d="M16 16L20.5 20.5" stroke="#5E3648" stroke-width="2.2" stroke-linecap="round"/>
-                      <path d="M11 13.6C11 13.6 8.3 12 8.3 10.1C8.3 9.2 9 8.5 9.8 8.5C10.3 8.5 10.7 8.8 11 9.2C11.3 8.8 11.7 8.5 12.2 8.5C13 8.5 13.7 9.2 13.7 10.1C13.7 12 11 13.6 11 13.6Z" fill="#FF85A8"/>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                      <circle cx="11" cy="11" r="6.5" fill="#FFFFFF" stroke="#7A4E63" stroke-width="1.6"/>
+                      <path d="M16 16L20.5 20.5" stroke="#7A4E63" stroke-width="1.8" stroke-linecap="round"/>
+                      <path d="M11 13.4C11 13.4 8.5 11.9 8.5 10.2C8.5 9.4 9.1 8.8 9.9 8.8C10.4 8.8 10.7 9 11 9.4C11.3 9 11.6 8.8 12.1 8.8C12.9 8.8 13.5 9.4 13.5 10.2C13.5 11.9 11 13.4 11 13.4Z" fill="#F27BA0"/>
                     </svg>
                   </span>
                   <input
@@ -602,7 +435,7 @@
                     id="userInput"
                     placeholder="Digite seu @ (ex: @seu_user)"
                     autocomplete="off"
-                    class="w-full pl-11 pr-4 py-3.5 rounded-[18px] bg-white border-2 border-kawaii-pink-border/80 focus:border-kawaii-pink-bright text-kawaii-ink font-extrabold text-sm placeholder:font-semibold placeholder:text-kawaii-faint focus:outline-none transition-colors"
+                    class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/90 focus:bg-white text-soft-ink font-bold text-sm placeholder:font-medium placeholder:text-soft-faint focus:outline-none transition-colors"
                     onkeypress="if(event.key === 'Enter') buscarItens()"
                   >
                 </div>
@@ -611,410 +444,392 @@
                   id="btnBuscar"
                   type="button"
                   onclick="buscarItens()"
-                  class="group btn-plush-pink inline-flex items-center justify-center gap-2 text-white font-display font-semibold text-base px-6 py-3 rounded-[18px] cursor-pointer shrink-0 disabled:opacity-75 disabled:cursor-wait">
-                  <svg class="w-5 h-5 icon-wiggle shrink-0" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 3L14.2 9L20.5 9.8L15.7 14L17.1 20.2L12 16.9L6.9 20.2L8.3 14L3.5 9.8L9.8 9L12 3Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.7" stroke-linejoin="round"/>
+                  class="group inline-flex items-center justify-center gap-2 bg-soft-pink hover:bg-soft-pink-hover active:scale-[0.97] text-white font-display font-medium text-[15px] px-6 py-3 rounded-2xl transition-all duration-200 shadow-soft-btn cursor-pointer shrink-0 disabled:opacity-75 disabled:cursor-wait">
+                  <span>Consultar</span>
+                  <svg class="w-4 h-4 icon-nudge shrink-0" viewBox="0 0 20 20" fill="none">
+                    <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
-                  <span>Buscar</span>
                 </button>
               </div>
             </div>
 
-            <p class="text-xs text-kawaii-muted font-semibold mt-3 px-1.5 flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="5" width="18" height="14" rx="3.5" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.7"/>
-                <path d="M4.5 7L12 12.5L19.5 7" stroke="#5E3648" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="12" cy="12.5" r="2" fill="#FF85A8"/>
-              </svg>
-              <span>Use o mesmo <strong class="text-kawaii-pink-deep font-extrabold">@</strong> cadastrado nas planilhas da BigHug!</span>
+            <p class="text-[11px] text-soft-faint font-medium mt-2.5 px-1.5">
+              Use o mesmo <strong class="text-soft-muted font-bold">@</strong> cadastrado nas planilhas da BigHug.
             </p>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- ESTADO INICIAL: 3 CARTINHAS STATIONERY ANTES DA BUSCA -->
-    <section id="estadoInicial" class="reveal-up grid grid-cols-1 md:grid-cols-3 gap-4" style="animation-delay: 80ms;">
-      <!-- Cartinha 1: Azul Bebê -->
-      <div class="group bg-kawaii-blue-soft rounded-[26px] border-2 border-kawaii-blue p-5 flex items-start gap-3.5 shadow-[0_5px_0_#C6E0F7] hover:-translate-y-1 transition-transform duration-200">
-        <div class="w-12 h-12 rounded-2xl bg-white border-2 border-kawaii-blue flex items-center justify-center shrink-0 icon-wiggle">
-          <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
-            <rect x="4" y="10" width="20" height="14" rx="3.5" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.8"/>
-            <path d="M3 10.5C3 8.8 4.3 7.5 6 7.5H22C23.7 7.5 25 8.8 25 10.5V11.5H3V10.5Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/>
-            <rect x="11.5" y="7.5" width="5" height="6.5" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.6"/>
-            <path d="M14 21C14 21 10.5 18.8 10.5 16.8C10.5 15.8 11.3 15 12.2 15C13 15 13.6 15.4 14 16C14.4 15.4 15 15 15.8 15C16.7 15 17.5 15.8 17.5 16.8C17.5 18.8 14 21 14 21Z" fill="#FF85A8"/>
+    <!-- ESTADO INICIAL: 3 CARDS LEVES ANTES DA BUSCA -->
+    <section id="estadoInicial" class="reveal-soft grid grid-cols-1 md:grid-cols-3 gap-4" style="animation-delay: 70ms;">
+      <div class="group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover transition-colors">
+        <div class="w-11 h-11 rounded-2xl bg-soft-blue-soft border border-soft-blue-border flex items-center justify-center shrink-0 icon-nudge">
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+            <rect x="4.5" y="10.5" width="19" height="12.5" rx="3" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5"/>
+            <path d="M3.5 10.5C3.5 9.1 4.6 8 6 8H22C23.4 8 24.5 9.1 24.5 10.5V11.5H3.5V10.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
+            <rect x="11.8" y="8" width="4.4" height="6" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.3"/>
           </svg>
         </div>
         <div>
-          <h2 class="font-display text-base font-bold text-kawaii-blue-deep">Suas Caixinhas</h2>
-          <p class="text-xs text-kawaii-muted font-semibold mt-1 leading-relaxed">Veja todas as suas CEGs nacionais e internacionais em cartões fofos lado a lado.</p>
+          <h2 class="font-display text-[15px] font-semibold text-soft-ink">Suas Caixinhas</h2>
+          <p class="text-xs text-soft-muted mt-1 leading-relaxed">Acompanhe CEGs nacionais e internacionais lado a lado com facilidade.</p>
         </div>
       </div>
 
-      <!-- Cartinha 2: Amarelo Manteiga -->
-      <div class="group bg-kawaii-yellow-soft rounded-[26px] border-2 border-kawaii-yellow-border p-5 flex items-start gap-3.5 shadow-[0_5px_0_#F4D992] hover:-translate-y-1 transition-transform duration-200">
-        <div class="w-12 h-12 rounded-2xl bg-white border-2 border-kawaii-yellow-border flex items-center justify-center shrink-0 icon-wiggle">
-          <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
-            <rect x="3" y="7" width="22" height="15" rx="4" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/>
-            <rect x="3" y="10.5" width="22" height="3.5" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.5"/>
-            <rect x="6.5" y="16.5" width="6" height="2.6" rx="1.2" fill="#FFFFFF" stroke="#5E3648" stroke-width="1.3"/>
-            <circle cx="20" cy="17.8" r="2.1" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.4"/>
+      <div class="group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover transition-colors">
+        <div class="w-11 h-11 rounded-2xl bg-soft-yellow-soft border border-soft-yellow-border flex items-center justify-center shrink-0 icon-nudge">
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+            <rect x="3.5" y="7.5" width="21" height="14" rx="3.5" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
+            <rect x="3.5" y="11" width="21" height="3" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.3"/>
+            <rect x="6.8" y="16.5" width="5.5" height="2.2" rx="1" fill="#FFFFFF" stroke="#7A4E63" stroke-width="1.1"/>
+            <circle cx="20" cy="17.6" r="1.9" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.2"/>
           </svg>
         </div>
         <div>
-          <h2 class="font-display text-base font-bold text-kawaii-yellow-deep">Pagamentos Fáceis</h2>
-          <p class="text-xs text-kawaii-muted font-semibold mt-1 leading-relaxed">Selecione várias parcelas juntas, veja o total na hora e anexe seu comprovante.</p>
+          <h2 class="font-display text-[15px] font-semibold text-soft-ink">Pagamentos Fáceis</h2>
+          <p class="text-xs text-soft-muted mt-1 leading-relaxed">Selecione parcelas pendentes, confira o total e anexe seu comprovante.</p>
         </div>
       </div>
 
-      <!-- Cartinha 3: Lilás Lavanda -->
-      <div class="group bg-kawaii-lilac-soft rounded-[26px] border-2 border-kawaii-lilac-border p-5 flex items-start gap-3.5 shadow-[0_5px_0_#D8C3FC] hover:-translate-y-1 transition-transform duration-200">
-        <div class="w-12 h-12 rounded-2xl bg-white border-2 border-kawaii-lilac-border flex items-center justify-center shrink-0 icon-wiggle">
-          <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
-            <rect x="3.5" y="6.5" width="21" height="15" rx="4" fill="#E5D4FF" stroke="#5E3648" stroke-width="1.8"/>
-            <path d="M5 8.5L14 15L23 8.5" stroke="#5E3648" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M14 17.5C14 17.5 11 15.6 11 13.8C11 12.9 11.7 12.3 12.5 12.3C13.1 12.3 13.6 12.6 14 13.1C14.4 12.6 14.9 12.3 15.5 12.3C16.3 12.3 17 12.9 17 13.8C17 15.6 14 17.5 14 17.5Z" fill="#FF85A8" stroke="#5E3648" stroke-width="1.3"/>
+      <div class="group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover transition-colors">
+        <div class="w-11 h-11 rounded-2xl bg-soft-lilac-soft border border-soft-lilac-border flex items-center justify-center shrink-0 icon-nudge">
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+            <rect x="4" y="7" width="20" height="14" rx="3.5" fill="#E6D8FF" stroke="#7A4E63" stroke-width="1.5"/>
+            <path d="M5.5 8.8L14 14.8L22.5 8.8" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 17C14 17 11.4 15.4 11.4 13.8C11.4 13.1 12 12.6 12.7 12.6C13.2 12.6 13.7 12.9 14 13.3C14.3 12.9 14.8 12.6 15.3 12.6C16 12.6 16.6 13.1 16.6 13.8C16.6 15.4 14 17 14 17Z" fill="#F27BA0"/>
           </svg>
         </div>
         <div>
-          <h2 class="font-display text-base font-bold text-kawaii-lilac-deep">Envios &amp; GOMs</h2>
-          <p class="text-xs text-kawaii-muted font-semibold mt-1 leading-relaxed">Saiba quando seus itens chegam na GOM e abra o formulário de envio rapidinho.</p>
+          <h2 class="font-display text-[15px] font-semibold text-soft-ink">Envios &amp; GOMs</h2>
+          <p class="text-xs text-soft-muted mt-1 leading-relaxed">Saiba quando seus itens chegam na GOM e solicite envio em um clique.</p>
         </div>
       </div>
     </section>
 
-    <!-- ESTADO DE CARREGAMENTO FOFO -->
-    <section id="loading" class="hidden space-y-5">
-      <div class="bg-white rounded-[26px] border-2 border-kawaii-pink-border card-stationery px-6 py-5 flex items-center justify-center gap-4 text-center sm:text-left">
-        <div class="w-12 h-12 rounded-2xl bg-kawaii-pink-soft border-2 border-kawaii-pink flex items-center justify-center shrink-0 float-cute">
-          <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
-            <rect x="4" y="10" width="20" height="13" rx="3.5" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8"/>
-            <path d="M3 10.5C3 8.8 4.3 7.5 6 7.5H22C23.7 7.5 25 8.8 25 10.5V11.5H3V10.5Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/>
-            <path d="M14 7.5V23" stroke="#5E3648" stroke-width="1.8"/>
-            <path d="M14 7.5C12.2 4.4 8.8 4.8 8.8 6.8C8.8 7.8 11.2 7.5 14 7.5Z" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.6"/>
-            <path d="M14 7.5C15.8 4.4 19.2 4.8 19.2 6.8C19.2 7.8 16.8 7.5 14 7.5Z" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.6"/>
+    <!-- ESTADO DE CARREGAMENTO LIMPO -->
+    <section id="loading" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl border border-soft-border shadow-card px-5 py-4 flex items-center justify-center gap-3.5">
+        <span class="w-9 h-9 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-soft-pink animate-spin" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.25"/>
+            <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
           </svg>
-        </div>
+        </span>
         <div>
-          <p class="font-display text-base font-bold text-kawaii-pink-deep">Procurando suas caixinhas nas planilhas...</p>
-          <p class="text-xs font-semibold text-kawaii-muted mt-0.5">Preparando seus cartões de coleção com carinho!</p>
+          <p class="font-display text-sm font-semibold text-soft-ink">Procurando seus itens nas planilhas...</p>
+          <p class="text-xs text-soft-muted">Organizando suas CEGs nacionais e internacionais</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="bg-white rounded-[26px] border-2 border-kawaii-pink-border/70 p-5 space-y-3.5">
-          <div class="flex justify-between"><div class="h-6 w-24 rounded-full skeleton-pastel"></div><div class="h-6 w-24 rounded-full skeleton-pastel"></div></div>
-          <div class="h-5 w-4/5 rounded-xl skeleton-pastel"></div>
-          <div class="h-4 w-1/2 rounded-xl skeleton-pastel"></div>
-          <div class="pt-3 border-t-2 border-dashed border-kawaii-pink-soft flex justify-between"><div class="h-4 w-28 rounded-lg skeleton-pastel"></div><div class="h-7 w-20 rounded-full skeleton-pastel"></div></div>
+        <div class="bg-white rounded-3xl border border-soft-border p-5 space-y-3.5">
+          <div class="flex justify-between"><div class="h-5 w-20 rounded-full skeleton-soft"></div><div class="h-5 w-20 rounded-full skeleton-soft"></div></div>
+          <div class="h-5 w-4/5 rounded-xl skeleton-soft"></div>
+          <div class="h-8 w-full rounded-xl skeleton-soft"></div>
+          <div class="pt-3 border-t border-soft-divider flex justify-between"><div class="h-4 w-24 rounded-lg skeleton-soft"></div><div class="h-6 w-20 rounded-full skeleton-soft"></div></div>
         </div>
-        <div class="bg-white rounded-[26px] border-2 border-kawaii-blue/70 p-5 space-y-3.5">
-          <div class="flex justify-between"><div class="h-6 w-24 rounded-full skeleton-pastel"></div><div class="h-6 w-24 rounded-full skeleton-pastel"></div></div>
-          <div class="h-5 w-3/4 rounded-xl skeleton-pastel"></div>
-          <div class="h-4 w-2/5 rounded-xl skeleton-pastel"></div>
-          <div class="pt-3 border-t-2 border-dashed border-kawaii-blue-soft flex justify-between"><div class="h-4 w-28 rounded-lg skeleton-pastel"></div><div class="h-7 w-20 rounded-full skeleton-pastel"></div></div>
+        <div class="bg-white rounded-3xl border border-soft-border p-5 space-y-3.5">
+          <div class="flex justify-between"><div class="h-5 w-20 rounded-full skeleton-soft"></div><div class="h-5 w-20 rounded-full skeleton-soft"></div></div>
+          <div class="h-5 w-3/4 rounded-xl skeleton-soft"></div>
+          <div class="h-8 w-full rounded-xl skeleton-soft"></div>
+          <div class="pt-3 border-t border-soft-divider flex justify-between"><div class="h-4 w-24 rounded-lg skeleton-soft"></div><div class="h-6 w-20 rounded-full skeleton-soft"></div></div>
         </div>
-        <div class="hidden lg:block bg-white rounded-[26px] border-2 border-kawaii-lilac-border/70 p-5 space-y-3.5">
-          <div class="flex justify-between"><div class="h-6 w-24 rounded-full skeleton-pastel"></div><div class="h-6 w-24 rounded-full skeleton-pastel"></div></div>
-          <div class="h-5 w-2/3 rounded-xl skeleton-pastel"></div>
-          <div class="h-4 w-1/2 rounded-xl skeleton-pastel"></div>
-          <div class="pt-3 border-t-2 border-dashed border-kawaii-lilac-soft flex justify-between"><div class="h-4 w-28 rounded-lg skeleton-pastel"></div><div class="h-7 w-20 rounded-full skeleton-pastel"></div></div>
+        <div class="hidden lg:block bg-white rounded-3xl border border-soft-border p-5 space-y-3.5">
+          <div class="flex justify-between"><div class="h-5 w-20 rounded-full skeleton-soft"></div><div class="h-5 w-20 rounded-full skeleton-soft"></div></div>
+          <div class="h-5 w-2/3 rounded-xl skeleton-soft"></div>
+          <div class="h-8 w-full rounded-xl skeleton-soft"></div>
+          <div class="pt-3 border-t border-soft-divider flex justify-between"><div class="h-4 w-24 rounded-lg skeleton-soft"></div><div class="h-6 w-20 rounded-full skeleton-soft"></div></div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- PAINEL DE RESUMO + ETIQUETAS DE FILTRO                    -->
+    <!-- PAINEL DE RESUMO + FILTROS REFINADOS                      -->
     <!-- ========================================================= -->
     <section id="painelResumo" class="hidden mb-6 space-y-4">
 
-      <!-- 3 Cards de Resumo com Personalidade Pastel -->
-      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Total de CEGs (Azul Bebê) -->
-        <div class="group bg-gradient-to-br from-white to-kawaii-blue-soft rounded-[26px] border-2 border-kawaii-blue p-4 sm:p-5 shadow-[0_5px_0_#C6E0F7] flex items-center justify-between gap-3 hover:-translate-y-0.5 transition-transform">
+      <!-- 3 Indicadores Harmonizados -->
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Total de CEGs -->
+        <div class="group bg-white rounded-3xl border border-soft-border p-4 sm:p-5 shadow-card flex items-center justify-between gap-3">
           <div>
-            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-kawaii-blue-deep bg-white border border-kawaii-blue px-2.5 py-0.5 rounded-full">Total de CEGs</span>
-            <p id="statTotalCegs" class="font-display text-3xl sm:text-4xl font-bold text-kawaii-ink tabular-nums mt-2 leading-none">0</p>
-            <p class="text-[11px] font-bold text-kawaii-muted mt-1">Claims na sua coleção</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-soft-blue-deep">Total de CEGs</p>
+            <p id="statTotalCegs" class="font-display text-3xl font-semibold text-soft-ink tabular-nums mt-1 leading-none">0</p>
+            <p class="text-[11px] text-soft-faint font-medium mt-1.5">Claims registrados</p>
           </div>
-          <div class="w-14 h-14 rounded-[20px] bg-white border-2 border-kawaii-blue flex items-center justify-center shrink-0 shadow-[0_3px_0_#C6E0F7] icon-wiggle">
-            <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
-              <rect x="6" y="13" width="20" height="13" rx="3.5" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.9"/>
-              <path d="M5 13.5C5 11.8 6.3 10.5 8 10.5H24C25.7 10.5 27 11.8 27 13.5V15H5V13.5Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.9"/>
-              <rect x="13.5" y="10.5" width="5" height="6.5" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.6"/>
-              <path d="M16 5L17 7.6L19.8 8L17.6 9.7L18.2 12.4L16 10.9L13.8 12.4L14.4 9.7L12.2 8L15 7.6L16 5Z" fill="#FFE082" stroke="#5E3648" stroke-width="1.4" stroke-linejoin="round"/>
+          <div class="w-12 h-12 rounded-2xl bg-soft-blue-soft border border-soft-blue-border flex items-center justify-center shrink-0 icon-nudge">
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+              <rect x="4.5" y="10.5" width="19" height="12.5" rx="3" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5"/>
+              <path d="M3.5 10.5C3.5 9.1 4.6 8 6 8H22C23.4 8 24.5 9.1 24.5 10.5V11.5H3.5V10.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
+              <rect x="11.8" y="8" width="4.4" height="6" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.3"/>
             </svg>
           </div>
         </div>
 
-        <!-- Quitadas (Verde Menta) -->
-        <div class="group bg-gradient-to-br from-white to-kawaii-mint-soft rounded-[26px] border-2 border-kawaii-mint-border p-4 sm:p-5 shadow-[0_5px_0_#BCEBD6] flex items-center justify-between gap-3 hover:-translate-y-0.5 transition-transform">
+        <!-- Quitadas -->
+        <div class="group bg-white rounded-3xl border border-soft-border p-4 sm:p-5 shadow-card flex items-center justify-between gap-3">
           <div>
-            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-kawaii-mint-deep bg-white border border-kawaii-mint-border px-2.5 py-0.5 rounded-full">Quitadas</span>
-            <p id="statQuitadas" class="font-display text-3xl sm:text-4xl font-bold text-kawaii-mint-deep tabular-nums mt-2 leading-none">0</p>
-            <p class="text-[11px] font-bold text-kawaii-muted mt-1">100% pagas</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-soft-mint-deep">Quitadas</p>
+            <p id="statQuitadas" class="font-display text-3xl font-semibold text-soft-mint-deep tabular-nums mt-1 leading-none">0</p>
+            <p class="text-[11px] text-soft-faint font-medium mt-1.5">100% pagas</p>
           </div>
-          <div class="w-14 h-14 rounded-[20px] bg-white border-2 border-kawaii-mint-border flex items-center justify-center shrink-0 shadow-[0_3px_0_#BCEBD6] icon-wiggle">
-            <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="11" fill="#C7F2DF" stroke="#5E3648" stroke-width="1.9"/>
-              <path d="M11 16.5L14.5 20L21.5 12.5" stroke="#5E3648" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="24" cy="8" r="2.5" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.4"/>
+          <div class="w-12 h-12 rounded-2xl bg-soft-mint-soft border border-soft-mint-border flex items-center justify-center shrink-0 icon-nudge">
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="9.5" fill="#CAF2E0" stroke="#7A4E63" stroke-width="1.5"/>
+              <path d="M9.8 14.3L12.7 17.2L18.4 11.2" stroke="#7A4E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
         </div>
 
-        <!-- A Pagar (Rosa + Amarelo Manteiga, Botão 3D Clicável) -->
+        <!-- A Pagar (Card interativo delicado) -->
         <button
           type="button"
           onclick="abrirModalPagamento()"
-          title="Clique para ver dados de pagamento e enviar comprovante"
-          class="group col-span-2 lg:col-span-1 text-left bg-gradient-to-br from-kawaii-yellow-soft via-white to-kawaii-pink-soft rounded-[26px] border-2 border-kawaii-pink p-4 sm:p-5 shadow-[0_5px_0_#F5B6C9] hover:shadow-[0_7px_0_#F29AB7] hover:-translate-y-1 active:translate-y-1 active:shadow-[0_2px_0_#F29AB7] transition-all duration-200 cursor-pointer flex items-center justify-between gap-3">
+          title="Clique para abrir informações de pagamento e enviar comprovante"
+          class="group col-span-2 lg:col-span-1 text-left bg-gradient-to-br from-white via-white to-soft-pink-soft/80 hover:to-soft-pink-soft rounded-3xl border border-soft-pink-border hover:border-soft-pink p-4 sm:p-5 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.985] transition-all duration-200 cursor-pointer flex items-center justify-between gap-3">
           <div>
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-kawaii-pink-deep bg-white border border-kawaii-pink px-2.5 py-0.5 rounded-full">
-              A Pagar
-            </span>
-            <p id="statPendentes" class="font-display text-2xl sm:text-3xl font-bold text-kawaii-pink-deep tabular-nums mt-2 leading-none">R$ 0,00</p>
-            <span class="inline-flex items-center gap-1 text-xs font-extrabold text-kawaii-yellow-deep mt-1.5">
-              <span>Pagar &amp; anexar comprovante</span>
-              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-soft-pink-deep">A Pagar</p>
+            <p id="statPendentes" class="font-display text-2xl sm:text-3xl font-semibold text-soft-pink-deep tabular-nums mt-1 leading-none">R$ 0,00</p>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-soft-yellow-deep mt-1.5">
+              <span>Pagar &amp; enviar comprovante</span>
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </div>
-          <div class="w-14 h-14 rounded-[20px] bg-kawaii-pink border-2 border-kawaii-pink-bright flex items-center justify-center shrink-0 shadow-[0_3px_0_#E85E88] icon-wiggle">
-            <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
-              <rect x="4" y="8" width="24" height="16" rx="4.5" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.9"/>
-              <rect x="4" y="12" width="24" height="4" fill="#FF85A8" stroke="#5E3648" stroke-width="1.6"/>
-              <path d="M11 20.5H15.5" stroke="#5E3648" stroke-width="2" stroke-linecap="round"/>
-              <path d="M22.5 21.8C22.5 21.8 20 20.3 20 18.8C20 18 20.6 17.5 21.3 17.5C21.8 17.5 22.2 17.8 22.5 18.2C22.8 17.8 23.2 17.5 23.7 17.5C24.4 17.5 25 18 25 18.8C25 20.3 22.5 21.8 22.5 21.8Z" fill="#FF85A8"/>
+          <div class="w-12 h-12 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center shrink-0 icon-nudge">
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+              <rect x="3.5" y="7.5" width="21" height="14" rx="3.5" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
+              <rect x="3.5" y="11" width="21" height="3.2" fill="#F27BA0" stroke="#7A4E63" stroke-width="1.3"/>
+              <path d="M8 17.8H12.5" stroke="#7A4E63" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="20" cy="17.8" r="1.8" fill="#FFC4CF"/>
             </svg>
           </div>
         </button>
       </div>
 
-      <!-- Barra de Filtros em Formato de Etiquetas Pastel -->
-      <div class="bg-white rounded-[26px] border-2 border-kawaii-pink-border card-stationery p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-0.5">
-          <button type="button" onclick="filtrarResultados('todos')" id="btn-todos" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-full border-2 cursor-pointer">
+      <!-- Barra de Filtros Clean & Soft Kawaii -->
+      <div class="bg-white rounded-3xl border border-soft-border shadow-card p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5">
+          <button type="button" onclick="filtrarResultados('todos')" id="btn-todos" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full border cursor-pointer">
             <span id="icon-filtro-todos" class="inline-flex"></span>
             <span>Todas</span>
-            <span id="count-todos" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
+            <span id="count-todos" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
           </button>
 
-          <button type="button" onclick="filtrarResultados('nacionais')" id="btn-nacionais" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-full border-2 cursor-pointer">
+          <button type="button" onclick="filtrarResultados('nacionais')" id="btn-nacionais" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full border cursor-pointer">
             <span id="icon-filtro-nacionais" class="inline-flex"></span>
             <span>Nacionais</span>
-            <span id="count-nacionais" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
+            <span id="count-nacionais" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
           </button>
 
-          <button type="button" onclick="filtrarResultados('inters')" id="btn-inters" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-full border-2 cursor-pointer">
+          <button type="button" onclick="filtrarResultados('inters')" id="btn-inters" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full border cursor-pointer">
             <span id="icon-filtro-inters" class="inline-flex"></span>
             <span>Internacionais</span>
-            <span id="count-inters" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
+            <span id="count-inters" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
           </button>
 
-          <button type="button" onclick="filtrarResultados('pendentes')" id="btn-pendentes" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-full border-2 cursor-pointer">
+          <button type="button" onclick="filtrarResultados('pendentes')" id="btn-pendentes" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full border cursor-pointer">
             <span id="icon-filtro-pendentes" class="inline-flex"></span>
             <span>A Pagar</span>
-            <span id="count-pendentes" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
+            <span id="count-pendentes" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
           </button>
 
-          <button type="button" onclick="filtrarResultados('nagom')" id="btn-nagom" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-full border-2 cursor-pointer">
+          <button type="button" onclick="filtrarResultados('nagom')" id="btn-nagom" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full border cursor-pointer">
             <span id="icon-filtro-nagom" class="inline-flex"></span>
             <span>Na GOM</span>
-            <span id="count-nagom" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
+            <span id="count-nagom" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
           </button>
 
-          <button type="button" onclick="filtrarResultados('recebidos')" id="btn-recebidos" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-full border-2 cursor-pointer">
+          <button type="button" onclick="filtrarResultados('recebidos')" id="btn-recebidos" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full border cursor-pointer">
             <span id="icon-filtro-recebidos" class="inline-flex"></span>
             <span>Enviados</span>
-            <span id="count-recebidos" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
+            <span id="count-recebidos" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums">0</span>
           </button>
         </div>
 
-        <!-- Botão Expandir Todos separado à direita -->
-        <div class="flex items-center justify-between lg:justify-end gap-2 pt-2 lg:pt-0 border-t-2 border-dashed border-kawaii-pink-soft lg:border-t-0 shrink-0">
-          <span id="resumoPaginaTopo" class="text-xs font-bold text-kawaii-muted lg:hidden"></span>
+        <div class="flex items-center justify-between lg:justify-end gap-2 pt-2 lg:pt-0 border-t border-soft-divider lg:border-t-0 shrink-0 px-1 lg:px-0">
+          <span id="resumoPaginaTopo" class="text-xs font-semibold text-soft-faint lg:hidden"></span>
           <button
             type="button"
             onclick="alternarTodosCards()"
             id="btnExpandirTodos"
-            class="btn-plush-lilac inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-kawaii-lilac-deep px-4 py-2 rounded-full cursor-pointer shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M6 8L10 4L14 8M6 12L10 16L14 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-soft-lilac-deep bg-soft-lilac-soft hover:bg-soft-lilac-pastel/60 border border-soft-lilac-border px-3.5 py-2 rounded-full transition-all active:scale-95 cursor-pointer shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M6 8L10 4L14 8M6 12L10 16L14 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Expandir todos</span>
           </button>
         </div>
       </div>
 
-      <!-- AVISO ESTILO CARTA AÉREA NA ABA "NA GOM" -->
+      <!-- AVISO CLICÁVEL NA ABA "NA GOM" (LIMPO E CHARMOSO) -->
       <div
         id="bannerSolicitarNaGom"
         onclick="abrirModalEnvio()"
         role="button"
         tabindex="0"
         onkeypress="if(event.key === 'Enter' || event.key === ' ') abrirModalEnvio()"
-        class="group hidden airmail-frame rounded-[26px] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition-transform duration-200 hover:-translate-y-1 active:translate-y-0.5 shadow-[0_6px_0_rgba(247,205,219,0.6)] reveal-up">
+        class="group hidden bg-gradient-to-r from-soft-pink-soft via-white to-soft-lilac-soft/70 border border-soft-pink-border hover:border-soft-pink rounded-3xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition-all duration-200 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.99] reveal-soft">
         <div class="flex items-center gap-3.5">
-          <span class="w-12 h-12 rounded-2xl bg-kawaii-pink-soft border-2 border-kawaii-pink flex items-center justify-center shrink-0 icon-wiggle">
-            <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
-              <rect x="4" y="10" width="20" height="13" rx="3.5" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8"/>
-              <path d="M3 10.5C3 8.8 4.3 7.5 6 7.5H22C23.7 7.5 25 8.8 25 10.5V11.5H3V10.5Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/>
-              <path d="M14 7.5V23" stroke="#5E3648" stroke-width="1.8"/>
-              <path d="M14 7.5C12.3 4.5 9 4.8 9 6.6C9 7.6 11.2 7.5 14 7.5Z" fill="#FF85A8" stroke="#5E3648" stroke-width="1.5"/>
-              <path d="M14 7.5C15.7 4.5 19 4.8 19 6.6C19 7.6 16.8 7.5 14 7.5Z" fill="#FF85A8" stroke="#5E3648" stroke-width="1.5"/>
+          <span class="w-11 h-11 rounded-2xl bg-white border border-soft-pink-border flex items-center justify-center shrink-0 icon-nudge">
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+              <rect x="4.5" y="10.5" width="19" height="12.5" rx="3" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/>
+              <path d="M3.5 10.5C3.5 9.1 4.6 8 6 8H22C23.4 8 24.5 9.1 24.5 10.5V11.5H3.5V10.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
+              <path d="M14 8V23" stroke="#7A4E63" stroke-width="1.5"/>
+              <path d="M14 8C12.4 5.2 9.5 5.6 9.5 7.2C9.5 8 11.5 8 14 8Z" fill="#F27BA0" stroke="#7A4E63" stroke-width="1.3"/>
+              <path d="M14 8C15.6 5.2 18.5 5.6 18.5 7.2C18.5 8 16.5 8 14 8Z" fill="#F27BA0" stroke="#7A4E63" stroke-width="1.3"/>
             </svg>
           </span>
           <div>
-            <p class="font-display text-base font-bold text-kawaii-ink">Suas encomendas chegaram na GOM!</p>
-            <p class="text-xs font-bold text-kawaii-pink-deep">Clique aqui para solicitar envio dos seus itens</p>
+            <p class="font-display text-[15px] font-semibold text-soft-ink">Suas encomendas chegaram na GOM</p>
+            <p class="text-xs font-semibold text-soft-pink-deep">Clique aqui para solicitar envio dos seus itens</p>
           </div>
         </div>
-        <span class="btn-plush-pink inline-flex items-center justify-center gap-1.5 text-white font-display font-semibold text-sm px-5 py-2.5 rounded-full shrink-0">
+        <span class="inline-flex items-center justify-center gap-1.5 bg-soft-pink group-hover:bg-soft-pink-hover text-white font-display font-medium text-sm px-5 py-2.5 rounded-full shadow-soft-btn transition-colors shrink-0">
           <span>Solicitar envio</span>
-          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- GRADE HORIZONTAL DE CARTÕES DE CEGs + PAGINAÇÃO           -->
+    <!-- GRADE HORIZONTAL DE CEGs (3 COLUNAS) + PAGINAÇÃO          -->
     <!-- ========================================================= -->
     <main>
-      <div id="resultados" class="grid-stage grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start"></div>
+      <div id="resultados" class="grid-stage grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
 
-      <!-- Paginação Fofa -->
-      <div id="paginacaoContainer" class="hidden mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white border-2 border-kawaii-pink-border rounded-[24px] px-5 py-3.5 card-stationery">
-        <p id="paginacaoInfo" class="text-xs font-extrabold text-kawaii-muted tabular-nums"></p>
-        <div id="paginacaoControles" class="flex items-center gap-2"></div>
+      <!-- Barra de Paginação -->
+      <div id="paginacaoContainer" class="hidden mt-7 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white border border-soft-border rounded-3xl px-5 py-3 shadow-card">
+        <p id="paginacaoInfo" class="text-xs font-semibold text-soft-muted tabular-nums"></p>
+        <div id="paginacaoControles" class="flex items-center gap-1.5"></div>
       </div>
     </main>
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: PAGAMENTO & ENVIO DE COMPROVANTE                 -->
+  <!-- MODAL 1: INFORMAÇÕES DE PAGAMENTO & COMPROVANTE           -->
   <!-- ========================================================= -->
-  <div id="modalPagamento" onclick="if(event.target === this) fecharModalPagamento()" class="modal-backdrop hidden fixed inset-0 bg-[#4A2E3D]/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5">
-    <div class="modal-panel bg-white rounded-[32px] max-w-2xl w-full border-2 border-kawaii-pink shadow-[0_24px_60px_-14px_rgba(74,46,61,0.35)] relative max-h-[92vh] flex flex-col overflow-hidden">
+  <div id="modalPagamento" onclick="if(event.target === this) fecharModalPagamento()" class="modal-backdrop hidden fixed inset-0 bg-[#432D3A]/40 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel bg-white rounded-[28px] max-w-2xl w-full border border-soft-border shadow-modal relative max-h-[92vh] flex flex-col overflow-hidden">
 
-      <!-- Cabeçalho Pastel -->
-      <div class="px-5 py-4 md:px-6 md:py-5 bg-gradient-to-r from-kawaii-pink-soft via-kawaii-yellow-soft to-kawaii-blue-soft border-b-2 border-dashed border-kawaii-pink flex items-center justify-between gap-3 shrink-0">
+      <!-- Cabeçalho -->
+      <div class="px-5 py-4 md:px-6 md:py-5 bg-gradient-to-r from-soft-pink-soft/80 via-soft-bg to-soft-blue-soft/60 border-b border-soft-divider flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3">
-          <span class="w-11 h-11 rounded-2xl bg-white border-2 border-kawaii-pink flex items-center justify-center shadow-[0_3px_0_#F7B8CA] shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
-              <rect x="3" y="7" width="22" height="15" rx="4" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/>
-              <rect x="3" y="10.5" width="22" height="3.5" fill="#FF85A8" stroke="#5E3648" stroke-width="1.5"/>
-              <rect x="6.5" y="16.5" width="6" height="2.6" rx="1.2" fill="#FFFFFF" stroke="#5E3648" stroke-width="1.3"/>
-              <circle cx="20" cy="17.8" r="2.2" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.4"/>
+          <span class="w-10 h-10 rounded-2xl bg-white border border-soft-pink-border flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
+              <rect x="3.5" y="7.5" width="21" height="14" rx="3.5" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
+              <rect x="3.5" y="11" width="21" height="3.2" fill="#F27BA0" stroke="#7A4E63" stroke-width="1.3"/>
+              <circle cx="20" cy="17.8" r="1.8" fill="#CFE2F3"/>
             </svg>
           </span>
           <div>
-            <h3 class="font-display text-xl font-bold text-kawaii-ink leading-tight">Informações de Pagamento</h3>
-            <p class="text-xs font-semibold text-kawaii-muted mt-0.5">Marque os itens, faça o Pix e anexe o comprovante aqui</p>
+            <h3 class="font-display text-lg font-semibold text-soft-ink leading-tight">Informações de Pagamento</h3>
+            <p class="text-xs text-soft-muted mt-0.5">Marque os itens, faça o pagamento e anexe o comprovante</p>
           </div>
         </div>
         <button
           type="button"
           onclick="fecharModalPagamento()"
           aria-label="Fechar janela de pagamento"
-          class="w-10 h-10 rounded-2xl bg-white hover:bg-kawaii-pink-soft text-kawaii-pink-deep border-2 border-kawaii-pink flex items-center justify-center transition-all hover:rotate-90 active:scale-90 cursor-pointer shrink-0 shadow-[0_2px_0_#F7B8CA]">
-          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          class="w-9 h-9 rounded-2xl bg-white hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep border border-soft-border flex items-center justify-center transition-all active:scale-90 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
 
       <!-- Conteúdo Rolável -->
-      <div class="p-5 md:p-6 space-y-5 overflow-y-auto custom-scroll flex-1 bg-kawaii-cream/60">
+      <div class="p-5 md:p-6 space-y-5 overflow-y-auto custom-scroll flex-1 bg-soft-bg/60">
 
         <!-- Passo 1 -->
         <div>
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-kawaii-pink-bright text-white font-display text-xs font-bold inline-flex items-center justify-center shadow-[0_2px_0_#D94B78]">1</span>
-              <span class="text-xs font-extrabold text-kawaii-ink">Selecione os itens que deseja pagar agora</span>
+              <span class="w-5 h-5 rounded-full bg-soft-pink text-white font-display text-[11px] font-medium inline-flex items-center justify-center">1</span>
+              <span class="text-xs font-bold text-soft-ink">Selecione os itens que deseja pagar agora</span>
             </div>
             <button
               type="button"
               onclick="alternarSelecaoTodosPagamentos()"
               id="btnSelecionarTodosPag"
-              class="text-xs font-extrabold text-kawaii-lilac-deep hover:text-kawaii-pink-deep bg-kawaii-lilac-soft px-3 py-1 rounded-full border border-kawaii-lilac-border transition cursor-pointer">
+              class="text-xs font-bold text-soft-lilac-deep hover:text-soft-pink-deep bg-soft-lilac-soft px-3 py-1 rounded-full border border-soft-lilac-border transition cursor-pointer">
               Selecionar todos
             </button>
           </div>
 
-          <div id="listaSeletorPagamento" class="space-y-2 overflow-y-auto max-h-48 p-3 bg-white rounded-[22px] border-2 border-kawaii-pink-border custom-scroll">
+          <div id="listaSeletorPagamento" class="space-y-1.5 overflow-y-auto max-h-48 p-2.5 bg-white rounded-2xl border border-soft-border custom-scroll">
             <!-- Preenchido via JS -->
           </div>
         </div>
 
-        <!-- Total Selecionado em Amarelo Manteiga -->
-        <div class="bg-kawaii-yellow/75 border-2 border-dashed border-kawaii-yellow-bright rounded-[22px] px-4 py-3.5 flex items-center justify-between gap-3 shadow-[0_4px_0_#F3D586]">
+        <!-- Total Selecionado -->
+        <div class="bg-soft-yellow-soft border border-soft-yellow-border rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-2xl bg-white border-2 border-kawaii-yellow-border flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="8.5" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/>
-                <path d="M12 7.5V16.5M9.5 10.2C9.5 9.2 10.6 8.6 12 8.6C13.4 8.6 14.3 9.2 14.3 10.2C14.3 11.2 13.3 11.6 12 11.9C10.7 12.2 9.5 12.7 9.5 13.8C9.5 14.9 10.6 15.5 12 15.5C13.4 15.5 14.5 14.9 14.5 13.8" stroke="#5E3648" stroke-width="1.7" stroke-linecap="round"/>
+            <span class="w-9 h-9 rounded-xl bg-white border border-soft-yellow-border flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
+                <path d="M12 7.5V16.5M9.6 10.2C9.6 9.3 10.6 8.7 12 8.7C13.3 8.7 14.2 9.3 14.2 10.2C14.2 11.1 13.3 11.5 12 11.8C10.7 12.1 9.6 12.6 9.6 13.7C9.6 14.7 10.6 15.3 12 15.3C13.4 15.3 14.4 14.7 14.4 13.7" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/>
               </svg>
             </span>
             <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-kawaii-yellow-deep">Total Selecionado</p>
-              <p id="qtdSelecionadaLabel" class="text-xs font-bold text-kawaii-muted">Nenhum item selecionado</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-soft-yellow-deep">Total Selecionado</p>
+              <p id="qtdSelecionadaLabel" class="text-xs text-soft-muted">Nenhum item selecionado</p>
             </div>
           </div>
-          <span id="valorTotalSelecionado" class="font-display text-2xl sm:text-3xl font-bold text-kawaii-ink tabular-nums">R$ 0,00</span>
+          <span id="valorTotalSelecionado" class="font-display text-2xl font-semibold text-soft-ink tabular-nums">R$ 0,00</span>
         </div>
 
-        <!-- Blocos: Chave Pix (Rosa) & Cartão/WhatsApp (Azul Bebê) -->
+        <!-- Blocos Pix e Cartão -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <!-- Pix -->
-          <div class="bg-kawaii-pink-soft border-2 border-kawaii-pink rounded-[24px] p-4 flex flex-col justify-between gap-3 shadow-[0_4px_0_#F6C3D3]">
+          <div class="bg-white border border-soft-pink-border rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between mb-2.5">
-                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-kawaii-pink-deep">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-soft-pink-deep">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 20C12 20 4.5 15.2 4.5 9.6C4.5 6.9 6.6 5 9 5C10.5 5 11.5 5.8 12 6.8C12.5 5.8 13.5 5 15 5C17.4 5 19.5 6.9 19.5 9.6C19.5 15.2 12 20 12 20Z" fill="#FF85A8" stroke="#5E3648" stroke-width="1.7"/>
+                    <path d="M12 19.8C12 19.8 4.8 15.2 4.8 9.8C4.8 7.2 6.8 5.4 9.1 5.4C10.5 5.4 11.5 6.1 12 7.1C12.5 6.1 13.5 5.4 14.9 5.4C17.2 5.4 19.2 7.2 19.2 9.8C19.2 15.2 12 19.8 12 19.8Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/>
                   </svg>
                   Chave Pix
                 </span>
-                <span class="text-[10px] font-extrabold text-kawaii-pink-deep bg-white border border-kawaii-pink px-2.5 py-0.5 rounded-full">PicPay</span>
+                <span class="text-[10px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-2.5 py-0.5 rounded-full">PicPay</span>
               </div>
 
-              <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-2xl border-2 border-kawaii-pink-border">
-                <span id="chavePixTexto" class="text-xs font-extrabold text-kawaii-ink select-all truncate">bighug.cegs@gmail.com</span>
+              <div class="flex items-center justify-between gap-2 bg-soft-blush px-3 py-2 rounded-xl border border-soft-pink-border/80">
+                <span id="chavePixTexto" class="text-xs font-bold text-soft-ink select-all truncate">bighug.cegs@gmail.com</span>
                 <button
                   type="button"
                   onclick="copiarTexto('chavePixTexto', 'Chave Pix copiada com sucesso!', this, event)"
-                  class="btn-plush-pink inline-flex items-center gap-1 text-[11px] font-extrabold text-white px-3 py-1.5 rounded-xl cursor-pointer shrink-0">
-                  <span>Copiar</span>
+                  class="bg-soft-pink hover:bg-soft-pink-hover active:scale-95 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition cursor-pointer shrink-0">
+                  Copiar
                 </button>
               </div>
             </div>
 
-            <div class="text-[11px] text-kawaii-muted font-semibold leading-relaxed bg-white/80 rounded-2xl px-3 py-2 border border-kawaii-pink-border/70">
-              <strong class="text-kawaii-ink font-extrabold">Titular:</strong> Isabela Esteves Fernandes<br>
-              <strong class="text-kawaii-ink font-extrabold">Banco:</strong> PicPay
+            <div class="text-[11px] text-soft-muted leading-relaxed pt-2 border-t border-soft-divider">
+              <strong class="text-soft-ink font-semibold">Titular:</strong> Isabela Esteves Fernandes<br>
+              <strong class="text-soft-ink font-semibold">Banco:</strong> PicPay
             </div>
           </div>
 
           <!-- Cartão / WhatsApp -->
-          <div class="bg-kawaii-blue-soft border-2 border-kawaii-blue rounded-[24px] p-4 flex flex-col justify-between gap-3 shadow-[0_4px_0_#C2DCF5]">
+          <div class="bg-white border border-soft-blue-border rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between mb-2.5">
-                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-kawaii-blue-deep">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-soft-blue-deep">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
-                    <path d="M20 11.5C20 15.6 16.4 19 12 19C10.7 19 9.5 18.7 8.4 18.2L4 19.5L5.2 15.6C4.4 14.4 4 13 4 11.5C4 7.4 7.6 4 12 4C16.4 4 20 7.4 20 11.5Z" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.7" stroke-linejoin="round"/>
-                    <circle cx="9.5" cy="11.5" r="1" fill="#5E3648"/>
-                    <circle cx="12" cy="11.5" r="1" fill="#5E3648"/>
-                    <circle cx="14.5" cy="11.5" r="1" fill="#5E3648"/>
+                    <path d="M19.5 11.5C19.5 15.4 16.1 18.6 12 18.6C10.8 18.6 9.6 18.3 8.6 17.8L4.5 19L5.6 15.4C4.9 14.3 4.5 12.9 4.5 11.5C4.5 7.6 7.9 4.4 12 4.4C16.1 4.4 19.5 7.6 19.5 11.5Z" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+                    <circle cx="9.6" cy="11.5" r="0.9" fill="#7A4E63"/>
+                    <circle cx="12" cy="11.5" r="0.9" fill="#7A4E63"/>
+                    <circle cx="14.4" cy="11.5" r="0.9" fill="#7A4E63"/>
                   </svg>
                   Pagar com Cartão?
                 </span>
-                <span class="text-[10px] font-extrabold text-kawaii-blue-deep bg-white border border-kawaii-blue px-2.5 py-0.5 rounded-full">WhatsApp</span>
+                <span class="text-[10px] font-bold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-2.5 py-0.5 rounded-full">WhatsApp</span>
               </div>
 
-              <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-2xl border-2 border-kawaii-blue-border">
-                <span id="telefoneCartao" class="text-xs font-extrabold text-kawaii-ink truncate">+55 11 92239-1357</span>
+              <div class="flex items-center justify-between gap-2 bg-soft-blue-soft/60 px-3 py-2 rounded-xl border border-soft-blue-border/80">
+                <span id="telefoneCartao" class="text-xs font-bold text-soft-ink truncate">+55 11 92239-1357</span>
                 <button
                   type="button"
                   onclick="copiarTexto('telefoneCartao', 'Número do WhatsApp copiado!', this, event)"
-                  class="btn-plush-blue inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-blue-deep px-3 py-1.5 rounded-xl cursor-pointer shrink-0">
-                  <span>Copiar</span>
+                  class="bg-soft-blue hover:bg-soft-blue-deep active:scale-95 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition cursor-pointer shrink-0">
+                  Copiar
                 </button>
               </div>
             </div>
@@ -1023,34 +838,34 @@
               href="https://wa.me/5511922391357"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 w-full text-xs font-extrabold text-kawaii-mint-deep bg-kawaii-mint-soft hover:bg-kawaii-mint border-2 border-kawaii-mint-border py-2.5 rounded-2xl shadow-[0_3px_0_#B5E6D0] transition active:translate-y-0.5">
+              class="inline-flex items-center justify-center gap-1.5 w-full text-xs font-bold text-soft-mint-deep bg-soft-mint-soft hover:bg-soft-mint-pastel/60 border border-soft-mint-border py-2 rounded-xl transition active:scale-[0.98]">
               <span>Chamar no WhatsApp</span>
-              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
         </div>
 
-        <!-- Passo 2: Anexar Comprovante (Lilás Lavanda) -->
-        <div class="bg-kawaii-lilac-soft border-2 border-kawaii-lilac-border rounded-[24px] p-4 shadow-[0_4px_0_#D8C3FC]">
+        <!-- Passo 2: Anexar Comprovante -->
+        <div class="bg-soft-lilac-soft/65 border border-soft-lilac-border rounded-2xl p-4">
           <div class="flex items-center gap-2 mb-1">
-            <span class="w-6 h-6 rounded-full bg-kawaii-lilac-bright text-white font-display text-xs font-bold inline-flex items-center justify-center shadow-[0_2px_0_#7F59D4]">2</span>
-            <span class="text-xs font-extrabold text-kawaii-lilac-deep">Anexar Comprovante (JPG, PNG ou PDF)</span>
+            <span class="w-5 h-5 rounded-full bg-soft-lilac text-white font-display text-[11px] font-medium inline-flex items-center justify-center">2</span>
+            <span class="text-xs font-bold text-soft-lilac-deep">Anexar Comprovante (JPG, PNG ou PDF)</span>
           </div>
-          <p class="text-[11px] font-semibold text-kawaii-muted mb-3 pl-8">
-            Selecione o arquivo do comprovante e clique em <strong>Confirmar Pagamento</strong> abaixo!
+          <p class="text-[11px] text-soft-muted mb-3 pl-7">
+            Anexe o arquivo do comprovante e clique em <strong>Confirmar Pagamento</strong> abaixo.
           </p>
 
           <label
             for="inputArquivoComprovante"
-            class="group flex flex-col sm:flex-row items-center gap-3 p-3.5 rounded-2xl bg-white border-2 border-dashed border-kawaii-lilac-bright/70 hover:border-kawaii-pink-bright hover:bg-kawaii-pink-soft/30 transition-all cursor-pointer">
-            <span class="btn-plush-lilac inline-flex items-center gap-1.5 text-kawaii-lilac-deep font-extrabold text-xs px-4 py-2 rounded-xl shrink-0">
+            class="group flex flex-col sm:flex-row items-center gap-3 p-3 rounded-xl bg-white border border-dashed border-soft-lilac/60 hover:border-soft-pink hover:bg-soft-pink-soft/25 transition-all cursor-pointer">
+            <span class="inline-flex items-center gap-1.5 bg-soft-lilac-soft group-hover:bg-soft-lilac-pastel/70 text-soft-lilac-deep border border-soft-lilac-border font-bold text-xs px-3.5 py-2 rounded-xl transition shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
-                <path d="M12 16V7M12 7L8.5 10.5M12 7L15.5 10.5" stroke="#5E3648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M5 16.5V17.5C5 18.9 6.1 20 7.5 20H16.5C17.9 20 19 18.9 19 17.5V16.5" stroke="#5E3648" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 16V7M12 7L8.5 10.5M12 7L15.5 10.5" stroke="#6F4EC2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 16.5V17.5C5 18.9 6.1 20 7.5 20H16.5C17.9 20 19 18.9 19 17.5V16.5" stroke="#6F4EC2" stroke-width="1.8" stroke-linecap="round"/>
               </svg>
               <span>Escolher arquivo</span>
             </span>
-            <span id="nomeArquivoSelecionado" class="text-xs text-kawaii-muted font-bold truncate max-w-full text-center sm:text-left">
+            <span id="nomeArquivoSelecionado" class="text-xs text-soft-muted font-semibold truncate max-w-full text-center sm:text-left">
               Nenhum arquivo selecionado
             </span>
             <input
@@ -1062,24 +877,24 @@
             >
           </label>
 
-          <div id="statusEnvioComprovante" class="hidden mt-3 text-xs font-extrabold text-center py-2.5 px-3.5 rounded-2xl"></div>
+          <div id="statusEnvioComprovante" class="hidden mt-3 text-xs font-bold text-center py-2.5 px-3.5 rounded-xl"></div>
         </div>
       </div>
 
-      <!-- Rodapé do Modal -->
-      <div class="px-5 py-4 md:px-6 bg-white border-t-2 border-dashed border-kawaii-pink-border grid grid-cols-2 gap-3 shrink-0">
+      <!-- Rodapé -->
+      <div class="px-5 py-4 md:px-6 bg-white border-t border-soft-divider grid grid-cols-2 gap-2.5 shrink-0">
         <button
           type="button"
           onclick="fecharModalPagamento()"
-          class="btn-plush-cream w-full inline-flex items-center justify-center gap-1.5 text-kawaii-ink font-display font-semibold py-3 rounded-2xl cursor-pointer text-sm">
-          <span>Cancelar</span>
+          class="w-full bg-soft-bg hover:bg-soft-pink-soft active:scale-[0.98] text-soft-ink border border-soft-border font-display font-medium py-3 rounded-2xl transition cursor-pointer text-sm">
+          Cancelar
         </button>
         <button
           type="button"
           id="btnEnviarComprovante"
           onclick="enviarComprovanteDrive(event)"
-          class="btn-plush-pink w-full inline-flex items-center justify-center gap-1.5 text-white font-display font-semibold py-3 rounded-2xl cursor-pointer text-sm disabled:opacity-70 disabled:cursor-wait">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.1 7.6L18 8.3L13.5 12.1L14.8 18L10 14.9L5.2 18L6.5 12.1L2 8.3L7.9 7.6L10 2Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          class="w-full inline-flex items-center justify-center gap-1.5 bg-soft-pink hover:bg-soft-pink-hover active:scale-[0.98] text-white font-display font-medium py-3 rounded-2xl transition shadow-soft-btn cursor-pointer text-sm disabled:opacity-70 disabled:cursor-wait">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 2.5L11.9 7.6L17.3 8.2L13.1 11.8L14.3 17.2L10 14.4L5.7 17.2L6.9 11.8L2.7 8.2L8.1 7.6L10 2.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.3" stroke-linejoin="round"/></svg>
           <span>Confirmar Pagamento</span>
         </button>
       </div>
@@ -1087,19 +902,18 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: FOTOS DO SET (ESTILO POLAROID)                   -->
+  <!-- MODAL 2: FOTOS DO SET                                     -->
   <!-- ========================================================= -->
-  <div id="modalFoto" onclick="if(event.target === this) fecharModalFoto()" class="modal-backdrop hidden fixed inset-0 bg-[#4A2E3D]/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5">
-    <div class="modal-panel bg-white rounded-[32px] max-w-2xl w-full border-2 border-kawaii-pink shadow-[0_24px_60px_-14px_rgba(74,46,61,0.35)] relative max-h-[90vh] flex flex-col overflow-hidden">
+  <div id="modalFoto" onclick="if(event.target === this) fecharModalFoto()" class="modal-backdrop hidden fixed inset-0 bg-[#432D3A]/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel bg-white rounded-[28px] max-w-2xl w-full border border-soft-border shadow-modal relative max-h-[90vh] flex flex-col overflow-hidden">
 
-      <div class="px-5 py-4 md:px-6 bg-gradient-to-r from-kawaii-pink-soft via-white to-kawaii-lilac-soft border-b-2 border-dashed border-kawaii-pink flex items-center justify-between gap-3 shrink-0">
-        <h3 id="tituloModalFoto" class="font-display text-lg font-bold text-kawaii-ink flex items-center gap-2.5 truncate">
-          <span class="w-10 h-10 rounded-2xl bg-white border-2 border-kawaii-pink flex items-center justify-center shadow-[0_2px_0_#F7B8CA] shrink-0">
+      <div class="px-5 py-4 md:px-6 bg-gradient-to-r from-soft-pink-soft/80 via-soft-bg to-soft-lilac-soft/60 border-b border-soft-divider flex items-center justify-between gap-3 shrink-0">
+        <h3 id="tituloModalFoto" class="font-display text-lg font-semibold text-soft-ink flex items-center gap-2.5 truncate">
+          <span class="w-9 h-9 rounded-2xl bg-white border border-soft-pink-border flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="6.5" width="18" height="13" rx="3.5" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8"/>
-              <path d="M8.5 6.5L10 4.5H14L15.5 6.5" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8" stroke-linejoin="round"/>
-              <circle cx="12" cy="13" r="3.5" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.8"/>
-              <circle cx="17.5" cy="9.5" r="1" fill="#FFF2CC"/>
+              <rect x="3.5" y="7" width="17" height="12" rx="3" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/>
+              <path d="M8.8 7L10.2 5H13.8L15.2 7" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="12" cy="13" r="3.2" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5"/>
             </svg>
           </span>
           <span class="truncate">Fotos do Set</span>
@@ -1108,18 +922,18 @@
           type="button"
           onclick="fecharModalFoto()"
           aria-label="Fechar fotos"
-          class="w-10 h-10 rounded-2xl bg-white hover:bg-kawaii-pink-soft text-kawaii-pink-deep border-2 border-kawaii-pink flex items-center justify-center transition-all hover:rotate-90 active:scale-90 cursor-pointer shrink-0 shadow-[0_2px_0_#F7B8CA]">
-          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          class="w-9 h-9 rounded-2xl bg-white hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep border border-soft-border flex items-center justify-center transition-all active:scale-90 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
 
-      <div id="conteudoFotoModal" class="p-4 md:p-6 overflow-y-auto custom-scroll flex-1 space-y-5 text-center bg-kawaii-cream/70"></div>
+      <div id="conteudoFotoModal" class="p-4 md:p-5 overflow-y-auto custom-scroll flex-1 space-y-4 text-center bg-soft-bg/60"></div>
 
-      <div class="px-5 py-4 md:px-6 bg-white border-t-2 border-dashed border-kawaii-pink-border shrink-0">
+      <div class="px-5 py-4 md:px-6 bg-white border-t border-soft-divider shrink-0">
         <button
           type="button"
           onclick="fecharModalFoto()"
-          class="btn-plush-pink w-full text-white font-display font-semibold py-3 rounded-2xl cursor-pointer text-sm">
+          class="w-full bg-soft-pink hover:bg-soft-pink-hover active:scale-[0.98] text-white font-display font-medium py-3 rounded-2xl transition shadow-soft-btn cursor-pointer text-sm">
           Fechar Galeria
         </button>
       </div>
@@ -1129,49 +943,49 @@
   <!-- ========================================================= -->
   <!-- MODAL 3: SOLICITAR ENVIO (ESCOLHA DA GOM)                 -->
   <!-- ========================================================= -->
-  <div id="modalEnvio" onclick="if(event.target === this) fecharModalEnvio()" class="modal-backdrop hidden fixed inset-0 bg-[#4A2E3D]/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="modal-panel bg-white rounded-[32px] max-w-md w-full border-2 border-kawaii-pink shadow-[0_24px_60px_-14px_rgba(74,46,61,0.35)] relative overflow-hidden">
+  <div id="modalEnvio" onclick="if(event.target === this) fecharModalEnvio()" class="modal-backdrop hidden fixed inset-0 bg-[#432D3A]/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-[28px] max-w-md w-full border border-soft-border shadow-modal relative overflow-hidden">
 
-      <div class="px-6 pt-6 pb-5 bg-gradient-to-r from-kawaii-pink-soft via-kawaii-yellow-soft to-kawaii-lilac-soft border-b-2 border-dashed border-kawaii-pink text-center relative">
+      <div class="px-6 pt-6 pb-5 bg-gradient-to-r from-soft-pink-soft/80 via-soft-bg to-soft-lilac-soft/70 border-b border-soft-divider text-center relative">
         <button
           type="button"
           onclick="fecharModalEnvio()"
           aria-label="Fechar janela de envio"
-          class="absolute top-4 right-4 w-9 h-9 rounded-2xl bg-white hover:bg-kawaii-pink-soft text-kawaii-pink-deep border-2 border-kawaii-pink flex items-center justify-center transition-all hover:rotate-90 active:scale-90 cursor-pointer shadow-[0_2px_0_#F7B8CA]">
-          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          class="absolute top-4 right-4 w-9 h-9 rounded-2xl bg-white hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep border border-soft-border flex items-center justify-center transition-all active:scale-90 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
 
-        <div class="w-14 h-14 rounded-[20px] bg-white border-2 border-kawaii-pink flex items-center justify-center mx-auto mb-2.5 shadow-[0_4px_0_#F7B8CA] float-cute">
-          <svg class="w-8 h-8" viewBox="0 0 28 28" fill="none">
-            <rect x="4" y="10" width="20" height="13" rx="3.5" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8"/>
-            <path d="M3 10.5C3 8.8 4.3 7.5 6 7.5H22C23.7 7.5 25 8.8 25 10.5V11.5H3V10.5Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/>
-            <path d="M14 7.5V23" stroke="#5E3648" stroke-width="1.8"/>
-            <path d="M14 7.5C12.2 4.4 8.8 4.8 8.8 6.8C8.8 7.8 11.2 7.5 14 7.5Z" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.6"/>
-            <path d="M14 7.5C15.8 4.4 19.2 4.8 19.2 6.8C19.2 7.8 16.8 7.5 14 7.5Z" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.6"/>
+        <div class="w-12 h-12 rounded-2xl bg-white border border-soft-pink-border flex items-center justify-center mx-auto mb-2.5">
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+            <rect x="4.5" y="10.5" width="19" height="12.5" rx="3" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/>
+            <path d="M3.5 10.5C3.5 9.1 4.6 8 6 8H22C23.4 8 24.5 9.1 24.5 10.5V11.5H3.5V10.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
+            <path d="M14 8V23" stroke="#7A4E63" stroke-width="1.5"/>
+            <path d="M14 8C12.4 5.2 9.5 5.6 9.5 7.2C9.5 8 11.5 8 14 8Z" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.3"/>
+            <path d="M14 8C15.6 5.2 18.5 5.6 18.5 7.2C18.5 8 16.5 8 14 8Z" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.3"/>
           </svg>
         </div>
-        <h3 class="font-display text-xl font-bold text-kawaii-ink">Solicitar Envio</h3>
-        <p class="text-xs font-bold text-kawaii-muted mt-1">Qual GOM você deseja solicitar envio?</p>
+        <h3 class="font-display text-lg font-semibold text-soft-ink">Solicitar Envio</h3>
+        <p class="text-xs text-soft-muted mt-1">Qual GOM você deseja solicitar envio?</p>
       </div>
 
-      <div class="p-6 bg-kawaii-cream/60">
-        <div class="grid grid-cols-2 gap-4 mb-5">
+      <div class="p-6 bg-soft-bg/60">
+        <div class="grid grid-cols-2 gap-3.5 mb-5">
           <!-- Haney (SP) -->
           <a
             href="https://forms.gle/ha3risf8nvDgCEri9"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex flex-col items-center justify-center bg-kawaii-pink-soft hover:bg-[#FFE6EF] border-2 border-kawaii-pink py-5 px-3 rounded-[26px] shadow-[0_5px_0_#F6BDD0] hover:shadow-[0_7px_0_#F29AB7] hover:-translate-y-1 active:translate-y-1 transition-all duration-200 text-center">
-            <span class="w-16 h-16 rounded-[22px] bg-white border-2 border-kawaii-pink flex items-center justify-center text-3xl shadow-[0_3px_0_#F6C3D3] mb-3 icon-wiggle">
+            class="group flex flex-col items-center justify-center bg-white hover:bg-soft-pink-soft/75 border border-soft-pink-border hover:border-soft-pink py-5 px-3 rounded-3xl shadow-card hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 text-center">
+            <span class="w-14 h-14 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center text-3xl mb-2.5 icon-nudge">
               🐺
             </span>
-            <span class="font-display text-lg font-bold text-kawaii-ink leading-tight">Haney</span>
-            <span class="text-xs font-extrabold text-kawaii-pink-deep bg-white border border-kawaii-pink px-3 py-0.5 rounded-full mt-1.5">
+            <span class="font-display text-base font-semibold text-soft-ink">Haney</span>
+            <span class="text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-2.5 py-0.5 rounded-full mt-1">
               (SP)
             </span>
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-pink-deep mt-3">
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-faint group-hover:text-soft-pink-deep mt-2.5 transition-colors">
               <span>Formulário</span>
-              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </a>
 
@@ -1180,17 +994,17 @@
             href="https://forms.gle/kEnGzx8yPQQaBzNP7"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex flex-col items-center justify-center bg-kawaii-lilac-soft hover:bg-[#ECE2FF] border-2 border-kawaii-lilac-border py-5 px-3 rounded-[26px] shadow-[0_5px_0_#D5BEFC] hover:shadow-[0_7px_0_#BFA0FA] hover:-translate-y-1 active:translate-y-1 transition-all duration-200 text-center">
-            <span class="w-16 h-16 rounded-[22px] bg-white border-2 border-kawaii-lilac-border flex items-center justify-center text-3xl shadow-[0_3px_0_#D5BEFC] mb-3 icon-wiggle">
+            class="group flex flex-col items-center justify-center bg-white hover:bg-soft-lilac-soft/80 border border-soft-lilac-border hover:border-soft-lilac py-5 px-3 rounded-3xl shadow-card hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 text-center">
+            <span class="w-14 h-14 rounded-2xl bg-soft-lilac-soft border border-soft-lilac-border flex items-center justify-center text-3xl mb-2.5 icon-nudge">
               🥟
             </span>
-            <span class="font-display text-lg font-bold text-kawaii-ink leading-tight">Rena</span>
-            <span class="text-xs font-extrabold text-kawaii-lilac-deep bg-white border border-kawaii-lilac-border px-3 py-0.5 rounded-full mt-1.5">
+            <span class="font-display text-base font-semibold text-soft-ink">Rena</span>
+            <span class="text-[11px] font-bold text-soft-lilac-deep bg-soft-lilac-soft border border-soft-lilac-border px-2.5 py-0.5 rounded-full mt-1">
               (RJ)
             </span>
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-lilac-deep mt-3">
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-faint group-hover:text-soft-lilac-deep mt-2.5 transition-colors">
               <span>Formulário</span>
-              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </a>
         </div>
@@ -1198,7 +1012,7 @@
         <button
           type="button"
           onclick="fecharModalEnvio()"
-          class="btn-plush-cream w-full text-kawaii-ink font-display font-semibold py-3 rounded-2xl cursor-pointer text-sm">
+          class="w-full bg-white hover:bg-soft-pink-soft active:scale-[0.98] text-soft-ink border border-soft-border font-display font-medium py-3 rounded-2xl transition cursor-pointer text-sm">
           Cancelar
         </button>
       </div>
@@ -1218,37 +1032,36 @@
     let todosExpandidos = false;
 
     /* ==========================================
-       SISTEMA DE ÍCONES KAWAII EM SVG CUSTOMIZADO
+       ÍCONES SOFT KAWAII EM SVG (TRAÇO FINO & PASTEL)
        ========================================== */
-    const KAWAII_ICONS = {
-      bag: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M5.5 9.5H18.5L19.5 19C19.6 20.1 18.7 21 17.6 21H6.4C5.3 21 4.4 20.1 4.5 19L5.5 9.5Z" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5V7.5C9 5.8 10.3 4.5 12 4.5C13.7 4.5 15 5.8 15 7.5V9.5" stroke="#5E3648" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14.8" r="2" fill="#FFF2CC"/></svg>`,
-      house: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M4.5 11.5L12 5L19.5 11.5V19C19.5 20.1 18.6 21 17.5 21H6.5C5.4 21 4.5 20.1 4.5 19V11.5Z" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.8" stroke-linejoin="round"/><rect x="9.5" y="14" width="5" height="7" rx="1.5" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.6"/></svg>`,
-      plane: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M20.5 5.5L3.5 11.5L9.5 13.8L16.5 9L11.8 15.5L14 20.5L20.5 5.5Z" fill="#E5D4FF" stroke="#5E3648" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
-      clock: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12.5" r="7.5" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/><path d="M12 8.5V12.5L14.8 14.2" stroke="#5E3648" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 4.8L4.5 6.8M17.5 4.8L19.5 6.8" stroke="#5E3648" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-      parcel: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="4" y="8.5" width="16" height="11.5" rx="3" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.8"/><path d="M3 9C3 7.6 4.1 6.5 5.5 6.5H18.5C19.9 6.5 21 7.6 21 9V10H3V9Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.8"/><path d="M12 6.5V20" stroke="#5E3648" stroke-width="1.7"/></svg>`,
-      truck: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="12" height="10" rx="2.5" fill="#C7F2DF" stroke="#5E3648" stroke-width="1.7"/><path d="M15 10H18.5L21 13V17H15V10Z" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="2.2" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.6"/><circle cx="17.5" cy="17.5" r="2.2" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.6"/></svg>`,
-      check: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#C7F2DF" stroke="#5E3648" stroke-width="1.6"/><path d="M6.5 10.3L9 12.8L13.8 7.6" stroke="#5E3648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      alert: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 2.8L17.5 16.2H2.5L10 2.8Z" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8V11.2" stroke="#5E3648" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="13.8" r="1" fill="#5E3648"/></svg>`,
-      tag: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M3 10.5V4.5C3 3.7 3.7 3 4.5 3H10.5L17 9.5L11 15.5L3 10.5Z" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6.8" cy="6.8" r="1.3" fill="#FFFFFF" stroke="#5E3648" stroke-width="1.2"/></svg>`,
-      bell: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 3C7.2 3 5.5 5.2 5.5 8V11.5L4 13.5H16L14.5 11.5V8C14.5 5.2 12.8 3 10 3Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.3 15.5C8.7 16.3 9.3 16.8 10 16.8C10.7 16.8 11.3 16.3 11.7 15.5" stroke="#5E3648" stroke-width="1.6" stroke-linecap="round"/></svg>`,
-      letter: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.5"/><path d="M3.5 6L10 10.8L16.5 6" stroke="#5E3648" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      calendar: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><rect x="3" y="4.5" width="14" height="12.5" rx="2.8" fill="#FFFFFF" stroke="#5E3648" stroke-width="1.5"/><path d="M3 8.2H17" stroke="#5E3648" stroke-width="1.5"/><path d="M6.5 2.8V5.5M13.5 2.8V5.5" stroke="#5E3648" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="12.5" r="1.5" fill="#FF85A8"/></svg>`,
-      tax: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.5"/><path d="M10 6.5V13.5M8.2 8.5C8.2 7.8 9 7.3 10 7.3C11 7.3 11.7 7.8 11.7 8.5C11.7 9.2 11 9.6 10 9.8C9 10 8.2 10.4 8.2 11.2C8.2 12 9 12.5 10 12.5C11 12.5 11.8 12 11.8 11.2" stroke="#5E3648" stroke-width="1.4" stroke-linecap="round"/></svg>`,
-      camera: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="3" y="6.5" width="18" height="13" rx="3.5" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.7"/><path d="M8.5 6.5L10 4.5H14L15.5 6.5" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="#CFE2F3" stroke="#5E3648" stroke-width="1.7"/></svg>`,
-      user: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.8" fill="#E5D4FF" stroke="#5E3648" stroke-width="1.7"/><path d="M5.5 19.5C5.5 16.2 8.4 14 12 14C15.6 14 18.5 16.2 18.5 19.5" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.7" stroke-linecap="round"/></svg>`,
-      chevron: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      star: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.1 7.6L18 8.3L13.5 12.1L14.8 18L10 14.9L5.2 18L6.5 12.1L2 8.3L7.9 7.6L10 2Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.5" stroke-linejoin="round"/></svg>`
+    const SOFT_ICONS = {
+      bag: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M5.5 9.5H18.5L19.4 18.8C19.5 19.9 18.6 20.8 17.5 20.8H6.5C5.4 20.8 4.5 19.9 4.6 18.8L5.5 9.5Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 9.5V7.6C9.2 6 10.4 4.8 12 4.8C13.6 4.8 14.8 6 14.8 7.6V9.5" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      house: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M4.8 11.4L12 5.2L19.2 11.4V18.8C19.2 19.9 18.3 20.8 17.2 20.8H6.8C5.7 20.8 4.8 19.9 4.8 18.8V11.4Z" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/><rect x="9.6" y="14" width="4.8" height="6.8" rx="1.4" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4"/></svg>`,
+      plane: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M20.2 5.5L3.8 11.4L9.6 13.6L16.2 9.1L11.8 15.4L13.9 20.2L20.2 5.5Z" fill="#E6D8FF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+      clock: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/><path d="M12 8.2V12.2L14.8 13.8" stroke="#7A4E63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      parcel: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="8.8" width="15" height="11" rx="2.8" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/><path d="M3.5 9C3.5 7.8 4.5 6.8 5.8 6.8H18.2C19.5 6.8 20.5 7.8 20.5 9V10H3.5V9Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/><path d="M12 6.8V19.8" stroke="#7A4E63" stroke-width="1.4"/></svg>`,
+      truck: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="3.2" y="7.2" width="11.8" height="9.6" rx="2.2" fill="#CAF2E0" stroke="#7A4E63" stroke-width="1.5"/><path d="M15 10.2H18.3L20.8 13V16.8H15V10.2Z" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7.6" cy="17.2" r="2" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4"/><circle cx="17.4" cy="17.2" r="2" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4"/></svg>`,
+      check: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" fill="#CAF2E0" stroke="#7A4E63" stroke-width="1.4"/><path d="M6.8 10.2L9 12.5L13.5 7.8" stroke="#7A4E63" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      alert: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 3L17.2 15.8H2.8L10 3Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 8V11" stroke="#7A4E63" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13.5" r="0.9" fill="#7A4E63"/></svg>`,
+      tag: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M3.2 10.4V4.8C3.2 4 3.9 3.3 4.7 3.3H10.3L16.6 9.6L11 15.2L3.2 10.4Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.4" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.2" fill="#FFFFFF" stroke="#7A4E63" stroke-width="1.1"/></svg>`,
+      bell: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 3.2C7.4 3.2 5.8 5.2 5.8 7.8V11.4L4.4 13.2H15.6L14.2 11.4V7.8C14.2 5.2 12.6 3.2 10 3.2Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 15.3C8.8 16 9.4 16.4 10 16.4C10.6 16.4 11.2 16 11.5 15.3" stroke="#7A4E63" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      letter: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><rect x="2.8" y="4.8" width="14.4" height="10.4" rx="2.4" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4"/><path d="M3.8 6.2L10 10.6L16.2 6.2" stroke="#7A4E63" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      calendar: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><rect x="3.2" y="4.6" width="13.6" height="12.2" rx="2.6" fill="#FFFFFF" stroke="#7A4E63" stroke-width="1.4"/><path d="M3.2 8.2H16.8" stroke="#7A4E63" stroke-width="1.4"/><path d="M6.6 3V5.4M13.4 3V5.4" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="12.4" r="1.4" fill="#F27BA0"/></svg>`,
+      tax: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.8" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4"/><path d="M10 6.6V13.4M8.4 8.5C8.4 7.8 9.1 7.4 10 7.4C10.9 7.4 11.6 7.8 11.6 8.5C11.6 9.1 10.9 9.5 10 9.7C9.1 9.9 8.4 10.3 8.4 11.1C8.4 11.8 9.1 12.3 10 12.3C10.9 12.3 11.6 11.8 11.6 11.1" stroke="#7A4E63" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+      camera: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7" width="17" height="12" rx="3" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/><path d="M8.8 7L10.2 5H13.8L15.2 7" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5"/></svg>`,
+      user: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.6" r="3.6" fill="#E6D8FF" stroke="#7A4E63" stroke-width="1.5"/><path d="M5.8 19.2C5.8 16.2 8.6 14 12 14C15.4 14 18.2 16.2 18.2 19.2" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      chevron: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      star: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 2.5L11.9 7.6L17.3 8.2L13.1 11.8L14.3 17.2L10 14.4L5.7 17.2L6.9 11.8L2.7 8.2L8.1 7.6L10 2.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4" stroke-linejoin="round"/></svg>`
     };
 
     document.addEventListener("DOMContentLoaded", () => {
-      // Injeta os ícones kawaii nos botões de filtro
       const mapaFiltroIcones = {
-        todos: KAWAII_ICONS.bag,
-        nacionais: KAWAII_ICONS.house,
-        inters: KAWAII_ICONS.plane,
-        pendentes: KAWAII_ICONS.clock,
-        nagom: KAWAII_ICONS.parcel,
-        recebidos: KAWAII_ICONS.truck
+        todos: SOFT_ICONS.bag,
+        nacionais: SOFT_ICONS.house,
+        inters: SOFT_ICONS.plane,
+        pendentes: SOFT_ICONS.clock,
+        nagom: SOFT_ICONS.parcel,
+        recebidos: SOFT_ICONS.truck
       };
       Object.keys(mapaFiltroIcones).forEach(k => {
         const el = document.getElementById(`icon-filtro-${k}`);
@@ -1265,36 +1078,32 @@
     });
 
     /* ==========================================
-       ANIMAÇÕES DE ESTRELINHAS, MODAIS E TOASTS
+       FEEDBACK SUAVE: ESTRELINHAS, MODAIS E TOASTS
        ========================================== */
     function soltarEstrelinhas(x, y) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const cores = ["#FF85A8", "#FFE082", "#75B8EB", "#B894FA", "#5FD1A4"];
-      const total = 10;
+      const cores = ["#F27BA0", "#FFE08A", "#8CC4F0", "#BCA0F5", "#72D4AF"];
+      const total = 7;
 
       for (let i = 0; i < total; i++) {
         const el = document.createElement("div");
         el.className = "sparkle-particle";
-        const angulo = (Math.PI * 2 * i) / total + (Math.random() * 0.4 - 0.2);
-        const dist = 36 + Math.random() * 44;
+        const angulo = (Math.PI * 2 * i) / total + (Math.random() * 0.35 - 0.17);
+        const dist = 28 + Math.random() * 32;
         const tx = Math.cos(angulo) * dist;
-        const ty = Math.sin(angulo) * dist - 16;
-        const rot = (Math.random() * 140 - 70).toFixed(0);
+        const ty = Math.sin(angulo) * dist - 12;
+        const rot = (Math.random() * 100 - 50).toFixed(0);
         const cor = cores[i % cores.length];
-        const ehCoracao = i % 3 === 0;
 
-        el.style.left = `${x - 8}px`;
-        el.style.top = `${y - 8}px`;
+        el.style.left = `${x - 6}px`;
+        el.style.top = `${y - 6}px`;
         el.style.setProperty("--tx", `${tx.toFixed(1)}px`);
         el.style.setProperty("--ty", `${ty.toFixed(1)}px`);
         el.style.setProperty("--rot", `${rot}deg`);
 
-        el.innerHTML = ehCoracao
-          ? `<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 17C10 17 3.5 12.8 3.5 8.1C3.5 5.8 5.3 4.2 7.4 4.2C8.7 4.2 9.5 4.9 10 5.7C10.5 4.9 11.3 4.2 12.6 4.2C14.7 4.2 16.5 5.8 16.5 8.1C16.5 12.8 10 17 10 17Z" fill="${cor}" stroke="#5E3648" stroke-width="1.3"/></svg>`
-          : `<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 2L12 7.5L17.8 8.2L13.3 12L14.6 17.6L10 14.6L5.4 17.6L6.7 12L2.2 8.2L8 7.5L10 2Z" fill="${cor}" stroke="#5E3648" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
-
+        el.innerHTML = `<svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M10 2L11.9 7.6L17.5 8.3L13.2 12L14.4 17.5L10 14.5L5.6 17.5L6.8 12L2.5 8.3L8.1 7.6L10 2Z" fill="${cor}" stroke="#7A4E63" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 880);
+        setTimeout(() => el.remove(), 750);
       }
     }
 
@@ -1319,7 +1128,7 @@
         if (!algumAberto) {
           document.body.style.overflow = "";
         }
-      }, 240);
+      }, 220);
     }
 
     function animarNumero(el, valorFinal, formatador) {
@@ -1328,7 +1137,7 @@
         el.textContent = formatador ? formatador(valorFinal) : String(valorFinal);
         return;
       }
-      const duracao = 520;
+      const duracao = 480;
       const inicio = performance.now();
       function passo(agora) {
         const progresso = Math.min((agora - inicio) / duracao, 1);
@@ -1347,27 +1156,27 @@
 
       const estilos = {
         sucesso: {
-          borda: "border-kawaii-mint-border shadow-[0_4px_0_#BCEBD6]",
-          iconeBg: "bg-kawaii-mint-soft border-kawaii-mint-border",
-          icone: KAWAII_ICONS.check
+          borda: "border-soft-mint-border",
+          iconeBg: "bg-soft-mint-soft border-soft-mint-border",
+          icone: SOFT_ICONS.check
         },
         aviso: {
-          borda: "border-kawaii-yellow-border shadow-[0_4px_0_#F3D586]",
-          iconeBg: "bg-kawaii-yellow-soft border-kawaii-yellow-border",
-          icone: KAWAII_ICONS.star
+          borda: "border-soft-yellow-border",
+          iconeBg: "bg-soft-yellow-soft border-soft-yellow-border",
+          icone: SOFT_ICONS.star
         },
         erro: {
-          borda: "border-kawaii-pink shadow-[0_4px_0_#F6B7C9]",
-          iconeBg: "bg-kawaii-pink-soft border-kawaii-pink",
-          icone: KAWAII_ICONS.alert
+          borda: "border-soft-pink-border",
+          iconeBg: "bg-soft-pink-soft border-soft-pink-border",
+          icone: SOFT_ICONS.alert
         }
       };
 
       const cfg = estilos[tipo] || estilos.sucesso;
       const toast = document.createElement("div");
-      toast.className = `toast-item pointer-events-auto flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border-2 text-xs font-extrabold text-kawaii-ink max-w-sm ${cfg.borda}`;
+      toast.className = `toast-item pointer-events-auto flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border shadow-card text-xs font-bold text-soft-ink max-w-sm ${cfg.borda}`;
       toast.innerHTML = `
-        <span class="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${cfg.iconeBg}">
+        <span class="w-7 h-7 rounded-xl border flex items-center justify-center shrink-0 ${cfg.iconeBg}">
           ${cfg.icone}
         </span>
         <span class="leading-snug">${mensagem}</span>
@@ -1376,8 +1185,8 @@
 
       setTimeout(() => {
         toast.classList.add("toast-out");
-        setTimeout(() => toast.remove(), 240);
-      }, 3000);
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
     }
 
     /* ==========================================
@@ -1493,7 +1302,7 @@
       const btnBuscar = document.getElementById("btnBuscar");
 
       if (!input) {
-        mostrarToast("Digite o seu @ para consultar suas caixinhas!", "aviso");
+        mostrarToast("Digite o seu @ para consultar seus itens.", "aviso");
         document.getElementById("userInput").focus();
         return;
       }
@@ -1507,7 +1316,7 @@
 
       if (btnBuscar) {
         btnBuscar.disabled = true;
-        btnBuscar.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Buscando...</span>`;
+        btnBuscar.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Buscando...</span>`;
       }
 
       try {
@@ -1547,19 +1356,19 @@
 
         if (dados.length === 0) {
           resultadosDiv.innerHTML = `
-            <div class="col-span-full bg-white p-10 rounded-[30px] text-center border-2 border-kawaii-pink-border card-stationery reveal-up">
-              <div class="w-16 h-16 rounded-[22px] bg-kawaii-pink-soft border-2 border-kawaii-pink flex items-center justify-center mx-auto mb-4 float-cute">
-                <svg class="w-9 h-9" viewBox="0 0 32 32" fill="none">
-                  <rect x="5" y="10" width="22" height="15" rx="4" fill="#FFC4CF" stroke="#5E3648" stroke-width="1.9"/>
-                  <path d="M4 10.5C4 8.8 5.3 7.5 7 7.5H25C26.7 7.5 28 8.8 28 10.5V12H4V10.5Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.9"/>
-                  <circle cx="12.5" cy="17" r="1.4" fill="#5E3648"/>
-                  <circle cx="19.5" cy="17" r="1.4" fill="#5E3648"/>
-                  <path d="M14 21C14.8 19.8 17.2 19.8 18 21" stroke="#5E3648" stroke-width="1.7" stroke-linecap="round"/>
+            <div class="col-span-full bg-white p-10 rounded-[28px] text-center border border-soft-border shadow-card reveal-soft">
+              <div class="w-14 h-14 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center mx-auto mb-3.5">
+                <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+                  <rect x="4.5" y="10.5" width="19" height="12.5" rx="3" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/>
+                  <path d="M3.5 10.5C3.5 9.1 4.6 8 6 8H22C23.4 8 24.5 9.1 24.5 10.5V11.5H3.5V10.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
+                  <circle cx="11.2" cy="16.2" r="1.2" fill="#7A4E63"/>
+                  <circle cx="16.8" cy="16.2" r="1.2" fill="#7A4E63"/>
+                  <path d="M12.5 19.6C13.2 18.7 14.8 18.7 15.5 19.6" stroke="#7A4E63" stroke-width="1.4" stroke-linecap="round"/>
                 </svg>
               </div>
-              <h3 class="font-display text-xl font-bold text-kawaii-ink">Nenhuma caixinha encontrada</h3>
-              <p class="text-sm font-semibold text-kawaii-muted mt-1.5 max-w-md mx-auto">
-                Não localizamos itens para <strong class="text-kawaii-pink-deep">${input}</strong>. Confira se digitou seu @ certinho como está na planilha!
+              <h3 class="font-display text-lg font-semibold text-soft-ink">Nenhuma caixinha encontrada</h3>
+              <p class="text-sm text-soft-muted mt-1 max-w-md mx-auto">
+                Não localizamos itens para <strong class="text-soft-pink-deep">${input}</strong>. Verifique se o @ foi digitado exatamente como está na planilha.
               </p>
             </div>`;
           return;
@@ -1603,23 +1412,23 @@
         console.error(erro);
         loading.classList.add("hidden");
         resultadosDiv.innerHTML = `
-          <div class="col-span-full bg-white p-8 rounded-[30px] text-center border-2 border-kawaii-pink card-stationery reveal-up">
-            <div class="w-14 h-14 rounded-2xl bg-kawaii-pink-soft border-2 border-kawaii-pink flex items-center justify-center mx-auto mb-3">
-              ${KAWAII_ICONS.alert}
+          <div class="col-span-full bg-white p-8 rounded-[28px] text-center border border-soft-pink-border shadow-card reveal-soft">
+            <div class="w-12 h-12 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center mx-auto mb-3">
+              ${SOFT_ICONS.alert}
             </div>
-            <h3 class="font-display text-lg font-bold text-kawaii-ink">Ops! Erro ao conectar com a planilha</h3>
-            <p class="text-xs font-semibold text-kawaii-muted mt-1 max-w-md mx-auto">Verifique sua conexão ou se publicou uma "Nova versão" em Gerenciar implantações.</p>
+            <h3 class="font-display text-base font-semibold text-soft-ink">Erro ao conectar com a planilha</h3>
+            <p class="text-xs text-soft-muted mt-1 max-w-md mx-auto">Verifique sua conexão ou se publicou uma "Nova versão" em Gerenciar implantações.</p>
           </div>`;
       } finally {
         if (btnBuscar) {
           btnBuscar.disabled = false;
-          btnBuscar.innerHTML = `<svg class="w-5 h-5 icon-wiggle shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 3L14.2 9L20.5 9.8L15.7 14L17.1 20.2L12 16.9L6.9 20.2L8.3 14L3.5 9.8L9.8 9L12 3Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Buscar</span>`;
+          btnBuscar.innerHTML = `<span>Consultar</span><svg class="w-4 h-4 icon-nudge shrink-0" viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         }
       }
     }
 
     /* ==========================================
-       FILTROS EM FORMATO DE ETIQUETAS COLORIDAS
+       FILTROS LEVES E REFINADOS
        ========================================== */
     function filtrarResultados(filtro, imediato = false) {
       filtroAtual = filtro;
@@ -1629,40 +1438,40 @@
 
       const estilosFiltro = {
         todos: {
-          ativo: "bg-kawaii-pink-bright text-white border-[#E45D86] shadow-[0_3px_0_#E45D86]",
-          inativo: "bg-kawaii-pink-soft/80 hover:bg-kawaii-pink-soft text-kawaii-pink-deep border-kawaii-pink-border",
+          ativo: "bg-soft-pink text-white border-soft-pink shadow-soft-btn",
+          inativo: "bg-soft-bg hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep border-transparent hover:border-soft-pink-border",
           badgeAtivo: "bg-white/25 text-white",
-          badgeInativo: "bg-white text-kawaii-pink-deep"
+          badgeInativo: "bg-white text-soft-muted border border-soft-border"
         },
         nacionais: {
-          ativo: "bg-kawaii-blue-bright text-white border-[#4F94CB] shadow-[0_3px_0_#4F94CB]",
-          inativo: "bg-kawaii-blue-soft/80 hover:bg-kawaii-blue-soft text-kawaii-blue-deep border-kawaii-blue-border",
+          ativo: "bg-soft-blue text-white border-soft-blue shadow-[0_6px_16px_-6px_rgba(107,174,227,0.55)]",
+          inativo: "bg-soft-bg hover:bg-soft-blue-soft text-soft-muted hover:text-soft-blue-deep border-transparent hover:border-soft-blue-border",
           badgeAtivo: "bg-white/25 text-white",
-          badgeInativo: "bg-white text-kawaii-blue-deep"
+          badgeInativo: "bg-white text-soft-muted border border-soft-border"
         },
         inters: {
-          ativo: "bg-kawaii-lilac-bright text-white border-[#825AD8] shadow-[0_3px_0_#825AD8]",
-          inativo: "bg-kawaii-lilac-soft/80 hover:bg-kawaii-lilac-soft text-kawaii-lilac-deep border-kawaii-lilac-border",
+          ativo: "bg-soft-lilac text-white border-soft-lilac shadow-[0_6px_16px_-6px_rgba(158,122,232,0.55)]",
+          inativo: "bg-soft-bg hover:bg-soft-lilac-soft text-soft-muted hover:text-soft-lilac-deep border-transparent hover:border-soft-lilac-border",
           badgeAtivo: "bg-white/25 text-white",
-          badgeInativo: "bg-white text-kawaii-lilac-deep"
+          badgeInativo: "bg-white text-soft-muted border border-soft-border"
         },
         pendentes: {
-          ativo: "bg-kawaii-yellow-bright text-white border-[#D69428] shadow-[0_3px_0_#D69428]",
-          inativo: "bg-kawaii-yellow-soft hover:bg-kawaii-yellow/70 text-kawaii-yellow-deep border-kawaii-yellow-border",
+          ativo: "bg-soft-yellow text-white border-soft-yellow shadow-[0_6px_16px_-6px_rgba(230,167,60,0.5)]",
+          inativo: "bg-soft-bg hover:bg-soft-yellow-soft text-soft-muted hover:text-soft-yellow-deep border-transparent hover:border-soft-yellow-border",
           badgeAtivo: "bg-white/25 text-white",
-          badgeInativo: "bg-white text-kawaii-yellow-deep"
+          badgeInativo: "bg-white text-soft-muted border border-soft-border"
         },
         nagom: {
-          ativo: "bg-[#F46B92] text-white border-[#D44972] shadow-[0_3px_0_#D44972]",
-          inativo: "bg-kawaii-pink-soft/70 hover:bg-kawaii-pink-soft text-kawaii-pink-deep border-kawaii-pink",
+          ativo: "bg-soft-pink-deep text-white border-soft-pink-deep shadow-soft-btn",
+          inativo: "bg-soft-bg hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep border-transparent hover:border-soft-pink-border",
           badgeAtivo: "bg-white/25 text-white",
-          badgeInativo: "bg-white text-kawaii-pink-deep"
+          badgeInativo: "bg-white text-soft-muted border border-soft-border"
         },
         recebidos: {
-          ativo: "bg-kawaii-mint-bright text-white border-[#2EA479] shadow-[0_3px_0_#2EA479]",
-          inativo: "bg-kawaii-mint-soft/85 hover:bg-kawaii-mint/60 text-kawaii-mint-deep border-kawaii-mint-border",
+          ativo: "bg-soft-mint text-white border-soft-mint shadow-[0_6px_16px_-6px_rgba(66,186,143,0.5)]",
+          inativo: "bg-soft-bg hover:bg-soft-mint-soft text-soft-muted hover:text-soft-mint-deep border-transparent hover:border-soft-mint-border",
           badgeAtivo: "bg-white/25 text-white",
-          badgeInativo: "bg-white text-kawaii-mint-deep"
+          badgeInativo: "bg-white text-soft-muted border border-soft-border"
         }
       };
 
@@ -1672,9 +1481,9 @@
         if (!btn) return;
         const ativo = chave === filtro;
         const cfg = estilosFiltro[chave];
-        btn.className = `filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-full border-2 cursor-pointer ${ativo ? cfg.ativo : cfg.inativo}`;
+        btn.className = `filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full border cursor-pointer ${ativo ? cfg.ativo : cfg.inativo}`;
         if (badge) {
-          badge.className = `text-[10px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums ${ativo ? cfg.badgeAtivo : cfg.badgeInativo}`;
+          badge.className = `text-[10px] font-bold px-1.5 py-0.5 rounded-full tabular-nums ${ativo ? cfg.badgeAtivo : cfg.badgeInativo}`;
         }
       });
 
@@ -1740,7 +1549,7 @@
       }
 
       stage.classList.add("is-transitioning");
-      setTimeout(executar, 180);
+      setTimeout(executar, 160);
     }
 
     function renderizarPaginacao() {
@@ -1771,8 +1580,8 @@
           onclick="irParaPagina(${paginaAtual - 1})"
           ${paginaAtual === 1 ? "disabled" : ""}
           aria-label="Página anterior"
-          class="btn-plush-cream inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-kawaii-ink disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M12.5 5.5L8 10L12.5 14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border border-soft-border bg-soft-bg hover:bg-soft-pink-soft hover:text-soft-pink-deep hover:border-soft-pink-border text-soft-ink transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M12.5 5.5L8 10L12.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="hidden sm:inline">Anterior</span>
         </button>
       `;
@@ -1788,15 +1597,15 @@
 
       paginas.forEach(p => {
         if (p === "...") {
-          html += `<span class="px-1 text-xs font-extrabold text-kawaii-faint select-none">···</span>`;
+          html += `<span class="px-1 text-xs font-semibold text-soft-faint select-none">…</span>`;
         } else if (p === paginaAtual) {
           html += `
-            <button type="button" aria-current="page" class="w-9 h-9 rounded-full font-display text-sm font-bold bg-kawaii-pink-bright text-white border-2 border-[#E45D86] shadow-[0_3px_0_#E45D86] tabular-nums cursor-default">
+            <button type="button" aria-current="page" class="w-8 h-8 rounded-full font-display text-sm font-medium bg-soft-pink text-white shadow-soft-btn tabular-nums cursor-default">
               ${p}
             </button>`;
         } else {
           html += `
-            <button type="button" onclick="irParaPagina(${p})" class="w-9 h-9 rounded-full font-display text-sm font-bold bg-kawaii-pink-soft hover:bg-kawaii-pink text-kawaii-pink-deep border-2 border-kawaii-pink-border transition active:scale-90 tabular-nums cursor-pointer">
+            <button type="button" onclick="irParaPagina(${p})" class="w-8 h-8 rounded-full font-display text-sm font-medium bg-soft-bg hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep border border-transparent hover:border-soft-pink-border transition active:scale-95 tabular-nums cursor-pointer">
               ${p}
             </button>`;
         }
@@ -1808,9 +1617,9 @@
           onclick="irParaPagina(${paginaAtual + 1})"
           ${paginaAtual === totalPaginas ? "disabled" : ""}
           aria-label="Próxima página"
-          class="btn-plush-cream inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-kawaii-ink disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border border-soft-border bg-soft-bg hover:bg-soft-pink-soft hover:text-soft-pink-deep hover:border-soft-pink-border text-soft-ink transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
           <span class="hidden sm:inline">Próxima</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M7.5 5.5L12 10L7.5 14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M7.5 5.5L12 10L7.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       `;
 
@@ -1825,8 +1634,8 @@
       const btn = document.getElementById("btnExpandirTodos");
       if (!btn) return;
       btn.innerHTML = expandido
-        ? `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M6 12L10 8L14 12M6 4L10 8L14 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Recolher todos</span>`
-        : `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M6 8L10 4L14 8M6 12L10 16L14 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Expandir todos</span>`;
+        ? `<svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M6 12L10 8L14 12M6 4L10 8L14 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Recolher todos</span>`
+        : `<svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><path d="M6 8L10 4L14 8M6 12L10 16L14 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Expandir todos</span>`;
     }
 
     function alternarCard(elementoGatilho) {
@@ -1855,7 +1664,7 @@
     }
 
     /* ==========================================
-       CARTÕES DE CEG ESTILO ETIQUETA / COLEÇÃO
+       CARDS DE CEG: SOFT KAWAII + MINIMAL CUTE
        ========================================== */
     function montarParcelasGrid(parcelas) {
       if (!parcelas || parcelas.length === 0) return "";
@@ -1867,53 +1676,53 @@
         let clickAttr = "";
 
         if (p.pago) {
-          corSlip = "bg-kawaii-mint-soft border-kawaii-mint-border text-kawaii-ink";
+          corSlip = "bg-soft-mint-soft/75 border-soft-mint-border text-soft-ink";
           seloStatus = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-kawaii-mint-deep border border-kawaii-mint-border shrink-0">
-              ${KAWAII_ICONS.check}
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-soft-mint-deep border border-soft-mint-border shrink-0">
+              ${SOFT_ICONS.check}
               <span>Pago</span>
             </span>`;
         } else if (p.vencida) {
-          corSlip = "bg-kawaii-pink-soft border-kawaii-pink hover:border-kawaii-pink-bright text-kawaii-ink cursor-pointer hover:-translate-y-0.5 active:translate-y-0 shadow-[0_2px_0_#F7C4D4]";
+          corSlip = "bg-soft-pink-soft/85 border-soft-pink-border hover:border-soft-pink text-soft-ink cursor-pointer hover:-translate-y-0.5 active:scale-[0.99]";
           seloStatus = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-kawaii-pink-deep border border-kawaii-pink shrink-0">
-              ${KAWAII_ICONS.alert}
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-soft-pink-deep border border-soft-pink-border shrink-0">
+              ${SOFT_ICONS.alert}
               <span>Multa</span>
             </span>`;
           clickAttr = `onclick="event.stopPropagation(); abrirModalPagamento()" title="Prazo vencido! Clique para ver dados de pagamento"`;
         } else {
-          corSlip = "bg-kawaii-yellow-soft border-kawaii-yellow-border hover:border-kawaii-yellow-bright text-kawaii-ink cursor-pointer hover:-translate-y-0.5 active:translate-y-0 shadow-[0_2px_0_#F4DC9B]";
+          corSlip = "bg-soft-yellow-soft/90 border-soft-yellow-border hover:border-soft-yellow text-soft-ink cursor-pointer hover:-translate-y-0.5 active:scale-[0.99]";
           seloStatus = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-kawaii-yellow-deep border border-kawaii-yellow-border shrink-0">
-              ${KAWAII_ICONS.clock}
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-soft-yellow-deep border border-soft-yellow-border shrink-0">
+              ${SOFT_ICONS.clock}
               <span>A pagar</span>
             </span>`;
           clickAttr = `onclick="event.stopPropagation(); abrirModalPagamento()" title="Clique para ver dados de pagamento"`;
         }
 
         const tituloLower = String(p.titulo).toLowerCase();
-        let iconeTopo = KAWAII_ICONS.calendar;
+        let iconeTopo = SOFT_ICONS.calendar;
         let labelTopo = `Prazo: ${p.prazo}`;
 
         if (tituloLower.includes("frete inter")) {
-          iconeTopo = KAWAII_ICONS.plane;
+          iconeTopo = SOFT_ICONS.plane;
           labelTopo = "Frete Inter";
         } else if (tituloLower.includes("frete")) {
-          iconeTopo = KAWAII_ICONS.truck;
+          iconeTopo = SOFT_ICONS.truck;
           labelTopo = "Frete Nacional";
         } else if (tituloLower.includes("taxa")) {
-          iconeTopo = KAWAII_ICONS.tax;
+          iconeTopo = SOFT_ICONS.tax;
           labelTopo = "Taxa";
         }
 
         html += `
-          <div ${clickAttr} class="border-2 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 transition-all duration-200 ${corSlip}">
+          <div ${clickAttr} class="border rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 transition-all duration-200 ${corSlip}">
             <div class="min-w-0">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-kawaii-muted truncate">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-soft-muted truncate">
                 ${iconeTopo}
                 <span class="truncate">${labelTopo}</span>
               </span>
-              <span class="font-display font-bold text-[15px] text-kawaii-ink tabular-nums block mt-0.5">${p.valor}</span>
+              <span class="font-display font-medium text-[15px] text-soft-ink tabular-nums block mt-0.5">${p.valor}</span>
             </div>
             ${seloStatus}
           </div>
@@ -1930,14 +1739,12 @@
 
       if (lista.length === 0) {
         resultadosDiv.innerHTML = `
-          <div class="col-span-full bg-white p-10 rounded-[30px] text-center border-2 border-kawaii-lilac-border card-stationery reveal-up">
-            <div class="w-16 h-16 rounded-[22px] bg-kawaii-lilac-soft border-2 border-kawaii-lilac-border flex items-center justify-center mx-auto mb-3 float-cute">
-              <svg class="w-8 h-8" viewBox="0 0 28 28" fill="none">
-                <path d="M14 4L16.8 11.2L24.5 12.2L18.6 17.2L20.3 24.8L14 20.8L7.7 24.8L9.4 17.2L3.5 12.2L11.2 11.2L14 4Z" fill="#E5D4FF" stroke="#5E3648" stroke-width="1.8" stroke-linejoin="round"/>
-              </svg>
+          <div class="col-span-full bg-white p-10 rounded-[28px] text-center border border-soft-border shadow-card reveal-soft">
+            <div class="w-14 h-14 rounded-2xl bg-soft-lilac-soft border border-soft-lilac-border flex items-center justify-center mx-auto mb-3">
+              ${SOFT_ICONS.star}
             </div>
-            <p class="font-display font-bold text-kawaii-ink text-lg">Nenhuma CEG neste filtro</p>
-            <p class="text-xs font-semibold text-kawaii-muted mt-1">Tente tocar em outra etiqueta colorida acima!</p>
+            <p class="font-display font-semibold text-soft-ink text-base">Nenhuma CEG neste filtro</p>
+            <p class="text-xs text-soft-muted mt-1">Experimente selecionar outra categoria acima.</p>
           </div>`;
         return;
       }
@@ -1948,91 +1755,86 @@
         const resumoQtd = calcularResumoQtdItens(item);
         const ehInter = item.tipo === "inter";
 
-        // Faixa de topo do cartão estilo papelaria (Azul Bebê para Nacional / Lilás para Inter)
-        const faixaTopoClasse = ehInter
-          ? "bg-kawaii-lilac-soft/90 border-b-2 border-dashed border-kawaii-lilac-border"
-          : "bg-kawaii-blue-soft/90 border-b-2 border-dashed border-kawaii-blue-border";
-
-        // Etiqueta Nacional / Internacional
+        // Etiqueta Nacional / Inter (delicada, sem faixa pesada)
         const badgeTipo = ehInter
-          ? `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-lilac-deep bg-white border border-kawaii-lilac-border px-2.5 py-0.5 rounded-full shadow-[0_2px_0_#DECFFC]">
-               ${KAWAII_ICONS.plane}
+          ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-lilac-deep bg-soft-lilac-soft border border-soft-lilac-border px-2.5 py-0.5 rounded-full">
+               ${SOFT_ICONS.plane}
                <span>Inter</span>
              </span>`
-          : `<span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-blue-deep bg-white border border-kawaii-blue-border px-2.5 py-0.5 rounded-full shadow-[0_2px_0_#C7E0F6]">
-               ${KAWAII_ICONS.house}
+          : `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-2.5 py-0.5 rounded-full">
+               ${SOFT_ICONS.house}
                <span>Nacional</span>
              </span>`;
 
-        // Selo colorido de pagamento
+        // Selo de pagamento
         let badgeFinanceiro = "";
         let corBolinhaStatus = "";
         if (isTudoPago) {
-          corBolinhaStatus = "bg-kawaii-mint-bright";
+          corBolinhaStatus = "bg-soft-mint";
           badgeFinanceiro = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-mint-deep bg-kawaii-mint-soft border border-kawaii-mint-border px-2.5 py-0.5 rounded-full">
-              ${KAWAII_ICONS.check}
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-mint-deep bg-soft-mint-soft border border-soft-mint-border px-2.5 py-0.5 rounded-full">
+              ${SOFT_ICONS.check}
               <span>Tudo Pago</span>
             </span>`;
         } else if (temVencida) {
-          corBolinhaStatus = "bg-kawaii-pink-bright";
+          corBolinhaStatus = "bg-soft-pink-deep";
           badgeFinanceiro = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-pink-deep bg-kawaii-pink-soft border border-kawaii-pink px-2.5 py-0.5 rounded-full">
-              ${KAWAII_ICONS.alert}
-              <span>Multa Acionada</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-2.5 py-0.5 rounded-full">
+              ${SOFT_ICONS.alert}
+              <span>Multa</span>
             </span>`;
         } else {
-          corBolinhaStatus = "bg-kawaii-yellow-bright";
+          corBolinhaStatus = "bg-soft-yellow";
           badgeFinanceiro = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-yellow-deep bg-kawaii-yellow-soft border border-kawaii-yellow-border px-2.5 py-0.5 rounded-full">
-              ${KAWAII_ICONS.clock}
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-yellow-deep bg-soft-yellow-soft border border-soft-yellow-border px-2.5 py-0.5 rounded-full">
+              ${SOFT_ICONS.clock}
               <span>A Pagar</span>
             </span>`;
         }
 
-        // Mini adesivo de status de envio (informativo)
+        // Badge discreta de envio (informativa)
         let miniBadgeEnvio = "";
         if (item.statusEnvio === "recebido") {
           miniBadgeEnvio = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-mint-deep bg-kawaii-mint-soft border border-kawaii-mint-border px-2.5 py-0.5 rounded-full">
-              ${KAWAII_ICONS.truck}
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-mint-deep bg-soft-mint-soft border border-soft-mint-border px-2.5 py-0.5 rounded-full">
+              ${SOFT_ICONS.truck}
               <span>Enviado</span>
             </span>`;
         } else if (item.statusEnvio === "solicitado") {
           miniBadgeEnvio = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-yellow-deep bg-kawaii-yellow-soft border border-kawaii-yellow-border px-2.5 py-0.5 rounded-full">
-              ${KAWAII_ICONS.letter}
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-yellow-deep bg-soft-yellow-soft border border-soft-yellow-border px-2.5 py-0.5 rounded-full">
+              ${SOFT_ICONS.letter}
               <span>Envio Solicitado</span>
             </span>`;
         } else if (item.statusEnvio === "solicitar") {
           miniBadgeEnvio = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-kawaii-pink-deep bg-kawaii-pink-soft border border-kawaii-pink px-2.5 py-0.5 rounded-full">
-              ${KAWAII_ICONS.bell}
-              <span>Solicitar Envio!</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-2.5 py-0.5 rounded-full">
+              ${SOFT_ICONS.bell}
+              <span>Solicitar Envio</span>
             </span>`;
         }
 
-        // Banner informativo dentro da área expandida (não clicável)
+        // Banner informativo dentro da gaveta expandida (não clicável)
         let bannerEnvioHTML = "";
         if (item.statusEnvio === "recebido") {
           bannerEnvioHTML = `
-            <div class="mb-3 bg-kawaii-mint-soft border-2 border-kawaii-mint-border text-kawaii-mint-deep px-3.5 py-2.5 rounded-2xl text-[11px] font-bold flex items-start gap-2">
-              <span class="mt-0.5">${KAWAII_ICONS.truck}</span>
-              <span><strong class="font-extrabold">Itens enviados!</strong> Confira o código de rastreio na planilha da GOM.</span>
+            <div class="mb-3 bg-soft-mint-soft/80 border border-soft-mint-border text-soft-mint-deep px-3.5 py-2.5 rounded-2xl text-[11px] font-semibold flex items-start gap-2">
+              <span class="mt-0.5">${SOFT_ICONS.truck}</span>
+              <span><strong class="font-bold">Itens enviados!</strong> Confira o código de rastreio na planilha da GOM.</span>
             </div>`;
         } else if (item.statusEnvio === "solicitado") {
           bannerEnvioHTML = `
-            <div class="mb-3 bg-kawaii-yellow-soft border-2 border-kawaii-yellow-border text-kawaii-yellow-deep px-3.5 py-2.5 rounded-2xl text-[11px] font-bold flex items-start gap-2">
-              <span class="mt-0.5">${KAWAII_ICONS.letter}</span>
-              <span><strong class="font-extrabold">Envio já solicitado!</strong> Sua solicitação foi encaminhada para a GOM.</span>
+            <div class="mb-3 bg-soft-yellow-soft/85 border border-soft-yellow-border text-soft-yellow-deep px-3.5 py-2.5 rounded-2xl text-[11px] font-semibold flex items-start gap-2">
+              <span class="mt-0.5">${SOFT_ICONS.letter}</span>
+              <span><strong class="font-bold">Envio já solicitado!</strong> Sua solicitação foi encaminhada para a GOM.</span>
             </div>`;
         } else if (item.statusEnvio === "solicitar") {
-          const limiteTexto = item.prazoEnvio ? `até <strong class="font-extrabold">${item.prazoEnvio}</strong>` : `até a data limite`;
+          const limiteTexto = item.prazoEnvio ? `até <strong class="font-bold">${item.prazoEnvio}</strong>` : `até a data limite`;
           const chegadaTexto = item.dataChegada ? ` (chegou em ${item.dataChegada})` : "";
           bannerEnvioHTML = `
-            <div class="mb-3 bg-kawaii-pink-soft border-2 border-kawaii-pink text-kawaii-pink-deep px-3.5 py-2.5 rounded-2xl text-[11px] font-bold flex items-start gap-2">
-              <span class="mt-0.5">${KAWAII_ICONS.bell}</span>
-              <span><strong class="font-extrabold">Chegou na GOM${chegadaTexto}!</strong> Solicitar envio ${limiteTexto}.</span>
+            <div class="mb-3 bg-soft-pink-soft/85 border border-soft-pink-border text-soft-pink-deep px-3.5 py-2.5 rounded-2xl text-[11px] font-semibold flex items-start gap-2">
+              <span class="mt-0.5">${SOFT_ICONS.bell}</span>
+              <span><strong class="font-bold">Chegou na GOM${chegadaTexto}!</strong> Solicitar envio ${limiteTexto}.</span>
             </div>`;
         }
 
@@ -2042,11 +1844,11 @@
           conteudoInternoHTML = `<div class="space-y-2.5">`;
           item.subItens.forEach((sub, idx) => {
             conteudoInternoHTML += `
-              <div class="bg-white border-2 border-kawaii-lilac-border/80 rounded-2xl p-3">
+              <div class="bg-white border border-soft-border rounded-2xl p-3">
                 <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-5 h-5 rounded-full bg-kawaii-lilac text-kawaii-lilac-deep font-display text-[11px] font-bold inline-flex items-center justify-center shrink-0">${idx + 1}</span>
-                  ${KAWAII_ICONS.tag}
-                  <span class="text-xs font-extrabold text-kawaii-ink truncate">${sub.nomeItem}</span>
+                  <span class="w-5 h-5 rounded-full bg-soft-lilac-soft border border-soft-lilac-border text-soft-lilac-deep font-display text-[11px] font-medium inline-flex items-center justify-center shrink-0">${idx + 1}</span>
+                  ${SOFT_ICONS.tag}
+                  <span class="text-xs font-bold text-soft-ink truncate">${sub.nomeItem}</span>
                 </div>
                 ${montarParcelasGrid(sub.parcelas)}
               </div>
@@ -2059,13 +1861,13 @@
 
         const cegNomeEscapado = String(item.ceg || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         const userEscapado = String(item.user || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-        const atraso = Math.min(index * 55, 420);
+        const atraso = Math.min(index * 45, 340);
         const classeAberto = todosExpandidos ? "aberto" : "";
 
         resultadosDiv.innerHTML += `
-          <article class="ceg-card ceg-card-anim ${classeAberto} bg-white rounded-[26px] border-2 border-kawaii-pink-border flex flex-col overflow-hidden" style="animation-delay: ${atraso}ms;">
+          <article class="ceg-card ceg-card-anim ${classeAberto} bg-white rounded-3xl border border-soft-border shadow-card flex flex-col overflow-hidden" style="animation-delay: ${atraso}ms;">
 
-            <!-- Área Clicável do Cartão -->
+            <!-- Área Principal do Card (Fundo limpo, sem cabeçalho pesado) -->
             <div
               data-card-toggle
               role="button"
@@ -2073,65 +1875,63 @@
               aria-expanded="${todosExpandidos ? "true" : "false"}"
               onclick="alternarCard(this)"
               onkeypress="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); alternarCard(this); }"
-              class="cursor-pointer select-none flex flex-col">
+              class="p-4 sm:p-5 cursor-pointer select-none flex flex-col gap-3">
 
-              <!-- Faixa Pastel Superior (Tipo + Pagamento) -->
-              <div class="px-4 py-3 flex items-center justify-between gap-2 flex-wrap ${faixaTopoClasse}">
+              <!-- Linha 1: Etiquetas Nacional/Inter + Pagamento -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
                 ${badgeTipo}
                 ${badgeFinanceiro}
               </div>
 
-              <!-- Corpo do Cartão de Coleção -->
-              <div class="p-4 sm:p-5 flex flex-col gap-3">
-                <div class="min-w-0">
-                  <h3 class="font-display text-lg font-bold text-kawaii-ink leading-snug line-clamp-2" title="${item.ceg}">
-                    ${item.ceg}
-                  </h3>
+              <!-- Linha 2: Nome da CEG + Itens -->
+              <div class="min-w-0">
+                <h3 class="font-display text-[17px] font-semibold text-soft-ink leading-snug line-clamp-2" title="${item.ceg}">
+                  ${item.ceg}
+                </h3>
 
-                  <!-- Etiqueta de Quantidade e Itens -->
-                  <div class="mt-2.5 flex items-center gap-2 text-xs font-bold text-kawaii-muted bg-kawaii-cream border border-kawaii-pink-border/80 rounded-2xl px-3 py-2">
-                    <span class="inline-flex items-center gap-1 font-extrabold text-kawaii-pink-deep bg-kawaii-pink-soft border border-kawaii-pink/70 px-2 py-0.5 rounded-full shrink-0">
-                      ${KAWAII_ICONS.tag}
-                      <span>${resumoQtd.qtdTexto}</span>
-                    </span>
-                    <span class="truncate text-kawaii-ink font-bold" title="${resumoQtd.descricao}">${resumoQtd.descricao}</span>
-                  </div>
-
-                  ${miniBadgeEnvio ? `<div class="mt-2.5">${miniBadgeEnvio}</div>` : ``}
+                <div class="mt-2.5 flex items-center gap-2 text-xs text-soft-muted bg-soft-bg border border-soft-divider rounded-2xl px-3 py-2">
+                  <span class="inline-flex items-center gap-1 font-bold text-soft-pink-deep shrink-0">
+                    ${SOFT_ICONS.tag}
+                    <span>${resumoQtd.qtdTexto}</span>
+                  </span>
+                  <span class="text-soft-border">•</span>
+                  <span class="truncate text-soft-ink font-semibold" title="${resumoQtd.descricao}">${resumoQtd.descricao}</span>
                 </div>
 
-                <!-- Rodapé do Cartão com Linha Pontilhada de Papelaria -->
-                <div class="pt-3 border-t-2 border-dashed border-kawaii-pink-soft flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-2.5 h-2.5 rounded-full ${corBolinhaStatus} ring-4 ring-kawaii-cream shrink-0"></span>
-                    <span class="text-xs font-bold text-kawaii-muted truncate" title="Status: ${item.statusCeg}">
-                      ${item.statusCeg || "Em andamento"}
-                    </span>
-                  </div>
+                ${miniBadgeEnvio ? `<div class="mt-2.5">${miniBadgeEnvio}</div>` : ``}
+              </div>
 
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-kawaii-pink-deep bg-kawaii-pink-soft hover:bg-kawaii-pink/60 border border-kawaii-pink px-3 py-1 rounded-full shrink-0 transition-colors">
-                    <span data-toggle-label>${todosExpandidos ? "Ocultar" : "Detalhes"}</span>
-                    <span class="seta-indicador inline-flex">${KAWAII_ICONS.chevron}</span>
+              <!-- Linha 3: Status de Andamento + Botão Detalhes -->
+              <div class="pt-3 border-t border-soft-divider flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full ${corBolinhaStatus} shrink-0"></span>
+                  <span class="text-xs font-semibold text-soft-muted truncate" title="Status: ${item.statusCeg}">
+                    ${item.statusCeg || "Em andamento"}
                   </span>
                 </div>
+
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft hover:bg-soft-pink-pastel/55 border border-soft-pink-border px-3 py-1 rounded-full shrink-0 transition-colors">
+                  <span data-toggle-label>${todosExpandidos ? "Ocultar" : "Detalhes"}</span>
+                  <span class="seta-indicador inline-flex">${SOFT_ICONS.chevron}</span>
+                </span>
               </div>
             </div>
 
-            <!-- Gaveta Expansível com Parcelas & Fotos -->
+            <!-- Gaveta Expansível -->
             <div class="detalhes-wrapper">
               <div class="detalhes-inner">
-                <div class="detalhes-stagger px-4 pb-4 sm:px-5 sm:pb-5 pt-3.5 border-t-2 border-dashed border-kawaii-pink-border bg-kawaii-cream/85">
+                <div class="detalhes-stagger px-4 pb-4 sm:px-5 sm:pb-5 pt-3.5 border-t border-soft-divider bg-soft-blush/55">
                   <div class="flex items-center justify-between gap-2 mb-3">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-kawaii-muted bg-white border border-kawaii-lilac-border px-2.5 py-1 rounded-full min-w-0 truncate">
-                      ${KAWAII_ICONS.user}
-                      <strong class="text-kawaii-ink font-extrabold truncate">${item.user}</strong>
+                    <span class="inline-flex items-center gap-1.5 text-xs text-soft-muted bg-white border border-soft-border px-2.5 py-1 rounded-full min-w-0 truncate">
+                      ${SOFT_ICONS.user}
+                      <strong class="text-soft-ink font-semibold truncate">${item.user}</strong>
                     </span>
 
                     <button
                       type="button"
                       onclick="event.stopPropagation(); abrirModalFoto('${cegNomeEscapado}', '${item.tipo}', '${userEscapado}')"
-                      class="btn-plush-cream inline-flex items-center gap-1.5 text-kawaii-pink-deep font-extrabold text-[11px] px-3 py-1.5 rounded-full cursor-pointer shrink-0">
-                      ${KAWAII_ICONS.camera}
+                      class="inline-flex items-center gap-1.5 bg-white hover:bg-soft-pink-soft text-soft-pink-deep font-bold text-[11px] px-3 py-1.5 rounded-full border border-soft-pink-border transition-all active:scale-95 cursor-pointer shrink-0">
+                      ${SOFT_ICONS.camera}
                       <span>Ver Fotos</span>
                     </button>
                   </div>
@@ -2154,10 +1954,10 @@
       if (!labelNome) return;
       if (input && input.files && input.files.length > 0) {
         labelNome.textContent = input.files[0].name;
-        labelNome.className = "text-xs text-kawaii-lilac-deep font-extrabold truncate max-w-full text-center sm:text-left";
+        labelNome.className = "text-xs text-soft-lilac-deep font-bold truncate max-w-full text-center sm:text-left";
       } else {
         labelNome.textContent = "Nenhum arquivo selecionado";
-        labelNome.className = "text-xs text-kawaii-muted font-bold truncate max-w-full text-center sm:text-left";
+        labelNome.className = "text-xs text-soft-muted font-semibold truncate max-w-full text-center sm:text-left";
       }
     }
 
@@ -2198,17 +1998,17 @@
               let nomeExibicao = `${item.ceg} (${p.titulo})`;
               let nomeSeguro = nomeExibicao.replace(/"/g, '&quot;');
               let tagVencida = p.vencida
-                ? `<span class="text-[10px] font-extrabold text-kawaii-pink-deep bg-kawaii-pink-soft border border-kawaii-pink px-2 py-0.5 rounded-full shrink-0">Multa</span>`
+                ? `<span class="text-[10px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-2 py-0.5 rounded-full shrink-0">Multa</span>`
                 : ``;
 
               htmlItens += `
-                <label class="flex items-center justify-between gap-2.5 bg-kawaii-cream/70 hover:bg-kawaii-pink-soft/80 px-3 py-2.5 rounded-2xl border-2 border-kawaii-pink-border/70 hover:border-kawaii-pink transition-all cursor-pointer">
+                <label class="flex items-center justify-between gap-2.5 bg-soft-bg/80 hover:bg-soft-pink-soft/65 px-3 py-2.5 rounded-xl border border-soft-divider hover:border-soft-pink-border transition-all cursor-pointer">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <input type="checkbox" value="${valorNum}" data-nome="${nomeSeguro}" onchange="atualizarSomaCarrinho(true)" class="checkbox-pagamento w-4 h-4 accent-[#FF85A8] rounded cursor-pointer shrink-0">
-                    <span class="text-xs font-extrabold text-kawaii-ink truncate">${nomeExibicao}</span>
+                    <input type="checkbox" value="${valorNum}" data-nome="${nomeSeguro}" onchange="atualizarSomaCarrinho(true)" class="checkbox-pagamento w-4 h-4 accent-[#F27BA0] rounded cursor-pointer shrink-0">
+                    <span class="text-xs font-semibold text-soft-ink truncate">${nomeExibicao}</span>
                     ${tagVencida}
                   </div>
-                  <span class="font-display text-sm font-bold text-kawaii-pink-deep tabular-nums shrink-0">${p.valor}</span>
+                  <span class="font-display text-sm font-medium text-soft-pink-deep tabular-nums shrink-0">${p.valor}</span>
                 </label>
               `;
             }
@@ -2219,10 +2019,10 @@
       if (contadorPendentes === 0) {
         containerLista.innerHTML = `
           <div class="text-center py-6">
-            <div class="w-12 h-12 rounded-2xl bg-kawaii-mint-soft border-2 border-kawaii-mint-border flex items-center justify-center mx-auto mb-2">
-              ${KAWAII_ICONS.check}
+            <div class="w-11 h-11 rounded-2xl bg-soft-mint-soft border border-soft-mint-border flex items-center justify-center mx-auto mb-2">
+              ${SOFT_ICONS.check}
             </div>
-            <p class="text-xs font-extrabold text-kawaii-muted">Nenhum item pendente! Tudo certinho na sua coleção.</p>
+            <p class="text-xs font-semibold text-soft-muted">Nenhum item pendente! Tudo certinho por aqui.</p>
           </div>`;
         if (btnSelTodos) btnSelTodos.classList.add("hidden");
       } else {
@@ -2274,12 +2074,12 @@
       const btn = document.getElementById("btnEnviarComprovante");
 
       if (checkboxes.length === 0) {
-        mostrarToast("Selecione na lista acima quais CEGs/itens você está pagando!", "aviso");
+        mostrarToast("Selecione na lista acima quais CEGs/itens você está pagando.", "aviso");
         return;
       }
 
       if (!fileInput.files || fileInput.files.length === 0) {
-        mostrarToast("Anexe o arquivo (JPG, PNG ou PDF) do comprovante!", "aviso");
+        mostrarToast("Anexe o arquivo (JPG, PNG ou PDF) do comprovante.", "aviso");
         return;
       }
 
@@ -2298,9 +2098,9 @@
       const nomeFinalArquivo = `${joinerNome} - ${valorTotalTexto} - [${nomeLimpoCegs}].${ext}`;
 
       btn.disabled = true;
-      btn.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Enviando...</span>`;
-      statusDiv.className = "mt-3 text-xs font-extrabold text-center py-2.5 px-3.5 rounded-2xl bg-kawaii-yellow-soft text-kawaii-yellow-deep border-2 border-kawaii-yellow-border flex items-center justify-center gap-2";
-      statusDiv.innerHTML = `${KAWAII_ICONS.star}<span>Enviando comprovante... Aguarde um segundinho!</span>`;
+      btn.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Enviando...</span>`;
+      statusDiv.className = "mt-3 text-xs font-bold text-center py-2.5 px-3.5 rounded-xl bg-soft-yellow-soft text-soft-yellow-deep border border-soft-yellow-border flex items-center justify-center gap-2";
+      statusDiv.innerHTML = `${SOFT_ICONS.star}<span>Enviando comprovante... Aguarde</span>`;
 
       const reader = new FileReader();
       reader.onload = async function(e) {
@@ -2328,11 +2128,11 @@
           }
 
           if (resJson.sucesso) {
-            statusDiv.className = "mt-3 text-xs font-extrabold text-center py-3 px-4 rounded-2xl bg-kawaii-mint-soft text-kawaii-mint-deep border-2 border-kawaii-mint-border flex items-center justify-center gap-2.5 success-bounce";
+            statusDiv.className = "mt-3 text-xs font-bold text-center py-3 px-4 rounded-xl bg-soft-mint-soft text-soft-mint-deep border border-soft-mint-border flex items-center justify-center gap-2 success-pop";
             statusDiv.innerHTML = `
-              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" fill="#C7F2DF" stroke="#208762" stroke-width="2"></circle>
-                <path class="check-path" d="M8 12.5l2.5 2.5L16 9.5" stroke="#208762"></path>
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5" fill="#CAF2E0" stroke="#21825F" stroke-width="1.8"></circle>
+                <path class="check-path" d="M8 12.4l2.5 2.5L16 9.5" stroke="#21825F"></path>
               </svg>
               <span>Comprovante enviado com sucesso!</span>
             `;
@@ -2346,12 +2146,12 @@
           }
         } catch (err) {
           console.error(err);
-          statusDiv.className = "mt-3 text-xs font-extrabold text-center py-2.5 px-3.5 rounded-2xl bg-kawaii-pink-soft text-kawaii-pink-deep border-2 border-kawaii-pink flex items-center justify-center gap-2";
-          statusDiv.innerHTML = `${KAWAII_ICONS.alert}<span>Erro ao enviar: ${err.message}</span>`;
+          statusDiv.className = "mt-3 text-xs font-bold text-center py-2.5 px-3.5 rounded-xl bg-soft-pink-soft text-soft-pink-deep border border-soft-pink-border flex items-center justify-center gap-2";
+          statusDiv.innerHTML = `${SOFT_ICONS.alert}<span>Erro ao enviar: ${err.message}</span>`;
           mostrarToast("Não foi possível enviar o comprovante.", "erro");
         } finally {
           btn.disabled = false;
-          btn.innerHTML = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.1 7.6L18 8.3L13.5 12.1L14.8 18L10 14.9L5.2 18L6.5 12.1L2 8.3L7.9 7.6L10 2Z" fill="#FFF2CC" stroke="#5E3648" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Confirmar Pagamento</span>`;
+          btn.innerHTML = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M10 2.5L11.9 7.6L17.3 8.2L13.1 11.8L14.3 17.2L10 14.4L5.7 17.2L6.9 11.8L2.7 8.2L8.1 7.6L10 2.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Confirmar Pagamento</span>`;
         }
       };
       reader.readAsDataURL(arquivo);
@@ -2373,13 +2173,13 @@
     }
 
     /* ==========================================
-       MODAL DE FOTOS DO SET (POLAROID KAWAII)
+       MODAL DE FOTOS DO SET (LIMPO E DELICADO)
        ========================================== */
     async function abrirModalFoto(cegNome, tipoCeg, userName) {
       const conteudoDiv = document.getElementById("conteudoFotoModal");
       document.getElementById("tituloModalFoto").innerHTML = `
-        <span class="w-10 h-10 rounded-2xl bg-white border-2 border-kawaii-pink flex items-center justify-center shadow-[0_2px_0_#F7B8CA] shrink-0">
-          ${KAWAII_ICONS.camera}
+        <span class="w-9 h-9 rounded-2xl bg-white border border-soft-pink-border flex items-center justify-center shrink-0">
+          ${SOFT_ICONS.camera}
         </span>
         <span class="truncate">${cegNome}</span>
       `;
@@ -2387,10 +2187,10 @@
 
       conteudoDiv.innerHTML = `
         <div class="py-12 text-center">
-          <div class="w-14 h-14 rounded-2xl bg-kawaii-pink-soft border-2 border-kawaii-pink flex items-center justify-center mx-auto mb-3 float-cute">
-            ${KAWAII_ICONS.camera}
+          <div class="w-11 h-11 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center mx-auto mb-3">
+            <svg class="w-5 h-5 text-soft-pink animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.25"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
           </div>
-          <p class="font-display text-sm font-bold text-kawaii-pink-deep">Revelando as fotos dos itens...</p>
+          <p class="font-display text-sm font-medium text-soft-muted">Carregando fotos dos itens...</p>
         </div>`;
 
       const apiUrlAlvo = (tipoCeg === "inter" && API_URL_INTER.startsWith("https://")) ? API_URL_INTER : API_URL_NACIONAL;
@@ -2402,10 +2202,10 @@
       } catch (e) {
         conteudoDiv.innerHTML = `
           <div class="py-10 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-kawaii-pink-soft border-2 border-kawaii-pink flex items-center justify-center mx-auto mb-2.5">
-              ${KAWAII_ICONS.alert}
+            <div class="w-11 h-11 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center mx-auto mb-2.5">
+              ${SOFT_ICONS.alert}
             </div>
-            <p class="text-sm font-extrabold text-kawaii-pink-deep">Não foi possível carregar as fotos.</p>
+            <p class="text-sm font-bold text-soft-pink-deep">Não foi possível carregar as fotos.</p>
           </div>`;
       }
     }
@@ -2415,38 +2215,36 @@
       if (!arquivos || arquivos.length === 0) {
         conteudoDiv.innerHTML = `
           <div class="py-10 text-center">
-            <div class="w-14 h-14 rounded-2xl bg-kawaii-lilac-soft border-2 border-kawaii-lilac-border flex items-center justify-center mx-auto mb-2.5">
-              ${KAWAII_ICONS.camera}
+            <div class="w-12 h-12 rounded-2xl bg-soft-lilac-soft border border-soft-lilac-border flex items-center justify-center mx-auto mb-2.5">
+              ${SOFT_ICONS.camera}
             </div>
-            <p class="text-sm font-extrabold text-kawaii-muted">Nenhuma foto encontrada para esta CEG.</p>
+            <p class="text-sm font-semibold text-soft-muted">Nenhuma foto encontrada para esta CEG.</p>
           </div>`;
         return;
       }
 
       let html = `
-        <div class="inline-flex items-center gap-1.5 bg-kawaii-blue-soft border-2 border-kawaii-blue text-kawaii-blue-deep text-xs font-extrabold px-4 py-1.5 rounded-full">
-          ${KAWAII_ICONS.star}
-          <span>Toque na foto para abrir em tela cheia e dar zoom!</span>
+        <div class="inline-flex items-center gap-1.5 bg-soft-blue-soft border border-soft-blue-border text-soft-blue-deep text-xs font-semibold px-3.5 py-1.5 rounded-full">
+          ${SOFT_ICONS.star}
+          <span>Toque na imagem para abrir em tela cheia e dar zoom</span>
         </div>`;
 
-      arquivos.forEach((arq, idx) => {
+      arquivos.forEach((arq) => {
         const url = typeof arq === 'string' ? arq : arq.url;
         const nomeBruto = typeof arq === 'object' && arq.nome ? arq.nome : "";
         const nomeArquivo = nomeBruto.replace(/\.[^/.]+$/, "").trim();
-        const corWashi = idx % 3 === 0 ? "washi-pink" : (idx % 3 === 1 ? "washi-blue" : "washi-yellow");
 
         const etiquetaHTML = nomeArquivo && !/^img[\s_-]*\d+/i.test(nomeArquivo) && !/^\d+$/.test(nomeArquivo)
-          ? `<div class="inline-flex items-center gap-1.5 bg-kawaii-pink-soft border border-kawaii-pink text-kawaii-pink-deep font-extrabold text-xs px-3.5 py-1 rounded-full mb-3">
-               ${KAWAII_ICONS.tag}
+          ? `<div class="inline-flex items-center gap-1.5 bg-soft-pink-soft border border-soft-pink-border text-soft-pink-deep font-bold text-xs px-3 py-1 rounded-full mb-3">
+               ${SOFT_ICONS.tag}
                <span>${nomeArquivo}</span>
              </div>`
           : ``;
 
         html += `
-          <div class="foto-card relative bg-white pt-5 px-4 pb-4 rounded-[26px] border-2 border-kawaii-pink-border text-center mt-3">
-            <div class="washi-tape ${corWashi} -top-2.5 left-1/2 -translate-x-1/2 -rotate-1"></div>
+          <div class="foto-card bg-white p-3.5 rounded-3xl border border-soft-border shadow-card text-center">
             ${etiquetaHTML}
-            <a href="${url}" target="_blank" rel="noopener noreferrer" title="Clique para abrir e dar zoom" class="block overflow-hidden rounded-2xl bg-kawaii-cream border border-kawaii-pink-soft">
+            <a href="${url}" target="_blank" rel="noopener noreferrer" title="Clique para abrir e dar zoom" class="block overflow-hidden rounded-2xl bg-soft-bg">
               <img src="${url}" class="w-full h-auto max-h-[56vh] object-contain mx-auto rounded-2xl" alt="${nomeArquivo || 'Foto do Set'}" loading="lazy">
             </a>
           </div>`;
@@ -2459,7 +2257,7 @@
     }
 
     /* ==========================================
-       CÓPIA COM ESTRELINHAS E FEEDBACK VISUAL
+       CÓPIA COM FEEDBACK DELICADO
        ========================================== */
     function copiarTexto(elementId, mensagemSucesso, botaoOrigem, evt) {
       const texto = document.getElementById(elementId).textContent;
@@ -2475,7 +2273,7 @@
 
         if (botaoOrigem) {
           const originalHTML = botaoOrigem.innerHTML;
-          botaoOrigem.innerHTML = `<span>Copiado!</span>`;
+          botaoOrigem.innerHTML = `Copiado!`;
           setTimeout(() => {
             botaoOrigem.innerHTML = originalHTML;
           }, 1800);
