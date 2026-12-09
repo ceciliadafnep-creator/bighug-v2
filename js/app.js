@@ -1,4 +1,4 @@
-/* Lógica Principal: Consulta, Navegação (Voltar), Filtros, Paginação, Pagamentos e Envio */
+/* Lógica Principal: Consulta, Navegação entre Páginas, Filtros, Paginação, Pagamentos e Envio */
 let cacheDados = [];
 let listaFiltradaAtual = [];
 let filtroAtual = "todos";
@@ -7,6 +7,7 @@ let todosExpandidos = false;
 let ultimoTotalCarrinho = 0;
 let transicaoGradeTimer = null;
 let previewComprovanteDataUrl = null;
+let paginaInternaAtual = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   const mapaFiltroIcones = {
@@ -47,18 +48,82 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ==========================================
+   NAVEGAÇÃO ENTRE PÁGINAS INTERNAS (SPA)
+   ========================================== */
+async function abrirPaginaInterna(pagina) {
+  SoundFX.play("click");
+
+  const hero = document.getElementById("heroSection");
+  const estadoInicial = document.getElementById("estadoInicial");
+  const paginaInterna = document.getElementById("paginaInterna");
+  const views = ["repasses", "equipe", "feedbacks"];
+
+  if (hero && !hero.classList.contains("hidden")) {
+    hero.classList.add("is-leaving");
+  }
+  if (estadoInicial && !estadoInicial.classList.contains("hidden")) {
+    estadoInicial.classList.add("is-leaving");
+  }
+
+  await aguardar(180);
+
+  if (hero) {
+    hero.classList.add("hidden");
+    hero.classList.remove("is-leaving");
+  }
+  if (estadoInicial) {
+    estadoInicial.classList.add("hidden");
+    estadoInicial.classList.remove("is-leaving");
+  }
+
+  views.forEach(v => {
+    const el = document.getElementById(`view-${v}`);
+    if (el) el.classList.toggle("hidden", v !== pagina);
+  });
+
+  paginaInternaAtual = pagina;
+
+  if (paginaInterna) {
+    paginaInterna.classList.remove("hidden", "is-leaving");
+    const cards = paginaInterna.querySelectorAll(`#view-${pagina} .ceg-card-enter`);
+    cards.forEach((c) => {
+      c.style.animation = "none";
+      void c.offsetWidth;
+      c.style.animation = "";
+    });
+  }
+
+  window.scrollTo({ top: 0, behavior: prefereMovimentoReduzido() ? "auto" : "smooth" });
+}
+
+/* ==========================================
    VOLTAR À TELA INICIAL / NOVA CONSULTA
    ========================================== */
 async function voltarParaInicio() {
-  SoundFX.play("back");
-
+  const hero = document.getElementById("heroSection");
+  const estadoInicial = document.getElementById("estadoInicial");
+  const paginaInterna = document.getElementById("paginaInterna");
   const barraVoltar = document.getElementById("barraVoltarResultados");
   const painelResumo = document.getElementById("painelResumo");
   const resultadosDiv = document.getElementById("resultados");
   const paginacaoContainer = document.getElementById("paginacaoContainer");
-  const estadoInicial = document.getElementById("estadoInicial");
   const inputEl = document.getElementById("userInput");
 
+  const jaNoInicio =
+    hero && !hero.classList.contains("hidden") &&
+    estadoInicial && !estadoInicial.classList.contains("hidden") &&
+    (!paginaInterna || paginaInterna.classList.contains("hidden"));
+
+  if (jaNoInicio) {
+    window.scrollTo({ top: 0, behavior: prefereMovimentoReduzido() ? "auto" : "smooth" });
+    return;
+  }
+
+  SoundFX.play("back");
+
+  if (paginaInterna && !paginaInterna.classList.contains("hidden")) {
+    paginaInterna.classList.add("is-leaving");
+  }
   if (barraVoltar && !barraVoltar.classList.contains("hidden")) {
     barraVoltar.classList.add("is-leaving");
   }
@@ -77,6 +142,12 @@ async function voltarParaInicio() {
 
   await aguardar(220);
 
+  if (paginaInterna) {
+    paginaInterna.classList.add("hidden");
+    paginaInterna.classList.remove("is-leaving");
+  }
+  paginaInternaAtual = null;
+
   if (barraVoltar) {
     barraVoltar.classList.add("hidden");
     barraVoltar.classList.remove("is-leaving");
@@ -92,11 +163,15 @@ async function voltarParaInicio() {
   alternarBannerNaGom(false);
   resultadosDiv.innerHTML = "";
 
+  if (hero) {
+    hero.classList.remove("hidden", "is-leaving");
+  }
+
   if (estadoInicial) {
     estadoInicial.classList.remove("hidden", "is-leaving");
     const cardsIniciais = estadoInicial.querySelectorAll(".welcome-card-anim");
     cardsIniciais.forEach((c, idx) => {
-      c.style.setProperty("--delay", `${idx * 70}ms`);
+      c.style.setProperty("--delay", `${idx * 55}ms`);
       c.style.animation = "none";
       void c.offsetWidth;
       c.style.animation = "";
@@ -222,6 +297,7 @@ async function buscarItens() {
   const barraVoltar = document.getElementById("barraVoltarResultados");
   const textoUsuario = document.getElementById("textoUsuarioConsultado");
   const estadoInicial = document.getElementById("estadoInicial");
+  const paginaInterna = document.getElementById("paginaInterna");
   const paginacaoContainer = document.getElementById("paginacaoContainer");
   const btnBuscar = document.getElementById("btnBuscar");
 
@@ -235,6 +311,9 @@ async function buscarItens() {
 
   SoundFX.play("click");
 
+  if (paginaInterna && !paginaInterna.classList.contains("hidden")) {
+    paginaInterna.classList.add("hidden");
+  }
   if (estadoInicial && !estadoInicial.classList.contains("hidden")) {
     estadoInicial.classList.add("is-leaving");
   }
