@@ -9,10 +9,11 @@ const AdminPanel = (() => {
 
   let abaAtual = "comprovantes";
   let statusComprovanteAtual = "Pendentes";
+  let filtroStatusRepasse = "Todos";
   let comprovantesCache = [];
   let cegsCache = { nacional: [], inter: [] };
   let equipeCache = [];
-  let feedbacksCache = [];
+  let repassesCache = [];
   let confirmCallback = null;
 
   function getTokenInter() { return sessionStorage.getItem(KEY_TOK_INTER) || ""; }
@@ -24,6 +25,22 @@ const AdminPanel = (() => {
     sessionStorage.removeItem(KEY_TOK_INTER);
     sessionStorage.removeItem(KEY_TOK_NAC);
     sessionStorage.removeItem(KEY_ADMIN_NAME);
+  }
+
+  function escaparHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function gerarLinkWpp(numero) {
+    let dig = String(numero || "").replace(/\D/g, "");
+    if (!dig) return "";
+    if (dig.length <= 11 && !dig.startsWith("55")) dig = "55" + dig;
+    return `https://wa.me/${dig}`;
   }
 
   async function postApi(url, payload) {
@@ -178,7 +195,9 @@ const AdminPanel = (() => {
     if (!silencioso) SoundFX.play("filter");
     abaAtual = aba;
 
-    const abas = ["comprovantes", "fotos", "feedbacks", "equipe", "repasses", "logs", "acessos"];
+    const abas = ["comprovantes", "fotos", "repasses", "equipe", "logs", "acessos"];
+    if (!abas.includes(aba)) aba = "comprovantes";
+
     abas.forEach(a => {
       const btn = document.getElementById(`adm-tab-${a}`);
       const sec = document.getElementById(`adm-sec-${a}`);
@@ -193,7 +212,7 @@ const AdminPanel = (() => {
 
     if (aba === "comprovantes") carregarComprovantes(statusComprovanteAtual);
     else if (aba === "fotos") inicializarAbaFotos();
-    else if (aba === "feedbacks") carregarFeedbacksAdmin();
+    else if (aba === "repasses") carregarRepassesAdmin();
     else if (aba === "equipe") carregarEquipeAdmin();
     else if (aba === "logs") carregarLogsAdmin();
     else if (aba === "acessos") carregarUsuariosAdmin();
@@ -529,112 +548,186 @@ const AdminPanel = (() => {
   }
 
   /* ==========================================
-     3. FEEDBACKS
+     3. REPASSES (ACOMPANHAMENTO MANUAL)
      ========================================== */
-  async function carregarFeedbacksAdmin() {
-    const grid = document.getElementById("admListaFeedbacks");
-    grid.innerHTML = `<div class="col-span-full p-6 text-center text-xs text-soft-muted">Carregando feedbacks...</div>`;
+  function badgeStatusRepasse(status) {
+    const mapa = {
+      "Pendente": "bg-soft-yellow-soft text-soft-yellow-deep border-soft-yellow-border",
+      "Em análise": "bg-soft-blue-soft text-soft-blue-deep border-soft-blue-border",
+      "Concluído": "bg-soft-mint-soft text-soft-mint-deep border-soft-mint-border",
+      "Cancelado": "bg-soft-pink-soft text-soft-pink-deep border-soft-pink-border"
+    };
+    const cls = mapa[status] || mapa["Pendente"];
+    return `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${cls}">${escaparHtml(status)}</span>`;
+  }
+
+  async function carregarRepassesAdmin() {
+    const listaEl = document.getElementById("admListaRepasses");
+    if (!listaEl) return;
+    listaEl.innerHTML = `<div class="p-8 text-center text-xs font-semibold text-soft-muted">Carregando solicitações de repasse...</div>`;
+
     try {
-      const res = await postApi(API_URL_INTER, { action: "adminListarFeedbacks", token: getTokenInter() });
-      feedbacksCache = res.feedbacks || [];
-      if (feedbacksCache.length === 0) {
-        grid.innerHTML = `<div class="col-span-full p-6 text-center text-xs text-soft-muted bg-soft-bg rounded-2xl">Nenhum feedback cadastrado ainda.</div>`;
-        return;
-      }
-      grid.innerHTML = feedbacksCache.map(fb => `
-        <div class="bg-white rounded-2xl border border-soft-border p-3 flex flex-col gap-2 shadow-card">
-          <img src="${fb.url}" alt="${fb.autor || 'Feedback'}" class="w-full h-36 object-cover rounded-xl bg-soft-bg">
-          <p class="text-xs font-bold text-soft-ink truncate">${fb.autor || "Minihug"}</p>
-          ${fb.legenda ? `<p class="text-[11px] text-soft-muted line-clamp-2">${fb.legenda}</p>` : ``}
-          <div class="flex gap-1.5 pt-1 mt-auto">
-            <button type="button" onclick="AdminPanel.editarFeedback('${fb.id}')" class="flex-1 text-[11px] font-bold bg-soft-blue-soft text-soft-blue-deep py-1.5 rounded-xl cursor-pointer">Editar</button>
-            <button type="button" onclick="AdminPanel.excluirFeedback('${fb.id}')" class="flex-1 text-[11px] font-bold bg-soft-pink-soft text-soft-pink-deep py-1.5 rounded-xl cursor-pointer">Excluir</button>
-          </div>
-        </div>`).join("");
+      const res = await postApi(API_URL_INTER, { action: "adminListarRepasses", token: getTokenInter() });
+      repassesCache = res.repasses || [];
+      atualizarBotoesFiltroRepasse();
+      renderizarRepassesAdmin();
     } catch (err) {
-      grid.innerHTML = `<div class="col-span-full p-6 text-center text-xs font-bold text-soft-pink-deep">Erro: ${err.message}</div>`;
+      if (err.message !== "Sessão expirada") {
+        listaEl.innerHTML = `<div class="p-6 text-center text-xs font-bold text-soft-pink-deep">Erro ao carregar repasses: ${err.message}</div>`;
+      }
     }
   }
 
-  async function adicionarFeedback() {
-    const autor = (document.getElementById("admFbAutor").value || "").trim();
-    const legenda = (document.getElementById("admFbLegenda").value || "").trim();
-    const input = document.getElementById("admFbArquivo");
-    const btn = document.getElementById("btnAdmAddFb");
+  function filtrarRepassesAdmin(status) {
+    SoundFX.play("filter");
+    filtroStatusRepasse = status;
+    atualizarBotoesFiltroRepasse();
+    renderizarRepassesAdmin();
+  }
 
-    if (!input.files || input.files.length === 0) { mostrarToast("Selecione uma imagem de feedback.", "aviso"); return; }
+  function atualizarBotoesFiltroRepasse() {
+    const mapaIds = {
+      "Todos": "adm-rep-st-todos",
+      "Pendente": "adm-rep-st-pendente",
+      "Em análise": "adm-rep-st-analise",
+      "Concluído": "adm-rep-st-concluido",
+      "Cancelado": "adm-rep-st-cancelado"
+    };
 
-    btn.disabled = true;
-    btn.textContent = "Enviando...";
+    Object.keys(mapaIds).forEach(st => {
+      const btn = document.getElementById(mapaIds[st]);
+      if (!btn) return;
+      const qtd = st === "Todos"
+        ? repassesCache.length
+        : repassesCache.filter(r => r.status === st).length;
+      const ativo = filtroStatusRepasse === st;
+      btn.className = ativo
+        ? "text-xs font-bold px-3.5 py-1.5 rounded-full bg-soft-pink text-white shadow-soft-btn cursor-pointer inline-flex items-center gap-1.5"
+        : "text-xs font-bold px-3.5 py-1.5 rounded-full bg-soft-bg text-soft-muted hover:bg-soft-pink-soft border border-soft-border cursor-pointer inline-flex items-center gap-1.5";
+      btn.innerHTML = `<span>${st}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${ativo ? "bg-white/25 text-white" : "bg-white text-soft-muted border border-soft-border"}">${qtd}</span>`;
+    });
+  }
+
+  function renderizarRepassesAdmin() {
+    const listaEl = document.getElementById("admListaRepasses");
+    if (!listaEl) return;
+
+    const filtrados = filtroStatusRepasse === "Todos"
+      ? repassesCache
+      : repassesCache.filter(r => r.status === filtroStatusRepasse);
+
+    if (filtrados.length === 0) {
+      listaEl.innerHTML = `<div class="p-8 text-center text-xs font-semibold text-soft-muted bg-soft-bg rounded-2xl border border-soft-divider">Nenhuma solicitação de repasse em <strong>${escaparHtml(filtroStatusRepasse)}</strong>.</div>`;
+      return;
+    }
+
+    listaEl.innerHTML = filtrados.map(r => {
+      const idx = repassesCache.indexOf(r);
+      const ehInter = r.cegTipo === "inter";
+      const badgeTipo = ehInter
+        ? `<span class="text-[10px] font-bold text-soft-lilac-deep bg-soft-lilac-soft border border-soft-lilac-border px-2 py-0.5 rounded-full">Inter</span>`
+        : `<span class="text-[10px] font-bold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-2 py-0.5 rounded-full">Nacional</span>`;
+
+      const linkEnvia = gerarLinkWpp(r.enviaWhatsapp);
+      const linkRecebe = gerarLinkWpp(r.recebeWhatsapp);
+
+      return `
+        <div class="bg-white rounded-3xl border border-soft-border p-5 shadow-card space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-soft-divider">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-display text-sm font-semibold text-soft-ink">${escaparHtml(r.id)}</span>
+                ${badgeTipo}
+                ${badgeStatusRepasse(r.status)}
+              </div>
+              <p class="text-[11px] text-soft-faint font-semibold mt-1">Registrado em ${escaparHtml(r.dataHora)}</p>
+            </div>
+          </div>
+
+          <div class="bg-soft-blush/65 border border-soft-pink-border/70 rounded-2xl p-3.5 space-y-1.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-soft-pink-deep">CEG &amp; Itens</p>
+            <p class="font-display text-sm font-semibold text-soft-ink">${escaparHtml(r.cegNome)}</p>
+            <p class="text-xs text-soft-muted leading-relaxed whitespace-pre-line">${escaparHtml(r.itens)}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-soft-bg border border-soft-divider rounded-2xl p-3.5 space-y-1.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-soft-blue-deep">Quem está enviando</p>
+              <p class="text-xs font-bold text-soft-ink">${escaparHtml(r.enviaNome)}</p>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-xs font-semibold text-soft-muted">${escaparHtml(r.enviaWhatsapp)}</span>
+                ${linkEnvia ? `<a href="${linkEnvia}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-soft-mint-deep bg-soft-mint-soft border border-soft-mint-border px-2.5 py-1 rounded-full">WhatsApp</a>` : ``}
+              </div>
+            </div>
+
+            <div class="bg-soft-bg border border-soft-divider rounded-2xl p-3.5 space-y-1.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-soft-lilac-deep">Quem vai receber</p>
+              <p class="text-xs font-bold text-soft-ink">${escaparHtml(r.recebeNome)}</p>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-xs font-semibold text-soft-muted">${escaparHtml(r.recebeWhatsapp)}</span>
+                ${linkRecebe ? `<a href="${linkRecebe}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-soft-mint-deep bg-soft-mint-soft border border-soft-mint-border px-2.5 py-1 rounded-full">WhatsApp</a>` : ``}
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-soft-divider space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-start">
+              <div>
+                <label class="block text-[11px] font-bold text-soft-muted mb-1">Status</label>
+                <select id="admRepStatus_${idx}" class="w-full rounded-2xl border border-soft-border bg-soft-bg px-3 py-2 text-xs font-bold text-soft-ink">
+                  ${["Pendente", "Em análise", "Concluído", "Cancelado"].map(st => `<option value="${st}" ${r.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-soft-muted mb-1">Observações internas</label>
+                <textarea id="admRepObs_${idx}" rows="2" placeholder="Anote aqui o andamento manual na planilha..." class="w-full rounded-2xl border border-soft-border bg-soft-bg px-3 py-2 text-xs font-semibold text-soft-ink">${escaparHtml(r.observacoes)}</textarea>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" data-ripple id="btnAdmSalvarRep_${idx}" onclick="AdminPanel.salvarRepasseAdmin(${idx})" class="btn-interactive btn-sheen bg-soft-pink text-white text-xs font-bold px-4 py-2 rounded-full shadow-soft-btn cursor-pointer">
+                Salvar acompanhamento
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  async function salvarRepasseAdmin(idx) {
+    const rep = repassesCache[idx];
+    if (!rep) return;
+
+    const status = document.getElementById(`admRepStatus_${idx}`)?.value || rep.status;
+    const observacoes = document.getElementById(`admRepObs_${idx}`)?.value || "";
+    const btn = document.getElementById(`btnAdmSalvarRep_${idx}`);
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+    }
+
     try {
-      const file = input.files[0];
-      const base64 = await lerArquivoBase64(file);
       const res = await postApi(API_URL_INTER, {
-        action: "adminAdicionarFeedback",
+        action: "adminAtualizarRepasse",
         token: getTokenInter(),
-        autor,
-        legenda,
-        fileName: file.name,
-        mimeType: file.type || "image/jpeg",
-        base64
+        id: rep.id,
+        status,
+        observacoes
       });
-      if (!res.sucesso) throw new Error(res.erro);
-      document.getElementById("admFbAutor").value = "";
-      document.getElementById("admFbLegenda").value = "";
-      input.value = "";
+      if (!res.sucesso) throw new Error(res.erro || "Erro ao atualizar.");
+      repassesCache = res.repasses || repassesCache;
       SoundFX.play("success");
-      mostrarToast("Feedback adicionado e publicado!", "sucesso");
-      carregarFeedbacksAdmin();
+      mostrarToast("Acompanhamento do repasse salvo!", "sucesso");
+      atualizarBotoesFiltroRepasse();
+      renderizarRepassesAdmin();
     } catch (err) {
       SoundFX.play("error");
-      mostrarToast("Erro: " + err.message, "erro");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Adicionar Feedback";
-    }
-  }
-
-  async function editarFeedback(id) {
-    const fb = feedbacksCache.find(f => f.id === id);
-    if (!fb) return;
-    const novoAutor = prompt("Autor / @ (opcional):", fb.autor || "");
-    if (novoAutor === null) return;
-    const novaLegenda = prompt("Legenda (opcional):", fb.legenda || "");
-    if (novaLegenda === null) return;
-
-    try {
-      await postApi(API_URL_INTER, {
-        action: "adminEditarFeedback",
-        token: getTokenInter(),
-        id,
-        autor: novoAutor.trim(),
-        legenda: novaLegenda.trim()
-      });
-      SoundFX.play("success");
-      mostrarToast("Feedback atualizado!", "sucesso");
-      carregarFeedbacksAdmin();
-    } catch (err) {
-      mostrarToast("Erro ao editar: " + err.message, "erro");
-    }
-  }
-
-  function excluirFeedback(id) {
-    pedirConfirmacao({
-      titulo: "Excluir feedback?",
-      mensagem: "O feedback será removido da página pública e a imagem enviada para a lixeira do Drive.",
-      textoBotao: "Excluir",
-      perigoso: true,
-      onConfirm: async () => {
-        try {
-          await postApi(API_URL_INTER, { action: "adminExcluirFeedback", token: getTokenInter(), id });
-          SoundFX.play("click");
-          mostrarToast("Feedback excluído.", "aviso");
-          carregarFeedbacksAdmin();
-        } catch (err) {
-          mostrarToast("Erro ao excluir: " + err.message, "erro");
-        }
+      mostrarToast("Erro ao salvar: " + err.message, "erro");
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Salvar acompanhamento";
       }
-    });
+    }
   }
 
   /* ==========================================
@@ -898,7 +991,7 @@ const AdminPanel = (() => {
     abrir, fazerLogin, sair, trocarAba, executarConfirmacao,
     carregarComprovantes, visualizarComprovante, aprovarComprovante, rejeitarComprovante,
     inicializarAbaFotos, carregarFotosCegAdmin, enviarFotoCeg, renomearFotoCeg, excluirFotoCeg,
-    carregarFeedbacksAdmin, adicionarFeedback, editarFeedback, excluirFeedback,
+    carregarRepassesAdmin, filtrarRepassesAdmin, salvarRepasseAdmin,
     carregarEquipeAdmin, prepararEdicaoMembro, limparFormMembro, salvarMembroEquipe, moverMembro, excluirMembro,
     carregarLogsAdmin,
     carregarUsuariosAdmin, salvarUsuarioAdmin, excluirUsuarioAdmin
