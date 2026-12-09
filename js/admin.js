@@ -650,6 +650,12 @@ const AdminPanel = (() => {
             <p class="text-xs text-soft-muted leading-relaxed whitespace-pre-line">${escaparHtml(r.itens)}</p>
           </div>
 
+          ${r.observacaoUsuario ? `
+            <div class="bg-soft-yellow-soft/80 border border-soft-yellow-border rounded-2xl p-3.5 space-y-1">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-soft-yellow-deep">Observação de quem solicitou</p>
+              <p class="text-xs text-soft-ink leading-relaxed whitespace-pre-line">${escaparHtml(r.observacaoUsuario)}</p>
+            </div>` : ``}
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="bg-soft-bg border border-soft-divider rounded-2xl p-3.5 space-y-1.5">
               <p class="text-[10px] font-bold uppercase tracking-wider text-soft-blue-deep">Quem está enviando</p>
