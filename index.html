@@ -133,9 +133,9 @@
       to { transform: scaleX(1); opacity: 1; }
     }
     .anim-ribbon {
-      transform-origin: left center;
+      transform-origin: center;
       transform: scaleX(0);
-      animation: ribbonDraw 0.78s var(--ease-out-expo) 0.22s forwards;
+      animation: ribbonDraw 0.78s var(--ease-out-expo) 0.2s forwards;
     }
 
     @keyframes heroStaggerIn {
@@ -266,7 +266,6 @@
       box-shadow: 0 8px 20px -6px rgba(96, 56, 77, 0.08), 0 22px 40px -14px rgba(229, 102, 142, 0.24);
     }
 
-    /* Reação delicada dos ícones dentro do card no hover */
     .ceg-card .card-icon-react {
       transition: transform 0.34s var(--ease-spring);
     }
@@ -281,7 +280,6 @@
       transform: translateY(2px);
     }
 
-    /* Expansão fluida com revelação progressiva coordenada */
     .detalhes-wrapper {
       display: grid;
       grid-template-rows: 0fr;
@@ -298,7 +296,6 @@
       overflow: hidden;
     }
 
-    /* Itens internos surgem progressivamente ao abrir e recolhem sem atraso ao fechar */
     .expand-stagger {
       opacity: 0;
       transform: translate3d(0, 10px, 0) scale(0.98);
@@ -341,7 +338,6 @@
       transform: translate3d(0, 0, 0) scale(0.955);
     }
 
-    /* Brilho diagonal delicado nos botões principais */
     .btn-sheen::after {
       content: "";
       position: absolute;
@@ -355,7 +351,6 @@
       transform: translateX(120%);
     }
 
-    /* Ondinha tátil (ripple) em GPU */
     @keyframes rippleBloom {
       from { transform: scale(0); opacity: 0.42; }
       to { transform: scale(2.6); opacity: 0; }
@@ -369,7 +364,6 @@
       animation: rippleBloom 0.56s var(--ease-out-expo) forwards;
     }
 
-    /* Micro-reação nos ícones */
     @keyframes iconNudge {
       0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
       40% { transform: translateY(-2.5px) scale(1.1) rotate(-5deg); }
@@ -379,7 +373,6 @@
       animation: iconNudge 0.46s var(--ease-spring);
     }
 
-    /* Filtros */
     .filtro-btn {
       position: relative;
       overflow: hidden;
@@ -450,7 +443,6 @@
       animation: shimmerSoft 1.45s infinite linear;
     }
 
-    /* Shake tátil para validação / erro */
     @keyframes gentleShake {
       0%, 100% { transform: translate3d(0, 0, 0); }
       20% { transform: translate3d(-6px, 0, 0); }
@@ -494,7 +486,6 @@
         opacity 0.2s ease;
     }
 
-    /* Stagger progressivo nos blocos internos dos modais */
     .modal-stagger {
       opacity: 0;
       transform: translate3d(0, 12px, 0);
@@ -509,7 +500,112 @@
     }
 
     /* =========================================================
-       7. ANIMAÇÕES DE SUCESSO, CELEBRAÇÃO & TOASTS
+       7. GALERIA COM LIGHTBOX ANIMADO (ZOOM, SWIPE & FLIP)
+       ========================================================= */
+    .lightbox-overlay {
+      opacity: 0;
+      backdrop-filter: blur(0px);
+      transition: opacity 0.3s var(--ease-out-expo), backdrop-filter 0.3s ease;
+    }
+    .lightbox-overlay.lb-open {
+      opacity: 1;
+      backdrop-filter: blur(10px);
+    }
+    .lightbox-overlay.lb-closing {
+      opacity: 0;
+      backdrop-filter: blur(0px);
+      transition: opacity 0.24s var(--ease-smooth), backdrop-filter 0.24s ease;
+    }
+
+    .lb-chrome {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0);
+      transition: opacity 0.28s ease 0.08s, transform 0.34s var(--ease-out-expo) 0.08s;
+    }
+    .lb-chrome-bottom {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.28s ease 0.08s, transform 0.34s var(--ease-out-expo) 0.08s;
+    }
+    .lightbox-overlay.lb-open .lb-chrome,
+    .lightbox-overlay.lb-open .lb-chrome-bottom {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .lightbox-overlay.lb-closing .lb-chrome,
+    .lightbox-overlay.lb-closing .lb-chrome-bottom {
+      opacity: 0;
+      transition: opacity 0.16s ease 0ms, transform 0.16s ease 0ms;
+    }
+
+    /* Container da imagem principal com transição FLIP e Zoom */
+    #lbImageFrame {
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+
+    #lbImage {
+      user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform, opacity;
+      transition: transform 0.26s var(--ease-out-expo), opacity 0.22s ease;
+    }
+    #lbImage.is-panning {
+      transition: none;
+    }
+
+    /* Animação direcional suave na troca de fotos */
+    @keyframes lbSlideInNext {
+      from { opacity: 0; transform: translate3d(38px, 0, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes lbSlideInPrev {
+      from { opacity: 0; transform: translate3d(-38px, 0, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .lb-anim-next {
+      animation: lbSlideInNext 0.34s var(--ease-out-expo) forwards;
+    }
+    .lb-anim-prev {
+      animation: lbSlideInPrev 0.34s var(--ease-out-expo) forwards;
+    }
+
+    /* Miniaturas do Lightbox */
+    .lb-thumb {
+      transition: transform 0.22s var(--ease-spring), opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lb-thumb:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+    .lb-thumb.is-active {
+      opacity: 1;
+      border-color: #F27BA0;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 3px rgba(242, 123, 160, 0.32);
+    }
+
+    /* Cards de foto na galeria do modal */
+    .foto-card {
+      opacity: 0;
+      animation: cegCardEnter 0.46s var(--ease-spring) forwards;
+      animation-delay: var(--delay, 0ms);
+      transition: transform 0.26s var(--ease-out-expo), box-shadow 0.26s ease, border-color 0.2s ease;
+    }
+    .foto-card:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: #EBBFD0;
+      box-shadow: 0 14px 28px -14px rgba(155, 86, 118, 0.24);
+    }
+    .foto-card img {
+      transition: transform 0.36s var(--ease-out-expo);
+    }
+    .foto-card:hover img {
+      transform: scale(1.03);
+    }
+
+    /* =========================================================
+       8. ANIMAÇÕES DE SUCESSO, CELEBRAÇÃO & TOASTS
        ========================================================= */
     @keyframes valuePop {
       0% { transform: scale(1); }
@@ -566,7 +662,6 @@
       animation: successPop 0.42s var(--ease-spring) forwards;
     }
 
-    /* Partículas de celebração (estrelinhas e coraçõezinhos) */
     @keyframes particleBurst {
       0% {
         opacity: 1;
@@ -588,7 +683,6 @@
       animation: particleBurst var(--dur, 0.78s) var(--ease-out-expo) forwards;
     }
 
-    /* Toasts com barra de tempo animada */
     @keyframes toastIn {
       from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.92); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -619,19 +713,6 @@
       animation: toastTimer 2.9s linear forwards;
     }
 
-    /* Galeria de fotos com entrada escalonada */
-    .foto-card {
-      opacity: 0;
-      animation: cegCardEnter 0.46s var(--ease-spring) forwards;
-      animation-delay: var(--delay, 0ms);
-      transition: transform 0.26s var(--ease-out-expo), box-shadow 0.26s ease, border-color 0.2s ease;
-    }
-    .foto-card:hover {
-      transform: translate3d(0, -3px, 0);
-      border-color: #EBBFD0;
-      box-shadow: 0 14px 28px -14px rgba(155, 86, 118, 0.24);
-    }
-
     /* Scrollbars delicadas */
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
@@ -656,7 +737,6 @@
       scrollbar-width: none;
     }
 
-    /* Acessibilidade: respeito integral a prefers-reduced-motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -667,7 +747,8 @@
       .anim-nav, .anim-hero-frame, .hero-stagger, .welcome-card-anim,
       .stat-card-enter, .filter-bar-enter, .filter-pill-enter,
       .ceg-card-enter, .modal-backdrop, .modal-panel, .modal-stagger,
-      .expand-stagger, .foto-card, .anim-ribbon {
+      .expand-stagger, .foto-card, .anim-ribbon, .lightbox-overlay,
+      .lb-chrome, .lb-chrome-bottom {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -679,13 +760,13 @@
   <div class="soft-backdrop"></div>
 
   <!-- Container de Toasts -->
-  <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-6 z-[80] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-6 z-[95] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
   <!-- ========================================================= -->
   <!-- BARRA SUPERIOR MINIMAL CUTE                               -->
   <!-- ========================================================= -->
   <nav class="anim-nav sticky top-0 z-30 bg-soft-bg/85 backdrop-blur-md border-b border-soft-border/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0 group">
         <span class="w-9 h-9 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center shrink-0 icon-nudge">
           <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
@@ -718,75 +799,73 @@
   </nav>
 
   <!-- ========================================================= -->
-  <!-- CONTEÚDO PRINCIPAL                                        -->
+  <!-- CONTEÚDO PRINCIPAL (MAX-W-5XL PARA EQUILÍBRIO 2 COLUNAS)  -->
   <!-- ========================================================= -->
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-9">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-10">
 
-    <!-- CABEÇALHO PRINCIPAL + CONSULTA -->
-    <header class="anim-hero-frame mb-7">
-      <div class="bg-white rounded-[28px] border border-soft-border shadow-card p-6 md:p-8 lg:p-9 relative overflow-hidden">
-        <!-- Filete superior desenhando da esquerda para a direita -->
+    <!-- CABEÇALHO CENTRALIZADO (MARCA PROTAGONISTA + BUSCA) -->
+    <header class="anim-hero-frame mb-7 md:mb-8">
+      <div class="bg-white rounded-[30px] border border-soft-border shadow-card px-6 py-8 md:px-10 md:py-10 relative overflow-hidden text-center">
+        <!-- Filete superior delicado -->
         <div class="anim-ribbon absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-soft-pink-pastel via-soft-yellow-pastel to-soft-blue-pastel"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          <!-- Marca BigHug -->
-          <div class="lg:col-span-6 space-y-2.5">
-            <div class="hero-stagger inline-flex items-center gap-1.5 text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-3 py-1 rounded-full" style="--delay: 140ms;">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none">
-                <path d="M10 2.5L11.9 7.6L17.3 8.2L13.1 11.8L14.3 17.2L10 14.4L5.7 17.2L6.9 11.8L2.7 8.2L8.1 7.6L10 2.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4" stroke-linejoin="round"/>
-              </svg>
-              <span>Consulta de Claims</span>
-            </div>
-
-            <h1 class="hero-stagger font-display text-3xl sm:text-4xl lg:text-[40px] font-semibold text-soft-pink-deep tracking-tight leading-[1.14]" style="--delay: 210ms;">
-              ⠀︵⠀𝓑ighug cegs ⠀◌Ⳋ𝅄
-            </h1>
-
-            <p class="hero-stagger text-sm text-soft-muted leading-relaxed max-w-md" style="--delay: 280ms;">
-              Digite seu <strong class="text-soft-pink-deep font-bold">@</strong> para acompanhar seus itens, prazos, pagamentos e envios em um só lugar.
-            </p>
+        <div class="max-w-xl mx-auto flex flex-col items-center">
+          <!-- Selo + Lacinho centralizado -->
+          <div class="hero-stagger inline-flex items-center gap-1.5 text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-3.5 py-1 rounded-full mb-3.5" style="--delay: 120ms;">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2.5L11.9 7.6L17.3 8.2L13.1 11.8L14.3 17.2L10 14.4L5.7 17.2L6.9 11.8L2.7 8.2L8.1 7.6L10 2.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <span>Consulta de Claims</span>
           </div>
 
-          <!-- Campo de Consulta -->
-          <div class="lg:col-span-6">
-            <div id="searchBoxWrapper" class="hero-stagger bg-soft-blush/70 p-2 rounded-[22px] border border-soft-pink-border/90 transition-all duration-200 focus-within:bg-white focus-within:border-soft-pink focus-within:ring-4 focus-within:ring-soft-pink-pastel/35" style="--delay: 320ms;">
-              <div class="flex flex-col sm:flex-row gap-2">
-                <div class="relative flex-1 flex items-center group">
-                  <span class="absolute left-3.5 pointer-events-none flex items-center transition-transform duration-200 group-focus-within:scale-110">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
-                      <circle cx="11" cy="11" r="6.5" fill="#FFFFFF" stroke="#7A4E63" stroke-width="1.6"/>
-                      <path d="M16 16L20.5 20.5" stroke="#7A4E63" stroke-width="1.8" stroke-linecap="round"/>
-                      <path d="M11 13.4C11 13.4 8.5 11.9 8.5 10.2C8.5 9.4 9.1 8.8 9.9 8.8C10.4 8.8 10.7 9 11 9.4C11.3 9 11.6 8.8 12.1 8.8C12.9 8.8 13.5 9.4 13.5 10.2C13.5 11.9 11 13.4 11 13.4Z" fill="#F27BA0"/>
-                    </svg>
-                  </span>
-                  <input
-                    type="text"
-                    id="userInput"
-                    placeholder="Digite seu @ (ex: @seu_user)"
-                    autocomplete="off"
-                    class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/90 focus:bg-white text-soft-ink font-bold text-sm placeholder:font-medium placeholder:text-soft-faint focus:outline-none transition-colors"
-                    onkeypress="if(event.key === 'Enter') buscarItens()"
-                  >
-                </div>
+          <!-- Título Protagonista -->
+          <h1 class="hero-stagger font-display text-3xl sm:text-4xl md:text-[44px] font-semibold text-soft-pink-deep tracking-tight leading-[1.15]" style="--delay: 190ms;">
+            ⠀︵⠀𝓑ighug cegs ⠀◌Ⳋ𝅄
+          </h1>
 
-                <button
-                  id="btnBuscar"
-                  type="button"
-                  data-ripple
-                  onclick="buscarItens()"
-                  class="btn-interactive btn-sheen group inline-flex items-center justify-center gap-2 bg-soft-pink hover:bg-soft-pink-hover text-white font-display font-medium text-[15px] px-6 py-3 rounded-2xl shadow-soft-btn cursor-pointer shrink-0 disabled:opacity-75 disabled:cursor-wait">
-                  <span>Consultar</span>
-                  <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 shrink-0" viewBox="0 0 20 20" fill="none">
-                    <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Descrição Centralizada -->
+          <p class="hero-stagger text-sm md:text-[15px] text-soft-muted leading-relaxed max-w-md mt-2.5" style="--delay: 260ms;">
+            Digite seu <strong class="text-soft-pink-deep font-bold">@</strong> para acompanhar seus itens, prazos, pagamentos e envios em um só lugar.
+          </p>
+
+          <!-- Campo de Consulta Centralizado com Largura Equilibrada -->
+          <div id="searchBoxWrapper" class="hero-stagger w-full max-w-lg mt-6 bg-soft-blush/75 p-2 rounded-[22px] border border-soft-pink-border/90 transition-all duration-200 focus-within:bg-white focus-within:border-soft-pink focus-within:ring-4 focus-within:ring-soft-pink-pastel/35" style="--delay: 320ms;">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1 flex items-center group">
+                <span class="absolute left-3.5 pointer-events-none flex items-center transition-transform duration-200 group-focus-within:scale-110">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="6.5" fill="#FFFFFF" stroke="#7A4E63" stroke-width="1.6"/>
+                    <path d="M16 16L20.5 20.5" stroke="#7A4E63" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M11 13.4C11 13.4 8.5 11.9 8.5 10.2C8.5 9.4 9.1 8.8 9.9 8.8C10.4 8.8 10.7 9 11 9.4C11.3 9 11.6 8.8 12.1 8.8C12.9 8.8 13.5 9.4 13.5 10.2C13.5 11.9 11 13.4 11 13.4Z" fill="#F27BA0"/>
                   </svg>
-                </button>
+                </span>
+                <input
+                  type="text"
+                  id="userInput"
+                  placeholder="Digite seu @ (ex: @seu_user)"
+                  autocomplete="off"
+                  class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/95 focus:bg-white text-soft-ink font-bold text-sm placeholder:font-medium placeholder:text-soft-faint focus:outline-none transition-colors text-left"
+                  onkeypress="if(event.key === 'Enter') buscarItens()"
+                >
               </div>
-            </div>
 
-            <p class="hero-stagger text-[11px] text-soft-faint font-medium mt-2.5 px-1.5" style="--delay: 390ms;">
-              Use o mesmo <strong class="text-soft-muted font-bold">@</strong> cadastrado nas planilhas da BigHug.
-            </p>
+              <button
+                id="btnBuscar"
+                type="button"
+                data-ripple
+                onclick="buscarItens()"
+                class="btn-interactive btn-sheen group inline-flex items-center justify-center gap-2 bg-soft-pink hover:bg-soft-pink-hover text-white font-display font-medium text-[15px] px-6 py-3 rounded-2xl shadow-soft-btn cursor-pointer shrink-0 disabled:opacity-75 disabled:cursor-wait">
+                <span>Consultar</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 shrink-0" viewBox="0 0 20 20" fill="none">
+                  <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
           </div>
+
+          <p class="hero-stagger text-[11px] text-soft-faint font-medium mt-3" style="--delay: 380ms;">
+            Use o mesmo <strong class="text-soft-muted font-bold">@</strong> cadastrado nas planilhas da BigHug.
+          </p>
         </div>
       </div>
     </header>
@@ -837,7 +916,7 @@
       </div>
     </section>
 
-    <!-- ESTADO DE CARREGAMENTO PERSONALIZADO -->
+    <!-- ESTADO DE CARREGAMENTO PERSONALIZADO (2 COLUNAS) -->
     <section id="loading" class="section-fade hidden space-y-4">
       <div class="bg-white rounded-3xl border border-soft-border shadow-card px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
         <div class="relative flex flex-col items-center justify-center w-14 h-14 shrink-0">
@@ -866,24 +945,18 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="ceg-card-enter bg-white rounded-3xl border border-soft-border p-5 space-y-3.5" style="--delay: 40ms;">
           <div class="flex justify-between"><div class="h-5 w-20 rounded-full skeleton-soft"></div><div class="h-5 w-20 rounded-full skeleton-soft"></div></div>
           <div class="h-5 w-4/5 rounded-xl skeleton-soft"></div>
           <div class="h-9 w-full rounded-2xl skeleton-soft"></div>
-          <div class="pt-3 border-t border-soft-divider flex justify-between"><div class="h-4 w-24 rounded-lg skeleton-soft"></div><div class="h-6 w-20 rounded-full skeleton-soft"></div></div>
+          <div class="pt-3 border-t border-soft-divider flex justify-between"><div class="h-4 w-28 rounded-lg skeleton-soft"></div><div class="h-6 w-20 rounded-full skeleton-soft"></div></div>
         </div>
         <div class="ceg-card-enter bg-white rounded-3xl border border-soft-border p-5 space-y-3.5" style="--delay: 110ms;">
           <div class="flex justify-between"><div class="h-5 w-20 rounded-full skeleton-soft"></div><div class="h-5 w-20 rounded-full skeleton-soft"></div></div>
           <div class="h-5 w-3/4 rounded-xl skeleton-soft"></div>
           <div class="h-9 w-full rounded-2xl skeleton-soft"></div>
-          <div class="pt-3 border-t border-soft-divider flex justify-between"><div class="h-4 w-24 rounded-lg skeleton-soft"></div><div class="h-6 w-20 rounded-full skeleton-soft"></div></div>
-        </div>
-        <div class="ceg-card-enter hidden lg:block bg-white rounded-3xl border border-soft-border p-5 space-y-3.5" style="--delay: 180ms;">
-          <div class="flex justify-between"><div class="h-5 w-20 rounded-full skeleton-soft"></div><div class="h-5 w-20 rounded-full skeleton-soft"></div></div>
-          <div class="h-5 w-2/3 rounded-xl skeleton-soft"></div>
-          <div class="h-9 w-full rounded-2xl skeleton-soft"></div>
-          <div class="pt-3 border-t border-soft-divider flex justify-between"><div class="h-4 w-24 rounded-lg skeleton-soft"></div><div class="h-6 w-20 rounded-full skeleton-soft"></div></div>
+          <div class="pt-3 border-t border-soft-divider flex justify-between"><div class="h-4 w-28 rounded-lg skeleton-soft"></div><div class="h-6 w-20 rounded-full skeleton-soft"></div></div>
         </div>
       </div>
     </section>
@@ -895,7 +968,6 @@
 
       <!-- 3 Indicadores com Entrada Sequencial & Contagem Crescente -->
       <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5">
-        <!-- Total de CEGs -->
         <div data-stat-card class="group bg-white rounded-3xl border border-soft-border hover:border-soft-blue-border p-4 sm:p-5 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between gap-3" style="--delay: 0ms;">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-soft-blue-deep">Total de CEGs</p>
@@ -911,7 +983,6 @@
           </div>
         </div>
 
-        <!-- Quitadas -->
         <div data-stat-card class="group bg-white rounded-3xl border border-soft-border hover:border-soft-mint-border p-4 sm:p-5 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between gap-3" style="--delay: 85ms;">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-soft-mint-deep">Quitadas</p>
@@ -926,7 +997,6 @@
           </div>
         </div>
 
-        <!-- A Pagar -->
         <button
           type="button"
           data-stat-card
@@ -1044,10 +1114,10 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- GRADE HORIZONTAL DE CEGs (3 COLUNAS) + PAGINAÇÃO          -->
+    <!-- GRADE HORIZONTAL DE CEGs (2 COLUNAS NO PC) + PAGINAÇÃO    -->
     <!-- ========================================================= -->
     <main>
-      <div id="resultados" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
+      <div id="resultados" class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-start"></div>
 
       <!-- Barra de Paginação -->
       <div id="paginacaoContainer" class="section-fade hidden mt-7 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white border border-soft-border rounded-3xl px-5 py-3 shadow-card">
@@ -1063,7 +1133,6 @@
   <div id="modalPagamento" onclick="if(event.target === this) fecharModalPagamento()" class="modal-backdrop hidden fixed inset-0 bg-[#432D3A]/40 z-50 flex items-center justify-center p-3 sm:p-5">
     <div class="modal-panel bg-white rounded-[28px] max-w-2xl w-full border border-soft-border shadow-modal relative max-h-[92vh] flex flex-col overflow-hidden">
 
-      <!-- Cabeçalho -->
       <div class="modal-stagger px-5 py-4 md:px-6 md:py-5 bg-gradient-to-r from-soft-pink-soft/80 via-soft-bg to-soft-blue-soft/60 border-b border-soft-divider flex items-center justify-between gap-3 shrink-0" style="--m-idx: 0;">
         <div class="flex items-center gap-3">
           <span class="w-10 h-10 rounded-2xl bg-white border border-soft-pink-border flex items-center justify-center shrink-0">
@@ -1087,7 +1156,6 @@
         </button>
       </div>
 
-      <!-- Conteúdo Rolável -->
       <div class="p-5 md:p-6 space-y-5 overflow-y-auto custom-scroll flex-1 bg-soft-bg/60">
 
         <!-- Passo 1 -->
@@ -1107,9 +1175,7 @@
             </button>
           </div>
 
-          <div id="listaSeletorPagamento" class="space-y-1.5 overflow-y-auto max-h-48 p-2.5 bg-white rounded-2xl border border-soft-border custom-scroll">
-            <!-- Preenchido via JS -->
-          </div>
+          <div id="listaSeletorPagamento" class="space-y-1.5 overflow-y-auto max-h-48 p-2.5 bg-white rounded-2xl border border-soft-border custom-scroll"></div>
         </div>
 
         <!-- Total Selecionado -->
@@ -1131,7 +1197,6 @@
 
         <!-- Blocos Pix e Cartão -->
         <div class="modal-stagger grid grid-cols-1 md:grid-cols-2 gap-3.5" style="--m-idx: 3;">
-          <!-- Pix -->
           <div class="group bg-white border border-soft-pink-border rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between mb-2.5">
@@ -1162,7 +1227,6 @@
             </div>
           </div>
 
-          <!-- Cartão / WhatsApp -->
           <div class="group bg-white border border-soft-blue-border rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between mb-2.5">
@@ -1202,7 +1266,7 @@
           </div>
         </div>
 
-        <!-- Passo 2: Anexar Comprovante -->
+        <!-- Passo 2: Anexar Comprovante (com pré-visualização no Lightbox para imagens!) -->
         <div id="areaUploadComprovante" class="modal-stagger bg-soft-lilac-soft/65 border border-soft-lilac-border rounded-2xl p-4" style="--m-idx: 4;">
           <div class="flex items-center gap-2 mb-1">
             <span class="w-5 h-5 rounded-full bg-soft-lilac text-white font-display text-[11px] font-medium inline-flex items-center justify-center">2</span>
@@ -1234,11 +1298,35 @@
             >
           </label>
 
+          <!-- Pré-visualização clicável do comprovante (abre no Lightbox!) -->
+          <div id="previewComprovanteWrap" class="hidden mt-3 bg-white border border-soft-lilac-border rounded-2xl p-2.5 flex items-center justify-between gap-3 success-pop">
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                id="previewComprovanteImg"
+                src=""
+                alt="Prévia do comprovante"
+                onclick="abrirComprovanteNoLightbox(this)"
+                class="w-12 h-12 rounded-xl object-cover border border-soft-border cursor-zoom-in shrink-0 hover:scale-105 transition-transform"
+              >
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-soft-ink truncate">Prévia do comprovante</p>
+                <p class="text-[11px] text-soft-muted">Toque na imagem para ampliar</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-ripple
+              onclick="abrirComprovanteNoLightbox(document.getElementById('previewComprovanteImg'))"
+              class="btn-interactive inline-flex items-center gap-1 text-[11px] font-bold text-soft-lilac-deep bg-soft-lilac-soft hover:bg-soft-lilac-pastel/70 border border-soft-lilac-border px-3 py-1.5 rounded-full shrink-0 cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17M9 6.8V11.2M6.8 9H11.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Ampliar</span>
+            </button>
+          </div>
+
           <div id="statusEnvioComprovante" class="hidden mt-3 text-xs font-bold text-center py-2.5 px-3.5 rounded-xl"></div>
         </div>
       </div>
 
-      <!-- Rodapé -->
       <div class="modal-stagger px-5 py-4 md:px-6 bg-white border-t border-soft-divider grid grid-cols-2 gap-2.5 shrink-0" style="--m-idx: 5;">
         <button
           type="button"
@@ -1261,7 +1349,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: FOTOS DO SET                                     -->
+  <!-- MODAL 2: GALERIA DE FOTOS DO SET                          -->
   <!-- ========================================================= -->
   <div id="modalFoto" onclick="if(event.target === this) fecharModalFoto()" class="modal-backdrop hidden fixed inset-0 bg-[#432D3A]/45 z-50 flex items-center justify-center p-3 sm:p-5">
     <div class="modal-panel bg-white rounded-[28px] max-w-2xl w-full border border-soft-border shadow-modal relative max-h-[90vh] flex flex-col overflow-hidden">
@@ -1330,7 +1418,6 @@
 
       <div class="p-6 bg-soft-bg/60">
         <div class="grid grid-cols-2 gap-3.5 mb-5">
-          <!-- Haney (SP) -->
           <a
             href="https://forms.gle/ha3risf8nvDgCEri9"
             target="_blank"
@@ -1352,7 +1439,6 @@
             </span>
           </a>
 
-          <!-- Rena (RJ) -->
           <a
             href="https://forms.gle/kEnGzx8yPQQaBzNP7"
             target="_blank"
@@ -1387,11 +1473,122 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- LIGHTBOX ANIMADO DE VISUALIZAÇÃO DE IMAGENS               -->
+  <!-- ========================================================= -->
+  <div
+    id="lightboxOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visualizador de imagens"
+    class="lightbox-overlay hidden fixed inset-0 z-[90] bg-[#241620]/85 flex flex-col select-none">
+
+    <!-- Barra Superior do Lightbox -->
+    <div class="lb-chrome relative z-20 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <!-- Contador + Título -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="lbCounter" class="inline-flex items-center bg-white/15 text-white border border-white/20 text-xs font-bold px-3 py-1.5 rounded-full tabular-nums shrink-0 backdrop-blur-md">
+          1 de 1
+        </span>
+        <span id="lbCaption" class="text-xs sm:text-sm font-semibold text-white/90 truncate"></span>
+      </div>
+
+      <!-- Controles de Zoom, Abrir Original e Fechar -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1 bg-white/12 border border-white/15 rounded-full p-1 backdrop-blur-md">
+          <button type="button" onclick="ajustarZoomLightbox(-0.5)" aria-label="Diminuir zoom" class="btn-interactive w-8 h-8 rounded-full text-white hover:bg-white/20 flex items-center justify-center cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17M6.8 9H11.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" id="lbZoomLabel" onclick="resetarZoomLightbox()" title="Redefinir zoom" class="text-[11px] font-bold text-white/90 hover:text-white px-2 tabular-nums cursor-pointer min-w-[44px] text-center">
+            100%
+          </button>
+          <button type="button" onclick="ajustarZoomLightbox(0.5)" aria-label="Aumentar zoom" class="btn-interactive w-8 h-8 rounded-full text-white hover:bg-white/20 flex items-center justify-center cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17M9 6.8V11.2M6.8 9H11.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <a
+          id="lbOpenOriginal"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Abrir imagem original em nova aba"
+          class="btn-interactive w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 flex items-center justify-center backdrop-blur-md">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M11 4H16V9M16 4L9.5 10.5M14 12V15.2C14 15.6 13.6 16 13.2 16H4.8C4.4 16 4 15.6 4 15.2V6.8C4 6.4 4.4 6 4.8 6H8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        <button
+          type="button"
+          onclick="fecharLightbox()"
+          aria-label="Fechar visualizador"
+          class="btn-interactive w-9 h-9 rounded-full bg-white/20 hover:bg-soft-pink text-white border border-white/25 flex items-center justify-center hover:rotate-90 cursor-pointer backdrop-blur-md">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Palco Central da Imagem (com Swipe, Zoom & Pan) -->
+    <div
+      id="lbStage"
+      onclick="if(event.target === this) fecharLightbox()"
+      class="relative flex-1 flex items-center justify-center px-3 sm:px-16 py-2 overflow-hidden touch-none">
+
+      <!-- Seta Anterior -->
+      <button
+        type="button"
+        id="lbBtnPrev"
+        onclick="event.stopPropagation(); navegarLightbox(-1)"
+        aria-label="Imagem anterior"
+        class="lb-chrome btn-interactive hidden sm:flex absolute left-4 md:left-6 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/28 text-white border border-white/20 items-center justify-center cursor-pointer backdrop-blur-md">
+        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none"><path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Moldura da Imagem -->
+      <div id="lbImageFrame" class="relative flex items-center justify-center max-w-full max-h-full">
+        <img
+          id="lbImage"
+          src=""
+          alt="Imagem ampliada"
+          ondblclick="alternarZoomDuploClique(event)"
+          class="max-w-[92vw] sm:max-w-[82vw] max-h-[70vh] sm:max-h-[74vh] w-auto h-auto object-contain rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.45)] cursor-zoom-in"
+        >
+      </div>
+
+      <!-- Seta Próxima -->
+      <button
+        type="button"
+        id="lbBtnNext"
+        onclick="event.stopPropagation(); navegarLightbox(1)"
+        aria-label="Próxima imagem"
+        class="lb-chrome btn-interactive hidden sm:flex absolute right-4 md:right-6 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/28 text-white border border-white/20 items-center justify-center cursor-pointer backdrop-blur-md">
+        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Rodapé do Lightbox: Zoom Mobile + Faixa de Miniaturas -->
+    <div class="lb-chrome-bottom relative z-20 px-4 pb-4 pt-2 flex flex-col items-center gap-2.5">
+      <!-- Controles compactos de zoom no mobile -->
+      <div class="flex sm:hidden items-center gap-2 bg-white/12 border border-white/15 rounded-full px-2.5 py-1 backdrop-blur-md">
+        <button type="button" onclick="ajustarZoomLightbox(-0.5)" aria-label="Diminuir zoom" class="w-7 h-7 rounded-full text-white flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5.5 10H14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <span id="lbZoomLabelMobile" onclick="resetarZoomLightbox()" class="text-[11px] font-bold text-white px-1.5 tabular-nums">100%</span>
+        <button type="button" onclick="ajustarZoomLightbox(0.5)" aria-label="Aumentar zoom" class="w-7 h-7 rounded-full text-white flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M10 5.5V14.5M5.5 10H14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Miniaturas (exibidas quando houver 2+ imagens) -->
+      <div id="lbThumbs" class="hidden max-w-full overflow-x-auto no-scrollbar py-1 px-2 flex items-center gap-2"></div>
+    </div>
+  </div>
+
   <script>
     const API_URL_NACIONAL = "https://script.google.com/macros/s/AKfycbwsUFQ80dEPIcomPQsXjxJwuzFafNjmcHfT5gBLHL0pmQ4ko3-V0GtB6kPp109VMnVaqg/exec";
     const API_URL_INTER = "https://script.google.com/macros/s/AKfycbwg61IPvSQLxe8xpvEcgKuFM2WZG7Yc92z1dzEVZUIljSh_rwg3QuAHgdBDLdjiby_Q/exec";
 
-    const ITENS_POR_PAGINA = 9;
+    // 8 cards por página para fechar 4 linhas perfeitas na grade de 2 colunas
+    const ITENS_POR_PAGINA = 8;
 
     let cacheDados = [];
     let listaFiltradaAtual = [];
@@ -1401,6 +1598,17 @@
     let ultimoTotalCarrinho = 0;
     let transicaoGradeTimer = null;
     const modalCloseTimers = {};
+
+    // Estado da Galeria Lightbox
+    let galeriaFotosAtual = [];
+    let lbItens = [];
+    let lbIndice = 0;
+    let lbZoom = 1;
+    let lbPanX = 0;
+    let lbPanY = 0;
+    let lbElementoOrigem = null;
+    let lbCloseTimer = null;
+    let previewComprovanteDataUrl = null;
 
     const prefereMovimentoReduzido = () =>
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1441,9 +1649,10 @@
         const el = document.getElementById(`icon-filtro-${k}`);
         if (el) el.innerHTML = mapaFiltroIcones[k];
       });
+      configurarGestosLightbox();
     });
 
-    // Ondinha tátil (ripple) delegada para todos os elementos [data-ripple]
+    // Ondinha tátil (ripple)
     document.addEventListener("pointerdown", (e) => {
       if (prefereMovimentoReduzido()) return;
       const alvo = e.target.closest("[data-ripple]");
@@ -1461,13 +1670,323 @@
       setTimeout(() => dot.remove(), 580);
     });
 
+    // Atalhos de teclado (Lightbox tem prioridade sobre modais)
     document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("lightboxOverlay");
+      if (lb && !lb.classList.contains("hidden")) {
+        if (e.key === "Escape") {
+          fecharLightbox();
+        } else if (e.key === "ArrowRight") {
+          navegarLightbox(1);
+        } else if (e.key === "ArrowLeft") {
+          navegarLightbox(-1);
+        } else if (e.key === "+" || e.key === "=") {
+          ajustarZoomLightbox(0.5);
+        } else if (e.key === "-") {
+          ajustarZoomLightbox(-0.5);
+        } else if (e.key === "0") {
+          resetarZoomLightbox();
+        }
+        return;
+      }
+
       if (e.key === "Escape") {
         fecharModalPagamento();
         fecharModalFoto();
         fecharModalEnvio();
       }
     });
+
+    /* ==========================================
+       LIGHTBOX ANIMADO (FLIP, ZOOM, SWIPE & PAN)
+       ========================================== */
+    function abrirLightbox(itens, indiceInicial = 0, elementoOrigem = null) {
+      if (!itens || itens.length === 0) return;
+
+      const overlay = document.getElementById("lightboxOverlay");
+      const img = document.getElementById("lbImage");
+      const frame = document.getElementById("lbImageFrame");
+
+      if (lbCloseTimer) {
+        clearTimeout(lbCloseTimer);
+        lbCloseTimer = null;
+      }
+
+      lbItens = itens;
+      lbIndice = Math.min(Math.max(0, indiceInicial), itens.length - 1);
+      lbElementoOrigem = elementoOrigem;
+      lbZoom = 1;
+      lbPanX = 0;
+      lbPanY = 0;
+
+      renderizarMiniaturasLightbox();
+      atualizarConteudoLightbox(0);
+
+      overlay.classList.remove("hidden", "lb-closing");
+      document.body.style.overflow = "hidden";
+
+      // Animação de ampliação fluida a partir da posição original da foto (FLIP)
+      if (elementoOrigem && !prefereMovimentoReduzido()) {
+        const origemRect = elementoOrigem.getBoundingClientRect();
+        frame.style.transition = "none";
+        frame.style.transform = "none";
+        void overlay.offsetWidth;
+
+        const destinoRect = frame.getBoundingClientRect();
+        if (destinoRect.width > 0 && destinoRect.height > 0 && origemRect.width > 0) {
+          const dx = (origemRect.left + origemRect.width / 2) - (destinoRect.left + destinoRect.width / 2);
+          const dy = (origemRect.top + origemRect.height / 2) - (destinoRect.top + destinoRect.height / 2);
+          const escala = Math.max(0.25, Math.min(0.95, origemRect.width / destinoRect.width));
+
+          frame.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${escala})`;
+          frame.style.opacity = "0.55";
+          void frame.offsetWidth;
+
+          requestAnimationFrame(() => {
+            overlay.classList.add("lb-open");
+            frame.style.transition = "transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease";
+            frame.style.transform = "translate3d(0, 0, 0) scale(1)";
+            frame.style.opacity = "1";
+          });
+          return;
+        }
+      }
+
+      requestAnimationFrame(() => {
+        overlay.classList.add("lb-open");
+      });
+    }
+
+    function fecharLightbox() {
+      const overlay = document.getElementById("lightboxOverlay");
+      const frame = document.getElementById("lbImageFrame");
+      if (!overlay || overlay.classList.contains("hidden")) return;
+
+      resetarZoomLightbox();
+      overlay.classList.remove("lb-open");
+      overlay.classList.add("lb-closing");
+
+      if (!prefereMovimentoReduzido()) {
+        frame.style.transition = "transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease";
+        frame.style.transform = "translate3d(0, 12px, 0) scale(0.92)";
+        frame.style.opacity = "0";
+      }
+
+      const delay = prefereMovimentoReduzido() ? 0 : 250;
+      lbCloseTimer = setTimeout(() => {
+        overlay.classList.add("hidden");
+        overlay.classList.remove("lb-closing");
+        frame.style.transition = "";
+        frame.style.transform = "";
+        frame.style.opacity = "";
+        lbCloseTimer = null;
+
+        const algumModalAberto = ["modalPagamento", "modalFoto", "modalEnvio"]
+          .some(id => !document.getElementById(id).classList.contains("hidden"));
+        if (!algumModalAberto) {
+          document.body.style.overflow = "";
+        }
+      }, delay);
+    }
+
+    function navegarLightbox(direcao) {
+      if (lbItens.length <= 1) return;
+      lbIndice = (lbIndice + direcao + lbItens.length) % lbItens.length;
+      resetarZoomLightbox();
+      atualizarConteudoLightbox(direcao);
+    }
+
+    function irParaFotoLightbox(novoIndice) {
+      if (novoIndice === lbIndice || novoIndice < 0 || novoIndice >= lbItens.length) return;
+      const direcao = novoIndice > lbIndice ? 1 : -1;
+      lbIndice = novoIndice;
+      resetarZoomLightbox();
+      atualizarConteudoLightbox(direcao);
+    }
+
+    function atualizarConteudoLightbox(direcao = 0) {
+      const atual = lbItens[lbIndice];
+      if (!atual) return;
+
+      const img = document.getElementById("lbImage");
+      const counter = document.getElementById("lbCounter");
+      const caption = document.getElementById("lbCaption");
+      const linkOriginal = document.getElementById("lbOpenOriginal");
+      const btnPrev = document.getElementById("lbBtnPrev");
+      const btnNext = document.getElementById("lbBtnNext");
+
+      counter.textContent = `${lbIndice + 1} de ${lbItens.length}`;
+      caption.textContent = atual.nome || "";
+      if (linkOriginal) linkOriginal.href = atual.url;
+
+      const mostrarSetas = lbItens.length > 1;
+      if (btnPrev) btnPrev.style.display = mostrarSetas ? "" : "none";
+      if (btnNext) btnNext.style.display = mostrarSetas ? "" : "none";
+
+      img.classList.remove("lb-anim-next", "lb-anim-prev");
+      img.src = atual.url;
+      img.alt = atual.nome || "Foto ampliada";
+
+      if (direcao !== 0 && !prefereMovimentoReduzido()) {
+        void img.offsetWidth;
+        img.classList.add(direcao > 0 ? "lb-anim-next" : "lb-anim-prev");
+      }
+
+      // Atualiza miniatura ativa
+      const thumbs = document.querySelectorAll("#lbThumbs .lb-thumb");
+      thumbs.forEach((th, idx) => {
+        if (idx === lbIndice) {
+          th.classList.add("is-active");
+          th.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        } else {
+          th.classList.remove("is-active");
+        }
+      });
+
+      // Pré-carrega vizinhas para evitar piscadas na navegação
+      if (lbItens.length > 1) {
+        const prox = lbItens[(lbIndice + 1) % lbItens.length];
+        const ant = lbItens[(lbIndice - 1 + lbItens.length) % lbItens.length];
+        if (prox) { const i1 = new Image(); i1.src = prox.url; }
+        if (ant) { const i2 = new Image(); i2.src = ant.url; }
+      }
+    }
+
+    function renderizarMiniaturasLightbox() {
+      const container = document.getElementById("lbThumbs");
+      if (!container) return;
+
+      if (lbItens.length <= 1) {
+        container.classList.add("hidden");
+        container.innerHTML = "";
+        return;
+      }
+
+      container.innerHTML = lbItens.map((item, idx) => `
+        <button
+          type="button"
+          onclick="event.stopPropagation(); irParaFotoLightbox(${idx})"
+          aria-label="Ver imagem ${idx + 1}"
+          class="lb-thumb ${idx === lbIndice ? "is-active" : ""} w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-2 border-white/25 opacity-60 shrink-0 cursor-pointer bg-white/10">
+          <img src="${item.url}" alt="${item.nome || `Miniatura ${idx + 1}`}" class="w-full h-full object-cover" loading="lazy">
+        </button>
+      `).join("");
+
+      container.classList.remove("hidden");
+    }
+
+    function aplicarTransformZoom() {
+      const img = document.getElementById("lbImage");
+      const labelDesk = document.getElementById("lbZoomLabel");
+      const labelMob = document.getElementById("lbZoomLabelMobile");
+      if (!img) return;
+
+      if (lbZoom <= 1) {
+        lbZoom = 1;
+        lbPanX = 0;
+        lbPanY = 0;
+      }
+
+      img.style.transform = `translate3d(${lbPanX}px, ${lbPanY}px, 0) scale(${lbZoom})`;
+      img.style.cursor = lbZoom > 1 ? "grab" : "zoom-in";
+
+      const pct = `${Math.round(lbZoom * 100)}%`;
+      if (labelDesk) labelDesk.textContent = pct;
+      if (labelMob) labelMob.textContent = pct;
+    }
+
+    function ajustarZoomLightbox(delta) {
+      lbZoom = Math.min(3, Math.max(1, +(lbZoom + delta).toFixed(2)));
+      aplicarTransformZoom();
+    }
+
+    function resetarZoomLightbox() {
+      lbZoom = 1;
+      lbPanX = 0;
+      lbPanY = 0;
+      aplicarTransformZoom();
+    }
+
+    function alternarZoomDuploClique(evt) {
+      evt.stopPropagation();
+      if (lbZoom > 1) {
+        resetarZoomLightbox();
+      } else {
+        lbZoom = 2;
+        aplicarTransformZoom();
+      }
+    }
+
+    function configurarGestosLightbox() {
+      const stage = document.getElementById("lbStage");
+      const img = document.getElementById("lbImage");
+      if (!stage || !img) return;
+
+      // Zoom com roda do mouse no desktop
+      stage.addEventListener("wheel", (e) => {
+        if (document.getElementById("lightboxOverlay").classList.contains("hidden")) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.35 : -0.35;
+        ajustarZoomLightbox(delta);
+      }, { passive: false });
+
+      // Pan (quando com zoom) + Swipe horizontal no mobile (quando sem zoom)
+      let ativo = false;
+      let startX = 0;
+      let startY = 0;
+      let initPanX = 0;
+      let initPanY = 0;
+
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        ativo = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        initPanX = lbPanX;
+        initPanY = lbPanY;
+        if (lbZoom > 1) {
+          img.classList.add("is-panning");
+          img.style.cursor = "grabbing";
+        }
+      });
+
+      stage.addEventListener("pointermove", (e) => {
+        if (!ativo) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (lbZoom > 1) {
+          const limite = 260 * lbZoom;
+          lbPanX = Math.max(-limite, Math.min(limite, initPanX + dx));
+          lbPanY = Math.max(-limite, Math.min(limite, initPanY + dy));
+          aplicarTransformZoom();
+        }
+      });
+
+      const finalizarGesto = (e) => {
+        if (!ativo) return;
+        ativo = false;
+        img.classList.remove("is-panning");
+        if (lbZoom > 1) {
+          img.style.cursor = "grab";
+          return;
+        }
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          navegarLightbox(dx < 0 ? 1 : -1);
+        }
+      };
+
+      stage.addEventListener("pointerup", finalizarGesto);
+      stage.addEventListener("pointercancel", finalizarGesto);
+    }
+
+    function abrirComprovanteNoLightbox(imgEl) {
+      if (!previewComprovanteDataUrl) return;
+      const nome = document.getElementById("nomeArquivoSelecionado")?.textContent || "Comprovante";
+      abrirLightbox([{ url: previewComprovanteDataUrl, nome }], 0, imgEl);
+    }
 
     /* ==========================================
        SISTEMA DE MOTION: PARTICULAS, SHAKE, MODAIS
@@ -1517,7 +2036,7 @@
         const ty = Math.sin(angulo) * dist - (tipo === "sucesso" ? 24 : 12);
         const rot = (Math.random() * 140 - 70).toFixed(0);
         const cor = cfg.cores[i % cfg.cores.length];
-        const forma = i % 3; // 0: estrela, 1: coração, 2: brilho 4 pontas
+        const forma = i % 3;
 
         el.style.left = `${x - 7}px`;
         el.style.top = `${y - 7}px`;
@@ -1572,7 +2091,7 @@
         modal.classList.add("hidden");
         modal.classList.remove("modal-closing");
         delete modalCloseTimers[modalId];
-        const algumAberto = ["modalPagamento", "modalFoto", "modalEnvio"]
+        const algumAberto = ["modalPagamento", "modalFoto", "modalEnvio", "lightboxOverlay"]
           .some(id => !document.getElementById(id).classList.contains("hidden"));
         if (!algumAberto) {
           document.body.style.overflow = "";
@@ -1638,11 +2157,8 @@
     function alternarBannerNaGom(visivel) {
       const wrap = document.getElementById("bannerNaGomWrap");
       if (!wrap) return;
-      if (visivel) {
-        wrap.classList.add("panel-open");
-      } else {
-        wrap.classList.remove("panel-open");
-      }
+      if (visivel) wrap.classList.add("panel-open");
+      else wrap.classList.remove("panel-open");
     }
 
     function mostrarToast(mensagem, tipo = "sucesso") {
@@ -1811,7 +2327,6 @@
         return;
       }
 
-      // Transição suave de saída da tela atual antes de exibir o loading
       if (estadoInicial && !estadoInicial.classList.contains("hidden")) {
         estadoInicial.classList.add("is-leaving");
       }
@@ -1876,7 +2391,6 @@
         cacheDados = dados;
         todosExpandidos = false;
 
-        // Crossfade suave saindo do loading para o conteúdo
         loading.classList.add("is-leaving");
         await aguardar(180);
         loading.classList.add("hidden");
@@ -1927,7 +2441,6 @@
         atualizarContadoresFiltros();
         animarEntradaPainelResumo();
 
-        // Contagem crescente sincronizada com a entrada de cada card indicador
         const elTotal = document.getElementById("statTotalCegs");
         const elQuit = document.getElementById("statQuitadas");
         const elPend = document.getElementById("statPendentes");
@@ -2077,7 +2590,6 @@
         renderizarCards(fatia, atrasoBase);
         renderizarPaginacao();
 
-        // Libera a altura travada após o novo layout montar
         requestAnimationFrame(() => {
           stage.style.minHeight = "";
         });
@@ -2094,13 +2606,11 @@
         return;
       }
 
-      // Evita salto brusco de layout durante a troca de cards
       const alturaAtual = stage.offsetHeight;
       if (alturaAtual > 0) {
         stage.style.minHeight = `${Math.min(alturaAtual, 420)}px`;
       }
 
-      // Saída coordenada em onda rápida nos cards antigos
       cardsAtuais.forEach((card, i) => {
         card.style.setProperty("--exit-delay", `${Math.min(i * 18, 90)}ms`);
         card.classList.add("ceg-card-exit");
@@ -2230,11 +2740,11 @@
     }
 
     /* ==========================================
-       CARDS DE CEG COM STAGGER INTERNO COORDENADO
+       CARDS DE CEG (LAYOUT 2 COLUNAS CONFORTÁVEL)
        ========================================== */
     function montarParcelasGrid(parcelas, offsetIndice = 1) {
       if (!parcelas || parcelas.length === 0) return "";
-      let html = `<div class="space-y-2">`;
+      let html = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">`;
 
       parcelas.forEach((p, idx) => {
         let corSlip = "";
@@ -2430,13 +2940,13 @@
 
         const cegNomeEscapado = String(item.ceg || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         const userEscapado = String(item.user || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-        const atraso = atrasoBase + Math.min(index * 60, 480);
+        const atraso = atrasoBase + Math.min(index * 60, 420);
         const classeAberto = todosExpandidos ? "aberto" : "";
 
         resultadosDiv.innerHTML += `
           <article class="ceg-card ceg-card-enter ${classeAberto} bg-white rounded-3xl border border-soft-border shadow-card flex flex-col overflow-hidden" style="--delay: ${atraso}ms;">
 
-            <!-- Área Principal do Card -->
+            <!-- Área Principal do Card (Mais espaçosa na grade de 2 colunas) -->
             <div
               data-card-toggle
               role="button"
@@ -2444,19 +2954,22 @@
               aria-expanded="${todosExpandidos ? "true" : "false"}"
               onclick="alternarCard(this)"
               onkeypress="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); alternarCard(this); }"
-              class="p-4 sm:p-5 cursor-pointer select-none flex flex-col gap-3">
+              class="p-5 cursor-pointer select-none flex flex-col gap-3">
 
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                ${badgeTipo}
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${badgeTipo}
+                  ${miniBadgeEnvio}
+                </div>
                 ${badgeFinanceiro}
               </div>
 
               <div class="min-w-0">
-                <h3 class="font-display text-[17px] font-semibold text-soft-ink leading-snug line-clamp-2" title="${item.ceg}">
+                <h3 class="font-display text-lg font-semibold text-soft-ink leading-snug line-clamp-2" title="${item.ceg}">
                   ${item.ceg}
                 </h3>
 
-                <div class="mt-2.5 flex items-center gap-2 text-xs text-soft-muted bg-soft-bg border border-soft-divider rounded-2xl px-3 py-2">
+                <div class="mt-2.5 flex items-center gap-2 text-xs text-soft-muted bg-soft-bg border border-soft-divider rounded-2xl px-3.5 py-2.5">
                   <span class="inline-flex items-center gap-1 font-bold text-soft-pink-deep shrink-0">
                     <span class="card-icon-react inline-flex">${SOFT_ICONS.tag}</span>
                     <span>${resumoQtd.qtdTexto}</span>
@@ -2464,8 +2977,6 @@
                   <span class="text-soft-border">•</span>
                   <span class="truncate text-soft-ink font-semibold" title="${resumoQtd.descricao}">${resumoQtd.descricao}</span>
                 </div>
-
-                ${miniBadgeEnvio ? `<div class="mt-2.5">${miniBadgeEnvio}</div>` : ``}
               </div>
 
               <div class="pt-3 border-t border-soft-divider flex items-center justify-between gap-2">
@@ -2486,7 +2997,7 @@
             <!-- Gaveta Expansível com Stagger Coordenado -->
             <div class="detalhes-wrapper">
               <div class="detalhes-inner">
-                <div class="px-4 pb-4 sm:px-5 sm:pb-5 pt-3.5 border-t border-soft-divider bg-soft-blush/55">
+                <div class="px-5 pb-5 pt-3.5 border-t border-soft-divider bg-soft-blush/55">
                   <div class="expand-stagger flex items-center justify-between gap-2 mb-3" style="--stagger-i: 0;">
                     <span class="inline-flex items-center gap-1.5 text-xs text-soft-muted bg-white border border-soft-border px-2.5 py-1 rounded-full min-w-0 truncate">
                       ${SOFT_ICONS.user}
@@ -2518,10 +3029,27 @@
        ========================================== */
     function atualizarNomeArquivoComprovante(input) {
       const labelNome = document.getElementById("nomeArquivoSelecionado");
+      const previewWrap = document.getElementById("previewComprovanteWrap");
+      const previewImg = document.getElementById("previewComprovanteImg");
+
+      previewComprovanteDataUrl = null;
+      if (previewWrap) previewWrap.classList.add("hidden");
+
       if (!labelNome) return;
       if (input && input.files && input.files.length > 0) {
-        labelNome.textContent = input.files[0].name;
+        const arquivo = input.files[0];
+        labelNome.textContent = arquivo.name;
         labelNome.className = "text-xs text-soft-lilac-deep font-bold truncate max-w-full text-center sm:text-left success-pop";
+
+        if (arquivo.type && arquivo.type.startsWith("image/") && previewWrap && previewImg) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            previewComprovanteDataUrl = e.target.result;
+            previewImg.src = previewComprovanteDataUrl;
+            previewWrap.classList.remove("hidden");
+          };
+          reader.readAsDataURL(arquivo);
+        }
       } else {
         labelNome.textContent = "Nenhum arquivo selecionado";
         labelNome.className = "text-xs text-soft-muted font-semibold truncate max-w-full text-center sm:text-left";
@@ -2770,7 +3298,7 @@
     }
 
     /* ==========================================
-       MODAL DE FOTOS DO SET
+       MODAL DE FOTOS DO SET + INTEGRAÇÃO LIGHTBOX
        ========================================== */
     async function abrirModalFoto(cegNome, tipoCeg, userName) {
       const conteudoDiv = document.getElementById("conteudoFotoModal");
@@ -2813,6 +3341,7 @@
     function exibirImagensNoModal(arquivos) {
       const conteudoDiv = document.getElementById("conteudoFotoModal");
       if (!arquivos || arquivos.length === 0) {
+        galeriaFotosAtual = [];
         conteudoDiv.innerHTML = `
           <div class="py-10 text-center success-pop">
             <div class="w-12 h-12 rounded-2xl bg-soft-lilac-soft border border-soft-lilac-border flex items-center justify-center mx-auto mb-2.5">
@@ -2823,33 +3352,53 @@
         return;
       }
 
+      // Prepara lista limpa para o Lightbox
+      galeriaFotosAtual = arquivos.map((arq) => {
+        const url = typeof arq === "string" ? arq : arq.url;
+        const nomeBruto = typeof arq === "object" && arq.nome ? arq.nome : "";
+        const nomeLimpo = nomeBruto.replace(/\.[^/.]+$/, "").trim();
+        const nomeExibivel = nomeLimpo && !/^img[\s_-]*\d+/i.test(nomeLimpo) && !/^\d+$/.test(nomeLimpo)
+          ? nomeLimpo
+          : "";
+        return { url, nome: nomeExibivel };
+      });
+
+      const gridCols = galeriaFotosAtual.length > 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1";
+
       let html = `
         <div class="inline-flex items-center gap-1.5 bg-soft-blue-soft border border-soft-blue-border text-soft-blue-deep text-xs font-semibold px-3.5 py-1.5 rounded-full success-pop">
           ${SOFT_ICONS.star}
-          <span>Toque na imagem para abrir em tela cheia e dar zoom</span>
-        </div>`;
+          <span>Toque em qualquer foto para abrir em tela cheia com zoom</span>
+        </div>
+        <div class="grid ${gridCols} gap-3.5 text-center">`;
 
-      arquivos.forEach((arq, idx) => {
-        const url = typeof arq === 'string' ? arq : arq.url;
-        const nomeBruto = typeof arq === 'object' && arq.nome ? arq.nome : "";
-        const nomeArquivo = nomeBruto.replace(/\.[^/.]+$/, "").trim();
-        const atraso = Math.min(idx * 80, 360);
-
-        const etiquetaHTML = nomeArquivo && !/^img[\s_-]*\d+/i.test(nomeArquivo) && !/^\d+$/.test(nomeArquivo)
-          ? `<div class="inline-flex items-center gap-1.5 bg-soft-pink-soft border border-soft-pink-border text-soft-pink-deep font-bold text-xs px-3 py-1 rounded-full mb-3">
+      galeriaFotosAtual.forEach((foto, idx) => {
+        const atraso = Math.min(idx * 75, 360);
+        const etiquetaHTML = foto.nome
+          ? `<div class="inline-flex items-center gap-1.5 bg-soft-pink-soft border border-soft-pink-border text-soft-pink-deep font-bold text-xs px-3 py-1 rounded-full mb-2.5">
                ${SOFT_ICONS.tag}
-               <span>${nomeArquivo}</span>
+               <span class="truncate max-w-[200px]">${foto.nome}</span>
              </div>`
           : ``;
 
         html += `
-          <div class="foto-card bg-white p-3.5 rounded-3xl border border-soft-border shadow-card text-center" style="--delay: ${atraso}ms;">
+          <div class="foto-card group bg-white p-3 rounded-3xl border border-soft-border shadow-card flex flex-col items-center" style="--delay: ${atraso}ms;">
             ${etiquetaHTML}
-            <a href="${url}" target="_blank" rel="noopener noreferrer" title="Clique para abrir e dar zoom" class="block overflow-hidden rounded-2xl bg-soft-bg">
-              <img src="${url}" class="w-full h-auto max-h-[56vh] object-contain mx-auto rounded-2xl" alt="${nomeArquivo || 'Foto do Set'}" loading="lazy">
-            </a>
+            <button
+              type="button"
+              onclick="abrirLightbox(galeriaFotosAtual, ${idx}, this.querySelector('img'))"
+              aria-label="Ampliar foto ${idx + 1}"
+              class="relative w-full overflow-hidden rounded-2xl bg-soft-bg cursor-zoom-in block">
+              <img src="${foto.url}" class="w-full h-auto max-h-[46vh] object-contain mx-auto rounded-2xl" alt="${foto.nome || `Foto ${idx + 1}`}" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1 bg-[#432D3A]/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17M9 6.8V11.2M6.8 9H11.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>Ampliar</span>
+              </span>
+            </button>
           </div>`;
       });
+
+      html += `</div>`;
       conteudoDiv.innerHTML = html;
     }
 
