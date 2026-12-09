@@ -640,6 +640,14 @@ const AdminPanel = (() => {
   /* ==========================================
      4. NOSSA EQUIPE
      ========================================== */
+  function normalizarLinkX(valor) {
+    const raw = String(valor || "").trim();
+    if (!raw) return "";
+    if (/^https?:\/\//i.test(raw)) return raw;
+    const handle = raw.replace(/^@/, "").replace(/^\/+/, "");
+    return handle ? `https://x.com/${handle}` : "";
+  }
+
   async function carregarEquipeAdmin() {
     const lista = document.getElementById("admListaEquipe");
     lista.innerHTML = `<div class="p-6 text-center text-xs text-soft-muted">Carregando equipe...</div>`;
@@ -650,7 +658,9 @@ const AdminPanel = (() => {
         lista.innerHTML = `<div class="p-6 text-center text-xs text-soft-muted bg-soft-bg rounded-2xl">Nenhum integrante cadastrado ainda. Use o formulário acima para adicionar!</div>`;
         return;
       }
-      lista.innerHTML = equipeCache.map((m, idx) => `
+      lista.innerHTML = equipeCache.map((m, idx) => {
+        const handleX = m.twitterUrl ? m.twitterUrl.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "@").replace(/\/$/, "") : "";
+        return `
         <div class="bg-white rounded-2xl border border-soft-border p-3.5 flex items-center justify-between gap-3 shadow-card">
           <div class="flex items-center gap-3 min-w-0">
             ${m.fotoUrl
@@ -658,7 +668,10 @@ const AdminPanel = (() => {
               : `<div class="w-12 h-12 rounded-full bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center shrink-0">${SOFT_ICONS.user}</div>`}
             <div class="min-w-0">
               <p class="font-display text-sm font-semibold text-soft-ink truncate">${m.nome}</p>
-              <p class="text-[11px] font-bold text-soft-pink-deep truncate">${m.funcao}</p>
+              <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                ${m.funcao ? `<span class="text-[11px] font-bold text-soft-pink-deep truncate">${m.funcao}</span>` : ``}
+                ${handleX ? `<span class="text-[10px] font-bold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-2 py-0.5 rounded-full truncate">${handleX}</span>` : `<span class="text-[10px] font-semibold text-soft-faint">Sem link do X</span>`}
+              </div>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -667,7 +680,8 @@ const AdminPanel = (() => {
             <button type="button" onclick="AdminPanel.prepararEdicaoMembro('${m.id}')" class="text-[11px] font-bold bg-soft-blue-soft text-soft-blue-deep px-2.5 py-1.5 rounded-xl cursor-pointer">Editar</button>
             <button type="button" onclick="AdminPanel.excluirMembro('${m.id}', '${m.nome.replace(/'/g, "\\'")}')" class="text-[11px] font-bold bg-soft-pink-soft text-soft-pink-deep px-2.5 py-1.5 rounded-xl cursor-pointer">Remover</button>
           </div>
-        </div>`).join("");
+        </div>`;
+      }).join("");
     } catch (err) {
       lista.innerHTML = `<div class="p-6 text-center text-xs font-bold text-soft-pink-deep">Erro: ${err.message}</div>`;
     }
@@ -679,6 +693,7 @@ const AdminPanel = (() => {
     document.getElementById("admEqId").value = m.id;
     document.getElementById("admEqNome").value = m.nome;
     document.getElementById("admEqFuncao").value = m.funcao;
+    document.getElementById("admEqTwitter").value = m.twitterUrl || "";
     document.getElementById("admEqDesc").value = m.descricao;
     document.getElementById("btnAdmSalvarEq").textContent = "Salvar Alterações";
     document.getElementById("admEqNome").focus();
@@ -688,6 +703,7 @@ const AdminPanel = (() => {
     document.getElementById("admEqId").value = "";
     document.getElementById("admEqNome").value = "";
     document.getElementById("admEqFuncao").value = "";
+    document.getElementById("admEqTwitter").value = "";
     document.getElementById("admEqDesc").value = "";
     document.getElementById("admEqFoto").value = "";
     document.getElementById("btnAdmSalvarEq").textContent = "Adicionar Integrante";
@@ -697,6 +713,7 @@ const AdminPanel = (() => {
     const id = document.getElementById("admEqId").value;
     const nome = (document.getElementById("admEqNome").value || "").trim();
     const funcao = (document.getElementById("admEqFuncao").value || "").trim();
+    const twitterUrl = normalizarLinkX(document.getElementById("admEqTwitter").value);
     const descricao = (document.getElementById("admEqDesc").value || "").trim();
     const fotoInput = document.getElementById("admEqFoto");
     const btn = document.getElementById("btnAdmSalvarEq");
@@ -712,6 +729,7 @@ const AdminPanel = (() => {
         id,
         nome,
         funcao,
+        twitterUrl,
         descricao
       };
       if (fotoInput.files && fotoInput.files.length > 0) {
