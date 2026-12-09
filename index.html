@@ -423,6 +423,7 @@
         <button type="button" data-ripple id="adm-tab-equipe" onclick="AdminPanel.trocarAba('equipe')">Nossa equipe</button>
         <button type="button" data-ripple id="adm-tab-repasses" onclick="AdminPanel.trocarAba('repasses')">Repasses</button>
         <button type="button" data-ripple id="adm-tab-logs" onclick="AdminPanel.trocarAba('logs')">Histórico</button>
+        <button type="button" data-ripple id="adm-tab-acessos" onclick="AdminPanel.trocarAba('acessos')">Acessos</button>
       </div>
 
       <!-- ABA COMPROVANTES -->
@@ -498,6 +499,23 @@
       <!-- ABA LOGS -->
       <div id="adm-sec-logs" class="hidden space-y-2">
         <div id="admListaLogs" class="space-y-2"></div>
+      </div>
+
+      <!-- ABA ACESSOS / STAFF -->
+      <div id="adm-sec-acessos" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-soft-border p-5 shadow-card space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="admUsrLogin" placeholder="Usuário de login (ex: isa)" class="rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold">
+            <input type="text" id="admUsrNome" placeholder="Nome exibido no histórico" class="rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold">
+            <input type="text" id="admUsrCargo" placeholder="Cargo (ex: Staff, GOM)" class="rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold">
+            <input type="password" id="admUsrSenha" placeholder="Senha individual (mín. 4 caracteres)" class="rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold">
+          </div>
+          <div class="flex justify-end">
+            <button type="button" data-ripple id="btnAdmSalvarUsr" onclick="AdminPanel.salvarUsuarioAdmin()" class="btn-interactive btn-sheen bg-soft-pink text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-soft-btn cursor-pointer">Salvar Acesso</button>
+          </div>
+          <p class="text-[11px] text-soft-faint">Dica: para trocar sua própria senha, digite <strong>cris</strong> no campo Usuário e coloque a nova senha.</p>
+        </div>
+        <div id="admListaUsuarios" class="space-y-2.5"></div>
       </div>
     </section>
 
@@ -1111,7 +1129,7 @@
         <p class="text-xs text-soft-muted mt-1">Área exclusiva da Staff BigHug</p>
       </div>
       <div class="space-y-2.5">
-        <input type="text" id="adminLoginNome" placeholder="Seu nome (para o histórico)" class="w-full rounded-2xl border border-soft-border bg-soft-bg px-4 py-2.5 text-sm font-semibold focus:outline-none focus:border-soft-pink">
+        <input type="text" id="adminLoginNome" placeholder="Usuário (ex: Cris)" required class="w-full rounded-2xl border border-soft-border bg-soft-bg px-4 py-2.5 text-sm font-semibold focus:outline-none focus:border-soft-pink">
         <input type="password" id="adminLoginPass" placeholder="Senha administrativa" required class="w-full rounded-2xl border border-soft-border bg-soft-bg px-4 py-2.5 text-sm font-semibold focus:outline-none focus:border-soft-pink">
       </div>
       <p id="adminLoginErro" class="hidden text-xs font-bold text-soft-pink-deep text-center"></p>
