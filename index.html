@@ -2,120 +2,1793 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Big Hug CEGs | Consulta de claims</title>
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⠀︵⠀𝓑ighug cegs ⠀◌Ⳋ𝅄 | Consulta de Claims</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bh: {
+              pink: '#ffc4cf',
+              'pink-soft': '#fff1f4',
+              'pink-deep': '#db5c7d',
+              blue: '#cfe2f3',
+              'blue-soft': '#eff6fc',
+              'blue-deep': '#3b7bb5',
+              yellow: '#fff2cc',
+              'yellow-soft': '#fffbeb',
+              'yellow-deep': '#b7791f',
+              lilac: '#e7d8fd',
+              'lilac-soft': '#f6f0ff',
+              'lilac-deep': '#7c4dcc',
+              mint: '#ccf2e1',
+              'mint-soft': '#effcf6',
+              'mint-deep': '#1d8a62',
+              cream: '#fffdf9',
+              ink: '#312e42'
+            }
+          },
+          fontFamily: {
+            sans: ['Nunito', 'Quicksand', 'sans-serif'],
+            display: ['Quicksand', 'Nunito', 'sans-serif']
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -12px rgba(96, 80, 128, 0.12)',
+            'soft-hover': '0 18px 36px -12px rgba(219, 92, 125, 0.20)',
+            'pill': '0 4px 14px -4px rgba(124, 77, 204, 0.18)',
+            'modal': '0 25px 60px -15px rgba(49, 46, 66, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-cream: #fffdf9;
+      --bh-pink: #ffc4cf;
+      --bh-blue: #cfe2f3;
+      --bh-yellow: #fff2cc;
+      --bh-lilac: #e7d8fd;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', 'Quicksand', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 196, 207, 0.36) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(207, 226, 243, 0.45) 0%, transparent 40%),
+        radial-gradient(circle at 85% 88%, rgba(231, 216, 253, 0.42) 0%, transparent 42%),
+        radial-gradient(circle at 14% 85%, rgba(255, 242, 204, 0.5) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: #312e42;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Padrão pontilhado delicado ao fundo */
+    .bg-dots {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.38;
+      background-image: radial-gradient(rgba(167, 139, 250, 0.22) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* Orbes pastéis flutuantes */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(72px);
+      z-index: -1;
+      opacity: 0.55;
+      pointer-events: none;
+      animation: floatBlob 14s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22px, -18px) scale(1.06); }
+      100% { transform: translate(-14px, 20px) scale(0.96); }
+    }
+
+    /* Animações de entrada */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-anim {
+      animation: fadeInUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .float-gentle {
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
+
+    @keyframes popSuccess {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .anim-success {
+      animation: popSuccess 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Shimmer para estado de carregamento */
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, #f8f5fb 25%, #fff5f8 50%, #f3f7fc 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.6s infinite linear;
+    }
+
+    /* Cards das CEGs e expansão fluida */
+    .ceg-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+    }
+
+    .ceg-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -14px rgba(124, 77, 204, 0.16);
+      border-color: #f4b6c6;
+    }
+
+    .ceg-card.aberto {
+      border-color: #f4b6c6;
+      box-shadow: 0 18px 38px -14px rgba(219, 92, 125, 0.18);
+    }
+
+    .detalhes-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.28s ease;
+    }
+
+    .ceg-card.aberto .detalhes-wrapper {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .detalhes-inner {
+      overflow: hidden;
+    }
+
+    .seta-indicador {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  color 0.2s ease;
+    }
+
+    .ceg-card.aberto .seta-indicador {
+      transform: rotate(180deg);
+      background-color: #fff1f4;
+      color: #db5c7d;
+      border-color: #ffc4cf;
+    }
+
+    /* Foto card */
+    .foto-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease;
+    }
+
+    .foto-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 28px -12px rgba(219, 92, 125, 0.22);
+      border-color: #ffc4cf;
+    }
+
+    /* Transição suave de modais (entrada e saída) */
+    .modal-backdrop {
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal-backdrop.modal-visible {
+      opacity: 1;
+    }
+
+    .modal-panel {
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease;
+    }
+
+    .modal-backdrop.modal-visible .modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Toast flutuante */
+    .toast-item {
+      animation: toastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .toast-item.toast-out {
+      animation: toastOut 0.25s ease forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(8px) scale(0.95); }
+    }
+
+    /* Barra de rolagem delicada */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(241, 236, 248, 0.6);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(219, 92, 125, 0.3);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(219, 92, 125, 0.5);
+    }
+
+    /* Números alinhados */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ocultar scrollbar nos filtros no mobile mantendo scroll suave */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Preferência por movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .card-anim, .modal-panel, .modal-backdrop {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path class="f" d="M12 21s-7.5-4.7-9.4-9.3A5.3 5.3 0 0 1 12 6.1a5.3 5.3 0 0 1 9.4 5.6C19.5 16.3 12 21 12 21z"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path class="f" d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M3 10h18M7 15h3"/></symbol>
-  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="4"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-</defs></svg>
+<body class="min-h-screen text-bh-ink px-4 py-6 md:px-8 md:py-10 relative selection:bg-bh-pink/60 selection:text-bh-ink">
 
-<div class="estrelas" aria-hidden="true">
-  <span style="left:8%;top:12%">✦</span><span style="left:88%;top:9%;animation-delay:-2s">♡</span>
-  <span style="left:94%;top:48%;animation-delay:-4s">✧</span><span style="left:4%;top:62%;animation-delay:-1s">♡</span>
-  <span style="left:80%;top:86%;animation-delay:-3s">✦</span><span style="left:16%;top:90%;animation-delay:-5s">✧</span>
-</div>
+  <!-- Camadas decorativas de fundo -->
+  <div class="bg-dots"></div>
+  <div class="blob w-80 h-80 bg-bh-pink top-[-60px] left-[-60px]"></div>
+  <div class="blob w-96 h-96 bg-bh-blue top-[10%] right-[-90px]" style="animation-delay: -4s;"></div>
+  <div class="blob w-80 h-80 bg-bh-lilac bottom-[-60px] left-[12%]" style="animation-delay: -7s;"></div>
+  <div class="blob w-72 h-72 bg-bh-yellow bottom-[8%] right-[8%]" style="animation-delay: -2s;"></div>
 
-<header class="topo">
-  <a class="marca" href="./" aria-label="Big Hug, início"><span class="marca__logo" aria-hidden="true"><i></i><i></i></span>Big Hug</a>
-  <span class="demo">modo demonstração · dados fictícios</span>
-</header>
+  <!-- Container de Toasts (feedback de cópia e avisos) -->
+  <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-6 z-[70] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
-<main class="pagina">
-  <section class="hero">
-    <h1 class="hero__titulo">Big Hug <span>CEGs</span></h1>
-    <p class="hero__texto">Digite seu <strong>@</strong> para ver seus itens, prazos e o andamento das suas CEGs. Toque nas CEGs para abrir os detalhes.</p>
-    <form id="busca" class="busca" role="search">
-      <label class="busca__campo"><span class="sr">Seu @</span>
-        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="entrada" type="text" placeholder="@seu_user" autocomplete="off" autocapitalize="off" spellcheck="false">
-      </label>
-      <button class="btn btn--rosa" type="submit">Buscar <svg class="ic f" aria-hidden="true"><use href="#i-heart"/></svg></button>
-    </form>
-    <p class="dica">Para testar, use <button class="link" data-demo="mochi_demo">@mochi_demo</button> ou <button class="link" data-demo="luna_demo">@luna_demo</button></p>
-  </section>
+  <div class="max-w-3xl mx-auto">
 
-  <div id="carregando" class="carregando" role="status" hidden>
-    <div class="coracoes" aria-hidden="true"><svg class="ic f"><use href="#i-heart"/></svg><svg class="ic f"><use href="#i-heart"/></svg><svg class="ic f"><use href="#i-heart"/></svg></div>
-    <p>Procurando seus itens…</p>
-  </div>
-  <div id="aviso" class="aviso" role="status" hidden></div>
-
-  <section id="painel" hidden>
-    <div class="resumo">
-      <div class="chip chip--rosa"><b id="nTotal">0</b><span>CEGs</span></div>
-      <div class="chip chip--azul"><b id="nQuitadas">0</b><span>quitadas</span></div>
-      <button class="chip chip--creme chip--btn" id="abrirPag"><b id="nPend">0</b><span>a pagar <svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></span></button>
-    </div>
-    <div class="filtros" role="group" aria-label="Filtrar CEGs">
-      <div class="filtros__lista">
-        <button class="pilula" data-f="todos" aria-pressed="true">Todas</button>
-        <button class="pilula" data-f="nacionais" aria-pressed="false">Nacionais</button>
-        <button class="pilula" data-f="inters" aria-pressed="false">Internacionais</button>
-        <button class="pilula" data-f="pendentes" aria-pressed="false">A pagar</button>
-        <button class="pilula" data-f="nagom" aria-pressed="false">Na GOM</button>
-        <button class="pilula" data-f="recebidos" aria-pressed="false">Enviados</button>
+    <!-- CABEÇALHO -->
+    <header class="text-center mb-7 md:mb-9 relative">
+      <!-- Linha superior com crédito e tag do portal -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+        <span class="inline-flex items-center gap-1.5 bg-bh-blue-soft/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-bh-blue text-[11px] font-bold text-bh-blue-deep shadow-xs">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Portal do Joiner
+        </span>
+        <a href="https://x.com/fbcrisimhere" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-bh-pink text-[11px] font-bold text-bh-pink-deep shadow-xs hover:bg-bh-pink-soft hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer">
+          <i data-lucide="ribbon" class="w-3.5 h-3.5"></i>
+          Feito por @fbcrisimhere
+        </a>
       </div>
-      <button id="expandir" class="link">Expandir todos</button>
+
+      <!-- Título principal com destaque delicado -->
+      <div class="relative inline-block">
+        <span class="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-bh-yellow/90 border border-amber-200/70 text-amber-500 shadow-xs absolute -top-3 -left-10 -rotate-12 float-gentle">
+          <i data-lucide="star" class="w-4 h-4 fill-amber-300/60"></i>
+        </span>
+        <span class="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-bh-lilac/80 border border-purple-200/80 text-bh-lilac-deep shadow-xs absolute -bottom-1 -right-10 rotate-12 float-gentle" style="animation-delay: -1.8s;">
+          <i data-lucide="heart" class="w-4 h-4 fill-purple-300/60"></i>
+        </span>
+
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-bh-pink-deep via-purple-500 to-bh-blue-deep drop-shadow-2xs py-1 select-none">
+          ⠀︵⠀𝓑ighug cegs ⠀◌Ⳋ𝅄
+        </h1>
+      </div>
+
+      <p class="text-slate-500 text-sm md:text-[15px] max-w-lg mx-auto mt-2.5 leading-relaxed">
+        Digite seu <strong class="text-bh-pink-deep font-extrabold">@</strong> para acompanhar seus itens, prazos, pagamentos e envios. Clique em cada CEG para abrir todos os detalhes.
+      </p>
+
+      <!-- Barra de cores assinatura BigHug -->
+      <div class="flex items-center justify-center gap-1.5 mt-4">
+        <span class="w-7 h-1.5 rounded-full bg-bh-pink"></span>
+        <span class="w-7 h-1.5 rounded-full bg-bh-yellow"></span>
+        <span class="w-7 h-1.5 rounded-full bg-bh-blue"></span>
+        <span class="w-7 h-1.5 rounded-full bg-bh-lilac"></span>
+      </div>
+    </header>
+
+    <!-- CAMPO DE CONSULTA -->
+    <section class="mb-7">
+      <div class="bg-white/90 backdrop-blur-xl p-2.5 md:p-3 rounded-[28px] shadow-soft border border-white ring-1 ring-purple-100/80 transition-all duration-300 focus-within:ring-2 focus-within:ring-bh-pink focus-within:shadow-soft-hover">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative w-full flex items-center group">
+            <span class="absolute left-4 text-purple-400 group-focus-within:text-bh-pink-deep transition-colors pointer-events-none flex items-center">
+              <i data-lucide="at-sign" class="w-5 h-5"></i>
+            </span>
+            <input
+              type="text"
+              id="userInput"
+              placeholder="Digite seu @ (ex: @seu_user)"
+              autocomplete="off"
+              class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-bh-cream border border-purple-100/90 focus:bg-white focus:border-bh-pink focus:outline-none text-bh-ink font-bold text-sm md:text-[15px] placeholder:font-medium placeholder:text-slate-400 transition-all"
+              onkeypress="if(event.key === 'Enter') buscarItens()"
+            >
+          </div>
+          <button
+            id="btnBuscar"
+            onclick="buscarItens()"
+            class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-400 via-pink-400 to-purple-400 hover:from-rose-500 hover:via-pink-500 hover:to-purple-500 active:scale-[0.97] text-white font-extrabold text-sm px-7 py-3.5 rounded-2xl transition-all duration-200 shadow-pill hover:shadow-soft-hover cursor-pointer shrink-0 disabled:opacity-70 disabled:cursor-wait">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span>Consultar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dica inicial antes da primeira busca -->
+      <div id="estadoInicial" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 card-anim">
+        <div class="bg-white/75 backdrop-blur-sm border border-bh-blue/70 rounded-2xl p-4 flex items-start gap-3 shadow-2xs">
+          <div class="w-9 h-9 rounded-xl bg-bh-blue-soft text-bh-blue-deep flex items-center justify-center shrink-0">
+            <i data-lucide="package-search" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-bh-ink">Acompanhe tudo</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Veja suas CEGs nacionais e internacionais em um só lugar.</p>
+          </div>
+        </div>
+        <div class="bg-white/75 backdrop-blur-sm border border-bh-yellow rounded-2xl p-4 flex items-start gap-3 shadow-2xs">
+          <div class="w-9 h-9 rounded-xl bg-bh-yellow-soft text-bh-yellow-deep flex items-center justify-center shrink-0">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-bh-ink">Pague com facilidade</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Selecione parcelas pendentes e anexe o comprovante direto aqui.</p>
+          </div>
+        </div>
+        <div class="bg-white/75 backdrop-blur-sm border border-bh-pink/70 rounded-2xl p-4 flex items-start gap-3 shadow-2xs">
+          <div class="w-9 h-9 rounded-xl bg-bh-pink-soft text-bh-pink-deep flex items-center justify-center shrink-0">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-bh-ink">Envios organizados</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Saiba quando seus itens chegam na GOM e solicite envio rápido.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTADO DE CARREGAMENTO -->
+    <div id="loading" class="hidden py-6 space-y-4 card-anim">
+      <div class="bg-white/85 backdrop-blur-md rounded-3xl p-6 border border-bh-lilac/70 shadow-soft text-center">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-bh-pink-soft via-bh-lilac-soft to-bh-blue-soft border border-white shadow-sm mb-3 relative">
+          <i data-lucide="loader-2" class="w-7 h-7 text-bh-pink-deep animate-spin"></i>
+        </div>
+        <p class="text-sm font-extrabold text-bh-ink">Buscando seus itens nas planilhas...</p>
+        <p class="text-xs text-slate-400 mt-1">Organizando suas CEGs nacionais e internacionais</p>
+      </div>
+      <!-- Preview skeleton -->
+      <div class="space-y-3 opacity-80">
+        <div class="bg-white/80 rounded-3xl p-5 border border-white shadow-xs space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="h-5 w-40 rounded-full skeleton"></div>
+            <div class="h-5 w-24 rounded-full skeleton"></div>
+          </div>
+          <div class="h-5 w-2/3 rounded-xl skeleton"></div>
+        </div>
+        <div class="bg-white/70 rounded-3xl p-5 border border-white shadow-xs space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="h-5 w-32 rounded-full skeleton"></div>
+            <div class="h-5 w-20 rounded-full skeleton"></div>
+          </div>
+          <div class="h-5 w-1/2 rounded-xl skeleton"></div>
+        </div>
+      </div>
     </div>
-    <button id="bannerEnvio" class="faixa" hidden><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> Toque aqui para solicitar o envio dos seus itens</button>
-  </section>
-  <div id="resultados" class="resultados"></div>
-</main>
 
-<dialog id="dlgPag" class="modal" aria-labelledby="tPag">
-  <button class="modal__x" data-fechar aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
-  <h2 id="tPag"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Como pagar</h2>
-  <p class="mudo">1. Marque o que você está pagando:</p>
-  <div id="listaPag" class="listaPag"></div>
-  <div class="duas">
-    <div class="caixa caixa--rosa"><b>Chave Pix</b>
-      <div class="copia"><span id="pix">chave-pix@exemplo.com</span><button class="btn btn--mini" data-copiar="pix" aria-label="Copiar chave Pix"><svg class="ic"><use href="#i-copy"/></svg></button></div>
-      <small>Titular e banco aparecerão aqui.</small></div>
-    <div class="caixa caixa--azul"><b>Pagar com cartão?</b>
-      <div class="copia"><span id="zap">+55 00 00000-0000</span><button class="btn btn--mini" data-copiar="zap" aria-label="Copiar número"><svg class="ic"><use href="#i-copy"/></svg></button></div>
-      <small>Chame no WhatsApp.</small></div>
+    <!-- PAINEL DE RESUMO E FILTROS -->
+    <section id="painelResumo" class="hidden mb-6 space-y-4">
+
+      <!-- Cards de Resumo -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <!-- Total de CEGs -->
+        <div class="bg-white/90 backdrop-blur-md p-4 rounded-3xl border border-bh-blue/80 shadow-soft hover:-translate-y-1 transition-all duration-200 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-bh-blue-deep/80">Total de CEGs</span>
+            <span class="w-8 h-8 rounded-xl bg-bh-blue-soft text-bh-blue-deep flex items-center justify-center">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <p id="statTotalCegs" class="font-display text-2xl md:text-3xl font-bold text-bh-ink tabular-nums">0</p>
+          <p class="text-[11px] text-slate-400 font-semibold mt-0.5">Claims registrados</p>
+        </div>
+
+        <!-- Quitadas -->
+        <div class="bg-white/90 backdrop-blur-md p-4 rounded-3xl border border-bh-mint shadow-soft hover:-translate-y-1 transition-all duration-200 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-bh-mint-deep/85">Quitadas</span>
+            <span class="w-8 h-8 rounded-xl bg-bh-mint-soft text-bh-mint-deep flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <p id="statQuitadas" class="font-display text-2xl md:text-3xl font-bold text-bh-mint-deep tabular-nums">0</p>
+          <p class="text-[11px] text-slate-400 font-semibold mt-0.5">100% pagas</p>
+        </div>
+
+        <!-- A Pagar (Clicável) -->
+        <button
+          type="button"
+          onclick="abrirModalPagamento()"
+          title="Clique para abrir informações de pagamento"
+          class="col-span-2 sm:col-span-1 text-left bg-gradient-to-br from-white via-bh-yellow-soft/60 to-bh-pink-soft/50 backdrop-blur-md p-4 rounded-3xl border border-amber-200/90 hover:border-bh-pink shadow-soft hover:shadow-soft-hover hover:-translate-y-1 active:scale-[0.98] transition-all duration-200 cursor-pointer group relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-bh-yellow-deep">A Pagar</span>
+            <span class="w-8 h-8 rounded-xl bg-bh-yellow text-bh-yellow-deep flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="credit-card" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <p id="statPendentes" class="font-display text-2xl md:text-[26px] font-bold text-amber-600 tabular-nums leading-tight">R$ 0,00</p>
+          <p class="text-[11px] text-bh-pink-deep font-bold mt-1 inline-flex items-center gap-1">
+            <span>Clique para pagar</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+          </p>
+        </button>
+      </div>
+
+      <!-- Barra de Filtros Moderna -->
+      <div class="bg-white/85 backdrop-blur-md p-2.5 rounded-3xl border border-purple-100/90 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0 -mx-0.5 px-0.5">
+          <button onclick="filtrarResultados('todos')" id="btn-todos" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 bg-bh-ink text-white shadow-sm">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            <span>Todas</span>
+          </button>
+          <button onclick="filtrarResultados('nacionais')" id="btn-nacionais" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-blue-soft hover:text-bh-blue-deep">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span>Nacionais</span>
+          </button>
+          <button onclick="filtrarResultados('inters')" id="btn-inters" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-lilac-soft hover:text-bh-lilac-deep">
+            <i data-lucide="globe-2" class="w-3.5 h-3.5"></i>
+            <span>Internacionais</span>
+          </button>
+          <button onclick="filtrarResultados('pendentes')" id="btn-pendentes" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-yellow-soft hover:text-bh-yellow-deep">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+            <span>A Pagar</span>
+          </button>
+          <button onclick="filtrarResultados('nagom')" id="btn-nagom" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-pink-soft hover:text-bh-pink-deep">
+            <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
+            <span>Na GOM</span>
+          </button>
+          <button onclick="filtrarResultados('recebidos')" id="btn-recebidos" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-mint-soft hover:text-bh-mint-deep">
+            <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+            <span>Enviados</span>
+          </button>
+        </div>
+
+        <button
+          onclick="alternarTodosCards()"
+          id="btnExpandirTodos"
+          class="inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-bh-lilac-deep bg-bh-lilac-soft/80 hover:bg-bh-lilac/70 px-3.5 py-2 rounded-2xl transition-all cursor-pointer shrink-0 active:scale-95">
+          <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i>
+          <span>Expandir todos</span>
+        </button>
+      </div>
+
+      <!-- AVISO CLICÁVEL NA ABA "NA GOM" (Único gatilho do modal de envio) -->
+      <div
+        id="bannerSolicitarNaGom"
+        onclick="abrirModalEnvio()"
+        role="button"
+        tabindex="0"
+        onkeypress="if(event.key === 'Enter' || event.key === ' ') abrirModalEnvio()"
+        class="hidden bg-gradient-to-r from-bh-pink-soft via-white to-bh-lilac-soft hover:from-bh-pink/40 hover:to-bh-lilac/40 border border-bh-pink text-bh-pink-deep px-5 py-3.5 rounded-3xl text-xs md:text-sm font-extrabold flex items-center justify-between gap-3 cursor-pointer transition-all duration-200 shadow-soft hover:shadow-soft-hover hover:-translate-y-0.5 active:scale-[0.99] card-anim">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-2xl bg-white border border-bh-pink/60 text-bh-pink-deep flex items-center justify-center shrink-0 shadow-2xs">
+            <i data-lucide="package-open" class="w-4 h-4"></i>
+          </span>
+          <div class="text-left">
+            <p class="text-bh-ink font-extrabold text-xs md:text-sm">Seus itens já chegaram na GOM!</p>
+            <p class="text-[11px] md:text-xs text-bh-pink-deep font-bold">Clique aqui para solicitar envio dos seus itens</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 bg-bh-pink-deep text-white text-[11px] font-extrabold px-3.5 py-2 rounded-xl shrink-0 shadow-xs">
+          <span>Solicitar</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </span>
+      </div>
+    </section>
+
+    <!-- LISTA DE CEGs -->
+    <main id="resultados" class="space-y-4 pb-10"></main>
   </div>
-  <div class="caixa caixa--lilas"><b>2. Anexar comprovante (JPG, PNG ou PDF)</b>
-    <input id="arquivo" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf">
-    <p id="statusPag" class="status" hidden></p></div>
-  <div class="acoes"><button class="btn btn--suave" data-fechar>Cancelar</button><button id="enviarPag" class="btn btn--rosa">Confirmar pagamento</button></div>
-</dialog>
 
-<dialog id="dlgFoto" class="modal" aria-labelledby="tFoto">
-  <button class="modal__x" data-fechar aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
-  <h2 id="tFoto"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg> <span id="tFotoNome">Fotos</span></h2>
-  <div id="fotos" class="fotos"></div>
-  <div class="acoes"><button class="btn btn--rosa" data-fechar>Fechar</button></div>
-</dialog>
+  <!-- ========================================================= -->
+  <!-- MODAL 1: INFORMAÇÕES DE PAGAMENTO E ENVIO DE COMPROVANTE  -->
+  <!-- ========================================================= -->
+  <div id="modalPagamento" onclick="if(event.target === this) fecharModalPagamento()" class="modal-backdrop hidden fixed inset-0 bg-bh-ink/45 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-panel bg-bh-cream rounded-[30px] max-w-2xl w-full shadow-modal border border-white ring-1 ring-bh-pink/40 relative max-h-[92vh] flex flex-col overflow-hidden">
 
-<dialog id="dlgEnvio" class="modal modal--p" aria-labelledby="tEnv">
-  <button class="modal__x" data-fechar aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
-  <h2 id="tEnv"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> Solicitar envio</h2>
-  <p class="mudo">Com qual GOM você quer solicitar?</p>
-  <div class="duas">
-    <a class="gom gom--rosa" href="#" data-demo-link><b>Haney</b><span>SP</span></a>
-    <a class="gom gom--lilas" href="#" data-demo-link><b>Rena</b><span>RJ</span></a>
+      <!-- Cabeçalho do Modal -->
+      <div class="px-5 pt-5 pb-4 md:px-6 md:pt-6 bg-gradient-to-r from-bh-pink-soft/80 via-white to-bh-blue-soft/70 border-b border-purple-100/70 flex items-start justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white border border-bh-pink/70 text-bh-pink-deep flex items-center justify-center shadow-xs shrink-0">
+            <i data-lucide="credit-card" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-bh-ink leading-tight">Informações de Pagamento</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Selecione os itens, realize o pagamento e anexe o comprovante</p>
+          </div>
+        </div>
+        <button onclick="fecharModalPagamento()" aria-label="Fechar janela" class="w-9 h-9 rounded-2xl bg-white/90 hover:bg-bh-pink-soft text-slate-400 hover:text-bh-pink-deep border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer active:scale-90 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Conteúdo rolável do Modal -->
+      <div class="p-5 md:px-6 space-y-4 overflow-y-auto custom-scroll flex-1">
+
+        <!-- Etapa 1: Seleção de itens -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <p class="text-xs font-extrabold text-bh-ink flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-bh-pink/70 text-bh-pink-deep inline-flex items-center justify-center text-[11px] font-extrabold">1</span>
+              Selecione os itens que deseja pagar agora
+            </p>
+            <button type="button" onclick="alternarSelecaoTodosPagamentos()" id="btnSelecionarTodosPag" class="text-[11px] font-extrabold text-bh-lilac-deep hover:text-bh-pink-deep transition cursor-pointer">
+              Selecionar todos
+            </button>
+          </div>
+
+          <div id="listaSeletorPagamento" class="space-y-2 overflow-y-auto max-h-48 p-2.5 bg-white rounded-2xl border border-purple-100 custom-scroll shadow-inner">
+            <!-- Preenchido via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Destaque Total Selecionado -->
+        <div class="bg-gradient-to-r from-bh-yellow-soft via-bh-yellow/70 to-bh-yellow-soft border border-amber-200/90 rounded-2xl px-4 py-3.5 flex items-center justify-between shadow-2xs">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-white/90 text-bh-yellow-deep flex items-center justify-center shadow-2xs">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <p class="text-[11px] font-extrabold text-bh-yellow-deep uppercase tracking-wider">Total Selecionado</p>
+              <p class="text-[11px] text-amber-800/70 font-semibold">Atualizado conforme a seleção acima</p>
+            </div>
+          </div>
+          <span id="valorTotalSelecionado" class="font-display text-xl md:text-2xl font-bold text-amber-700 tabular-nums">R$ 0,00</span>
+        </div>
+
+        <!-- Blocos: Chave Pix e Cartão -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Pix -->
+          <div class="bg-white border border-bh-pink/70 rounded-2xl p-3.5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-bh-pink-deep uppercase tracking-wider">
+                  <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                  Chave Pix (E-mail)
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bh-pink-soft text-bh-pink-deep">PicPay</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 bg-bh-pink-soft/50 px-3 py-2 rounded-xl border border-bh-pink/60 mb-2.5">
+                <span id="chavePixTexto" class="text-xs font-extrabold text-bh-ink select-all truncate">bighug.cegs@gmail.com</span>
+                <button
+                  type="button"
+                  onclick="copiarTexto('chavePixTexto', 'Chave Pix copiada com sucesso!', this)"
+                  class="inline-flex items-center gap-1 text-[11px] bg-bh-pink-deep hover:bg-rose-600 active:scale-95 text-white font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0 shadow-2xs">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  <span>Copiar</span>
+                </button>
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-500 leading-relaxed bg-bh-cream rounded-xl px-2.5 py-1.5 border border-slate-100">
+              <strong class="text-bh-ink">Titular:</strong> Isabela Esteves Fernandes<br>
+              <strong class="text-bh-ink">Banco:</strong> PicPay
+            </div>
+          </div>
+
+          <!-- Cartão / WhatsApp -->
+          <div class="bg-white border border-bh-blue/90 rounded-2xl p-3.5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-bh-blue-deep uppercase tracking-wider">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  Pagar com Cartão?
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bh-blue-soft text-bh-blue-deep">WhatsApp</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mb-2">Chame no WhatsApp para solicitar o link de pagamento:</p>
+              <div class="flex items-center justify-between gap-2 bg-bh-blue-soft/60 px-3 py-2 rounded-xl border border-bh-blue/70 mb-2.5">
+                <span id="telefoneCartao" class="text-xs font-extrabold text-bh-ink truncate">+55 11 92239-1357</span>
+                <button
+                  type="button"
+                  onclick="copiarTexto('telefoneCartao', 'Número do WhatsApp copiado!', this)"
+                  class="inline-flex items-center gap-1 text-[11px] bg-bh-blue-deep hover:bg-sky-700 active:scale-95 text-white font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0 shadow-2xs">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  <span>Copiar</span>
+                </button>
+              </div>
+            </div>
+            <a
+              href="https://wa.me/5511922391357"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 w-full text-[11px] font-extrabold text-bh-mint-deep bg-bh-mint-soft hover:bg-bh-mint/70 border border-bh-mint py-2 rounded-xl transition active:scale-[0.98]">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Abrir conversa no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Etapa 2: Anexar Comprovante -->
+        <div class="bg-bh-lilac-soft/65 border border-bh-lilac rounded-2xl p-4">
+          <p class="text-xs font-extrabold text-bh-lilac-deep mb-1 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-bh-lilac text-bh-lilac-deep inline-flex items-center justify-center text-[11px] font-extrabold">2</span>
+            Anexar Comprovante (JPG, PNG ou PDF)
+          </p>
+          <p class="text-[11px] text-slate-500 mb-3">
+            Marque os itens pagos acima, selecione o comprovante e clique em <strong>Confirmar Pagamento</strong>.
+          </p>
+
+          <label
+            for="inputArquivoComprovante"
+            class="group flex flex-col sm:flex-row items-center gap-3 p-3 rounded-2xl bg-white border-2 border-dashed border-purple-200 hover:border-bh-lilac-deep/60 hover:bg-bh-lilac-soft/30 transition-all cursor-pointer">
+            <span class="inline-flex items-center gap-1.5 bg-bh-lilac-soft group-hover:bg-bh-lilac text-bh-lilac-deep font-extrabold text-xs px-4 py-2 rounded-xl transition shrink-0">
+              <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+              <span>Escolher arquivo</span>
+            </span>
+            <span id="nomeArquivoSelecionado" class="text-xs text-slate-500 font-semibold truncate max-w-full text-center sm:text-left">
+              Nenhum arquivo selecionado (JPG, PNG ou PDF)
+            </span>
+            <input
+              type="file"
+              id="inputArquivoComprovante"
+              accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf"
+              onchange="atualizarNomeArquivoComprovante(this)"
+              class="sr-only"
+            >
+          </label>
+
+          <div id="statusEnvioComprovante" class="hidden mt-3 text-xs font-extrabold text-center py-2.5 px-3.5 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- Rodapé fixo do Modal -->
+      <div class="px-5 py-4 md:px-6 bg-white/95 border-t border-purple-100/80 grid grid-cols-2 gap-2.5 shrink-0">
+        <button
+          type="button"
+          onclick="fecharModalPagamento()"
+          class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 font-extrabold py-3 rounded-2xl transition cursor-pointer text-xs">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>Cancelar</span>
+        </button>
+        <button
+          type="button"
+          id="btnEnviarComprovante"
+          onclick="enviarComprovanteDrive()"
+          class="w-full inline-flex items-center justify-center gap-1.5 bg-bh-ink hover:bg-slate-900 active:scale-[0.98] text-white font-extrabold py-3 rounded-2xl transition cursor-pointer text-xs shadow-sm disabled:opacity-70 disabled:cursor-wait">
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
+          <span>Confirmar Pagamento</span>
+        </button>
+      </div>
+    </div>
   </div>
-  <p class="status" id="statusEnv" hidden>Os formulários reais serão ligados depois.</p>
-  <div class="acoes"><button class="btn btn--suave" data-fechar>Cancelar</button></div>
-</dialog>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="module" src="assets/js/main.js"></script>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: FOTOS DO SET                                     -->
+  <!-- ========================================================= -->
+  <div id="modalFoto" onclick="if(event.target === this) fecharModalFoto()" class="modal-backdrop hidden fixed inset-0 bg-bh-ink/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-panel bg-bh-cream rounded-[30px] max-w-2xl w-full shadow-modal border border-white ring-1 ring-bh-pink/40 relative max-h-[90vh] flex flex-col overflow-hidden">
+
+      <div class="px-5 pt-5 pb-4 md:px-6 bg-gradient-to-r from-bh-pink-soft/80 via-white to-bh-lilac-soft/70 border-b border-purple-100/70 flex items-center justify-between gap-3 shrink-0">
+        <h3 id="tituloModalFoto" class="font-display text-base md:text-lg font-bold text-bh-ink flex items-center gap-2.5 truncate">
+          <span class="w-9 h-9 rounded-2xl bg-white border border-bh-pink/70 text-bh-pink-deep flex items-center justify-center shrink-0">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+          </span>
+          <span class="truncate">Fotos do Set</span>
+        </h3>
+        <button onclick="fecharModalFoto()" aria-label="Fechar fotos" class="w-9 h-9 rounded-2xl bg-white/90 hover:bg-bh-pink-soft text-slate-400 hover:text-bh-pink-deep border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer active:scale-90 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="conteudoFotoModal" class="p-4 md:p-5 overflow-y-auto custom-scroll flex-1 space-y-4 text-center"></div>
+
+      <div class="px-5 py-4 md:px-6 bg-white/95 border-t border-purple-100/80 shrink-0">
+        <button onclick="fecharModalFoto()" class="w-full bg-gradient-to-r from-rose-400 to-pink-400 hover:from-rose-500 hover:to-pink-500 active:scale-[0.98] text-white font-extrabold py-3 rounded-2xl transition cursor-pointer text-xs shadow-sm">
+          Fechar Galeria
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: SOLICITAR ENVIO (ESCOLHA DA GOM)                 -->
+  <!-- ========================================================= -->
+  <div id="modalEnvio" onclick="if(event.target === this) fecharModalEnvio()" class="modal-backdrop hidden fixed inset-0 bg-bh-ink/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="modal-panel bg-bh-cream rounded-[30px] max-w-md w-full shadow-modal border border-white ring-1 ring-bh-pink/40 relative overflow-hidden">
+
+      <div class="px-6 pt-6 pb-4 bg-gradient-to-r from-bh-pink-soft/80 via-white to-bh-lilac-soft/80 border-b border-purple-100/70 text-center relative">
+        <button onclick="fecharModalEnvio()" aria-label="Fechar janela de envio" class="absolute top-4 right-4 w-9 h-9 rounded-2xl bg-white/90 hover:bg-bh-pink-soft text-slate-400 hover:text-bh-pink-deep border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer active:scale-90">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <div class="w-12 h-12 rounded-2xl bg-white border border-bh-pink/70 text-bh-pink-deep flex items-center justify-center mx-auto mb-2.5 shadow-xs">
+          <i data-lucide="package-open" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-bh-ink">Solicitar Envio</h3>
+        <p class="text-xs text-slate-500 mt-1">Qual GOM você deseja solicitar envio?</p>
+      </div>
+
+      <div class="p-6">
+        <div class="grid grid-cols-2 gap-3.5 mb-5">
+          <!-- Haney (SP) -->
+          <a
+            href="https://forms.gle/ha3risf8nvDgCEri9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center justify-center bg-gradient-to-b from-white to-bh-pink-soft/90 hover:to-bh-pink/45 border border-bh-pink/80 hover:border-bh-pink-deep/50 py-5 px-3 rounded-3xl transition-all duration-200 hover:-translate-y-1 hover:shadow-soft-hover active:scale-95 text-center">
+            <span class="w-14 h-14 rounded-2xl bg-white border border-bh-pink/60 flex items-center justify-center text-3xl shadow-2xs mb-2.5 group-hover:scale-110 transition-transform">
+              🐺
+            </span>
+            <span class="font-display text-base font-bold text-bh-ink">Haney</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-bh-pink-deep bg-white/90 px-2.5 py-0.5 rounded-full border border-bh-pink/60 mt-1">
+              <i data-lucide="map-pin" class="w-3 h-3"></i>
+              (SP)
+            </span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 group-hover:text-bh-pink-deep mt-2.5 transition-colors">
+              <span>Formulário</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </span>
+          </a>
+
+          <!-- Rena (RJ) -->
+          <a
+            href="https://forms.gle/kEnGzx8yPQQaBzNP7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center justify-center bg-gradient-to-b from-white to-bh-lilac-soft/90 hover:to-bh-lilac/55 border border-bh-lilac hover:border-bh-lilac-deep/50 py-5 px-3 rounded-3xl transition-all duration-200 hover:-translate-y-1 hover:shadow-soft active:scale-95 text-center">
+            <span class="w-14 h-14 rounded-2xl bg-white border border-bh-lilac flex items-center justify-center text-3xl shadow-2xs mb-2.5 group-hover:scale-110 transition-transform">
+              🥟
+            </span>
+            <span class="font-display text-base font-bold text-bh-ink">Rena</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-bh-lilac-deep bg-white/90 px-2.5 py-0.5 rounded-full border border-bh-lilac mt-1">
+              <i data-lucide="map-pin" class="w-3 h-3"></i>
+              (RJ)
+            </span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 group-hover:text-bh-lilac-deep mt-2.5 transition-colors">
+              <span>Formulário</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </span>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onclick="fecharModalEnvio()"
+          class="w-full bg-bh-ink hover:bg-slate-900 active:scale-[0.98] text-white font-extrabold py-3 rounded-2xl transition cursor-pointer text-xs">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL_NACIONAL = "https://script.google.com/macros/s/AKfycbwsUFQ80dEPIcomPQsXjxJwuzFafNjmcHfT5gBLHL0pmQ4ko3-V0GtB6kPp109VMnVaqg/exec";
+    const API_URL_INTER = "https://script.google.com/macros/s/AKfycbwg61IPvSQLxe8xpvEcgKuFM2WZG7Yc92z1dzEVZUIljSh_rwg3QuAHgdBDLdjiby_Q/exec";
+
+    let cacheDados = [];
+    let todosExpandidos = false;
+    let filtroAtual = "todos";
+
+    function atualizarIcones() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      atualizarIcones();
+    });
+
+    // Fechar modais com tecla ESC
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        fecharModalPagamento();
+        fecharModalFoto();
+        fecharModalEnvio();
+      }
+    });
+
+    // Helper para abrir/fechar modais com animação fluida
+    function abrirModalSuave(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        modal.classList.add("modal-visible");
+      });
+      atualizarIcones();
+    }
+
+    function fecharModalSuave(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal || modal.classList.contains("hidden")) return;
+      modal.classList.remove("modal-visible");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        // Restaura scroll apenas se nenhum outro modal estiver aberto
+        const algumAberto = ["modalPagamento", "modalFoto", "modalEnvio"]
+          .some(id => !document.getElementById(id).classList.contains("hidden"));
+        if (!algumAberto) {
+          document.body.style.overflow = "";
+        }
+      }, 220);
+    }
+
+    // Sistema de Toast delicado para feedback visual
+    function mostrarToast(mensagem, tipo = "sucesso") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+
+      const estilos = {
+        sucesso: {
+          classes: "bg-white border-bh-mint text-bh-mint-deep",
+          iconeBg: "bg-bh-mint-soft text-bh-mint-deep",
+          icone: "check-circle-2"
+        },
+        aviso: {
+          classes: "bg-white border-amber-200 text-bh-yellow-deep",
+          iconeBg: "bg-bh-yellow-soft text-bh-yellow-deep",
+          icone: "alert-circle"
+        },
+        erro: {
+          classes: "bg-white border-bh-pink text-bh-pink-deep",
+          iconeBg: "bg-bh-pink-soft text-bh-pink-deep",
+          icone: "x-circle"
+        }
+      };
+
+      const cfg = estilos[tipo] || estilos.sucesso;
+      const toast = document.createElement("div");
+      toast.className = `toast-item pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-soft text-xs font-extrabold max-w-sm ${cfg.classes}`;
+      toast.innerHTML = `
+        <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${cfg.iconeBg}">
+          <i data-lucide="${cfg.icone}" class="w-4 h-4"></i>
+        </span>
+        <span class="text-bh-ink leading-snug">${mensagem}</span>
+      `;
+
+      container.appendChild(toast);
+      atualizarIcones();
+
+      setTimeout(() => {
+        toast.classList.add("toast-out");
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+
+    function agruparInternacionais(lista) {
+      const nacionais = [];
+      const intersMapa = {};
+
+      lista.forEach(item => {
+        if (item.tipo !== "inter") {
+          nacionais.push(item);
+        } else {
+          const chave = item.ceg;
+          if (!intersMapa[chave]) {
+            intersMapa[chave] = {
+              ...item,
+              subItens: [{
+                nomeItem: item.item,
+                parcelas: item.parcelas || [],
+                resumoPago: item.resumoPago
+              }]
+            };
+          } else {
+            intersMapa[chave].subItens.push({
+              nomeItem: item.item,
+              parcelas: item.parcelas || [],
+              resumoPago: item.resumoPago
+            });
+
+            if (item.resumoPago !== "Pago") {
+              intersMapa[chave].resumoPago = "A pagar";
+            }
+            if (item.statusEnvio === "solicitar") {
+              intersMapa[chave].statusEnvio = "solicitar";
+            } else if (item.statusEnvio === "solicitado" && intersMapa[chave].statusEnvio !== "solicitar") {
+              intersMapa[chave].statusEnvio = "solicitado";
+            }
+          }
+        }
+      });
+
+      const intersAgrupadas = Object.values(intersMapa).map(grupo => {
+        const qtd = grupo.subItens.length;
+        const nomesArray = grupo.subItens.map(s => s.nomeItem);
+
+        let resumoItens = "";
+        if (qtd <= 2) {
+          resumoItens = `${qtd} ${qtd === 1 ? 'item' : 'itens'} (${nomesArray.join(", ")})`;
+        } else {
+          const primeiros = nomesArray.slice(0, 2).join(", ");
+          resumoItens = `${qtd} itens (${primeiros} ...)`;
+        }
+
+        grupo.itemResumo = resumoItens;
+        grupo.parcelas = grupo.subItens.flatMap(s => s.parcelas);
+        return grupo;
+      });
+
+      return [...nacionais, ...intersAgrupadas];
+    }
+
+    async function buscarItens() {
+      const input = document.getElementById("userInput").value.trim();
+      const resultadosDiv = document.getElementById("resultados");
+      const loading = document.getElementById("loading");
+      const painelResumo = document.getElementById("painelResumo");
+      const bannerNaGom = document.getElementById("bannerSolicitarNaGom");
+      const estadoInicial = document.getElementById("estadoInicial");
+      const btnBuscar = document.getElementById("btnBuscar");
+
+      if (!input) {
+        mostrarToast("Digite o seu @ para consultar seus itens.", "aviso");
+        document.getElementById("userInput").focus();
+        return;
+      }
+
+      if (estadoInicial) estadoInicial.classList.add("hidden");
+      resultadosDiv.innerHTML = "";
+      painelResumo.classList.add("hidden");
+      if (bannerNaGom) bannerNaGom.classList.add("hidden");
+      loading.classList.remove("hidden");
+
+      if (btnBuscar) {
+        btnBuscar.disabled = true;
+        btnBuscar.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Buscando...</span>`;
+      }
+      atualizarIcones();
+
+      try {
+        const requisicoes = [
+          fetch(`${API_URL_NACIONAL}?user=${encodeURIComponent(input)}&t=${Date.now()}`, { method: "GET", redirect: "follow" })
+            .then(r => r.json())
+            .then(d => Array.isArray(d) ? d.map(item => ({ ...item, tipo: "nacional" })) : [])
+            .catch(() => [])
+        ];
+
+        if (API_URL_INTER && API_URL_INTER.startsWith("https://")) {
+          requisicoes.push(
+            fetch(`${API_URL_INTER}?user=${encodeURIComponent(input)}&t=${Date.now()}`, { method: "GET", redirect: "follow" })
+              .then(r => r.json())
+              .then(d => Array.isArray(d) ? d.map(item => ({ ...item, tipo: "inter" })) : [])
+              .catch(() => [])
+          );
+        }
+
+        const resultados = await Promise.all(requisicoes);
+        const dadosBrutos = resultados.flat();
+        const dados = agruparInternacionais(dadosBrutos);
+
+        dados.sort((a, b) => {
+          const getPrioridade = (item) => {
+            const temVencida = item.parcelas && item.parcelas.some(p => p.vencida && !p.pago);
+            if (temVencida) return 1;
+            if (item.resumoPago !== "Pago") return 2;
+            return 3;
+          };
+          return getPrioridade(a) - getPrioridade(b);
+        });
+
+        cacheDados = dados;
+        todosExpandidos = false;
+        loading.classList.add("hidden");
+
+        if (dados.length === 0) {
+          resultadosDiv.innerHTML = `
+            <div class="bg-white/90 backdrop-blur-md p-8 md:p-10 rounded-[30px] text-center border border-bh-pink/60 shadow-soft card-anim">
+              <div class="w-16 h-16 rounded-3xl bg-bh-pink-soft text-bh-pink-deep flex items-center justify-center mx-auto mb-4 border border-bh-pink/60">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-bh-ink mb-1">Nenhum item encontrado</h3>
+              <p class="text-sm text-slate-500 max-w-md mx-auto">
+                Não localizamos registros para <strong class="text-bh-pink-deep">${input}</strong>.<br>
+                <span class="text-xs text-slate-400">Verifique se digitou seu @ exatamente como está na planilha.</span>
+              </p>
+            </div>`;
+          atualizarIcones();
+          return;
+        }
+
+        const total = dados.length;
+        const quitadas = dados.filter(i => i.resumoPago === "Pago").length;
+
+        let somaTotalPendentes = 0;
+        dados.forEach(item => {
+          if (item.parcelas && Array.isArray(item.parcelas)) {
+            item.parcelas.forEach(p => {
+              if (!p.pago && p.valor) {
+                let numLimpo = String(p.valor)
+                  .replace(/[^\d,.-]/g, "")
+                  .replace(/\./g, "")
+                  .replace(",", ".");
+                let valorNum = parseFloat(numLimpo);
+                if (!isNaN(valorNum)) {
+                  somaTotalPendentes += valorNum;
+                }
+              }
+            });
+          }
+        });
+
+        const valorFormatado = somaTotalPendentes.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        document.getElementById("statTotalCegs").textContent = total;
+        document.getElementById("statQuitadas").textContent = quitadas;
+        document.getElementById("statPendentes").textContent = valorFormatado;
+
+        const btnExp = document.getElementById("btnExpandirTodos");
+        if (btnExp) {
+          btnExp.innerHTML = `<i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span>Expandir todos</span>`;
+        }
+
+        painelResumo.classList.remove("hidden");
+        filtrarResultados("todos");
+      } catch (erro) {
+        console.error(erro);
+        loading.classList.add("hidden");
+        resultadosDiv.innerHTML = `
+          <div class="bg-white/95 p-7 rounded-[30px] text-center border border-rose-200 shadow-soft card-anim">
+            <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-3 border border-rose-200">
+              <i data-lucide="wifi-off" class="w-7 h-7"></i>
+            </div>
+            <p class="font-display font-bold text-bh-ink text-base mb-1">Ops! Erro ao conectar com a planilha</p>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">Verifique sua conexão ou se uma "Nova versão" foi publicada em Gerenciar implantações.</p>
+          </div>`;
+        atualizarIcones();
+      } finally {
+        if (btnBuscar) {
+          btnBuscar.disabled = false;
+          btnBuscar.innerHTML = `<i data-lucide="search" class="w-4 h-4"></i><span>Consultar</span>`;
+        }
+        atualizarIcones();
+      }
+    }
+
+    function atualizarNomeArquivoComprovante(input) {
+      const labelNome = document.getElementById("nomeArquivoSelecionado");
+      if (!labelNome) return;
+      if (input && input.files && input.files.length > 0) {
+        labelNome.textContent = input.files[0].name;
+        labelNome.className = "text-xs text-bh-lilac-deep font-extrabold truncate max-w-full text-center sm:text-left";
+      } else {
+        labelNome.textContent = "Nenhum arquivo selecionado (JPG, PNG ou PDF)";
+        labelNome.className = "text-xs text-slate-500 font-semibold truncate max-w-full text-center sm:text-left";
+      }
+    }
+
+    function alternarSelecaoTodosPagamentos() {
+      const todos = document.querySelectorAll(".checkbox-pagamento");
+      if (todos.length === 0) return;
+      const todosMarcados = Array.from(todos).every(cb => cb.checked);
+      todos.forEach(cb => {
+        cb.checked = !todosMarcados;
+      });
+      atualizarSomaCarrinho();
+    }
+
+    function abrirModalPagamento() {
+      const containerLista = document.getElementById("listaSeletorPagamento");
+      const statusDiv = document.getElementById("statusEnvioComprovante");
+      const inputArq = document.getElementById("inputArquivoComprovante");
+      const btnSelTodos = document.getElementById("btnSelecionarTodosPag");
+
+      containerLista.innerHTML = "";
+      statusDiv.classList.add("hidden");
+      if (inputArq) {
+        inputArq.value = "";
+        atualizarNomeArquivoComprovante(inputArq);
+      }
+
+      let htmlItens = "";
+      let contadorPendentes = 0;
+
+      cacheDados.forEach(item => {
+        if (item.parcelas && Array.isArray(item.parcelas)) {
+          item.parcelas.forEach(p => {
+            if (!p.pago && p.valor) {
+              contadorPendentes++;
+              let numLimpo = String(p.valor)
+                .replace(/[^\d,.-]/g, "")
+                .replace(/\./g, "")
+                .replace(",", ".");
+              let valorNum = parseFloat(numLimpo) || 0;
+              let nomeExibicao = `${item.ceg} (${p.titulo})`;
+              let nomeSeguro = nomeExibicao.replace(/"/g, '&quot;');
+              let tagVencida = p.vencida
+                ? `<span class="text-[10px] font-extrabold text-bh-pink-deep bg-bh-pink-soft px-2 py-0.5 rounded-full">Multa</span>`
+                : ``;
+
+              htmlItens += `
+                <label class="flex items-center justify-between gap-2 bg-bh-cream/70 hover:bg-bh-pink-soft/40 p-2.5 rounded-xl border border-purple-100/80 hover:border-bh-pink transition-all cursor-pointer">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <input type="checkbox" value="${valorNum}" data-nome="${nomeSeguro}" onchange="atualizarSomaCarrinho()" class="checkbox-pagamento w-4 h-4 accent-rose-400 rounded cursor-pointer shrink-0">
+                    <span class="text-xs font-bold text-bh-ink truncate">${nomeExibicao}</span>
+                    ${tagVencida}
+                  </div>
+                  <span class="text-xs font-extrabold text-bh-pink-deep tabular-nums shrink-0">${p.valor}</span>
+                </label>
+              `;
+            }
+          });
+        }
+      });
+
+      if (contadorPendentes === 0) {
+        containerLista.innerHTML = `
+          <div class="text-center py-5">
+            <div class="w-10 h-10 rounded-2xl bg-bh-mint-soft text-bh-mint-deep flex items-center justify-center mx-auto mb-2">
+              <i data-lucide="party-popper" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-500">Nenhum item pendente encontrado! Tudo em dia.</p>
+          </div>`;
+        if (btnSelTodos) btnSelTodos.classList.add("hidden");
+      } else {
+        containerLista.innerHTML = htmlItens;
+        if (btnSelTodos) btnSelTodos.classList.remove("hidden");
+      }
+
+      atualizarSomaCarrinho();
+      abrirModalSuave("modalPagamento");
+    }
+
+    function atualizarSomaCarrinho() {
+      const todos = document.querySelectorAll(".checkbox-pagamento");
+      const checkboxes = document.querySelectorAll(".checkbox-pagamento:checked");
+      let soma = 0;
+      checkboxes.forEach(cb => {
+        soma += parseFloat(cb.value) || 0;
+      });
+
+      const formatado = soma.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      document.getElementById("valorTotalSelecionado").textContent = formatado;
+
+      const btnSelTodos = document.getElementById("btnSelecionarTodosPag");
+      if (btnSelTodos && todos.length > 0) {
+        btnSelTodos.textContent = (checkboxes.length === todos.length) ? "Limpar seleção" : "Selecionar todos";
+      }
+    }
+
+    async function enviarComprovanteDrive() {
+      const checkboxes = document.querySelectorAll(".checkbox-pagamento:checked");
+      const fileInput = document.getElementById("inputArquivoComprovante");
+      const statusDiv = document.getElementById("statusEnvioComprovante");
+      const btn = document.getElementById("btnEnviarComprovante");
+
+      if (checkboxes.length === 0) {
+        mostrarToast("Selecione na lista acima quais CEGs/itens você está pagando.", "aviso");
+        return;
+      }
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        mostrarToast("Anexe o arquivo (JPG, PNG ou PDF) do comprovante.", "aviso");
+        return;
+      }
+
+      const arquivo = fileInput.files[0];
+      const userDigitado = document.getElementById("userInput").value.trim();
+      const joinerNome = (cacheDados.length > 0 && cacheDados[0].user) ? cacheDados[0].user : userDigitado;
+      const valorTotalTexto = document.getElementById("valorTotalSelecionado").textContent;
+
+      const cegsSelecionadas = [];
+      checkboxes.forEach(cb => {
+        cegsSelecionadas.push(cb.getAttribute("data-nome"));
+      });
+
+      const ext = arquivo.name.split('.').pop() || 'png';
+      const nomeLimpoCegs = cegsSelecionadas.join(", ").replace(/[\/\\?%*:|"<>]/g, "-");
+      const nomeFinalArquivo = `${joinerNome} - ${valorTotalTexto} - [${nomeLimpoCegs}].${ext}`;
+
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Enviando...</span>`;
+      statusDiv.className = "mt-3 text-xs font-extrabold text-center py-2.5 px-3.5 rounded-xl bg-bh-yellow-soft text-bh-yellow-deep border border-amber-200 flex items-center justify-center gap-2";
+      statusDiv.innerHTML = `<i data-lucide="upload-cloud" class="w-4 h-4 animate-bounce"></i><span>Enviando comprovante... Aguarde</span>`;
+      atualizarIcones();
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const base64String = e.target.result.split(',')[1];
+        try {
+          const resposta = await fetch(API_URL_INTER, {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+              action: "uploadComprovante",
+              fileName: nomeFinalArquivo,
+              mimeType: arquivo.type || "application/octet-stream",
+              base64: base64String
+            })
+          });
+
+          const textoRes = await resposta.text();
+          let resJson;
+          try {
+            resJson = JSON.parse(textoRes);
+          } catch (errParse) {
+            throw new Error("Resposta inválida do servidor: " + textoRes);
+          }
+
+          if (resJson.sucesso) {
+            statusDiv.className = "mt-3 text-xs font-extrabold text-center py-3 px-4 rounded-xl bg-bh-mint-soft text-bh-mint-deep border border-bh-mint flex items-center justify-center gap-2 anim-success";
+            statusDiv.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Comprovante enviado com sucesso!</span>`;
+            fileInput.value = "";
+            atualizarNomeArquivoComprovante(fileInput);
+            mostrarToast("Comprovante enviado com sucesso!", "sucesso");
+          } else {
+            throw new Error(resJson.erro || "Erro desconhecido no servidor");
+          }
+        } catch (err) {
+          console.error(err);
+          statusDiv.className = "mt-3 text-xs font-extrabold text-center py-2.5 px-3.5 rounded-xl bg-bh-pink-soft text-bh-pink-deep border border-bh-pink flex items-center justify-center gap-2";
+          statusDiv.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i><span>Erro ao enviar: ${err.message}</span>`;
+          mostrarToast("Não foi possível enviar o comprovante.", "erro");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Confirmar Pagamento</span>`;
+          atualizarIcones();
+        }
+      };
+      reader.readAsDataURL(arquivo);
+    }
+
+    function fecharModalPagamento() {
+      fecharModalSuave("modalPagamento");
+    }
+
+    function abrirModalEnvio() {
+      abrirModalSuave("modalEnvio");
+    }
+
+    function fecharModalEnvio() {
+      fecharModalSuave("modalEnvio");
+    }
+
+    async function abrirModalFoto(cegNome, tipoCeg, userName) {
+      const conteudoDiv = document.getElementById("conteudoFotoModal");
+      document.getElementById("tituloModalFoto").innerHTML = `
+        <span class="w-9 h-9 rounded-2xl bg-white border border-bh-pink/70 text-bh-pink-deep flex items-center justify-center shrink-0">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+        </span>
+        <span class="truncate">${cegNome}</span>
+      `;
+      abrirModalSuave("modalFoto");
+
+      conteudoDiv.innerHTML = `
+        <div class="py-12 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-bh-pink-soft text-bh-pink-deep flex items-center justify-center mx-auto mb-3 border border-bh-pink/60">
+            <i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i>
+          </div>
+          <p class="text-xs text-bh-pink-deep font-extrabold">Carregando fotos dos itens...</p>
+        </div>`;
+      atualizarIcones();
+
+      const apiUrlAlvo = (tipoCeg === "inter" && API_URL_INTER.startsWith("https://")) ? API_URL_INTER : API_URL_NACIONAL;
+
+      try {
+        const res = await fetch(`${apiUrlAlvo}?action=fotos&ceg=${encodeURIComponent(cegNome)}&user=${encodeURIComponent(userName || '')}&t=${Date.now()}`);
+        const arquivos = await res.json();
+        exibirImagensNoModal(arquivos);
+      } catch (e) {
+        conteudoDiv.innerHTML = `
+          <div class="py-10 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-2.5">
+              <i data-lucide="image-off" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-bold text-rose-500">Não foi possível carregar as fotos.</p>
+          </div>`;
+        atualizarIcones();
+      }
+    }
+
+    function exibirImagensNoModal(arquivos) {
+      const conteudoDiv = document.getElementById("conteudoFotoModal");
+      if (!arquivos || arquivos.length === 0) {
+        conteudoDiv.innerHTML = `
+          <div class="py-10 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-bh-lilac-soft text-bh-lilac-deep flex items-center justify-center mx-auto mb-2.5">
+              <i data-lucide="images" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-500">Nenhuma foto encontrada para esta CEG.</p>
+          </div>`;
+        atualizarIcones();
+        return;
+      }
+
+      let html = `
+        <div class="inline-flex items-center gap-1.5 bg-bh-blue-soft/80 border border-bh-blue text-bh-blue-deep text-[11px] font-bold px-3.5 py-1.5 rounded-full mb-1">
+          <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+          <span>Toque na imagem para abrir em tela cheia e dar zoom</span>
+        </div>`;
+
+      arquivos.forEach((arq) => {
+        const url = typeof arq === 'string' ? arq : arq.url;
+        const nomeBruto = typeof arq === 'object' && arq.nome ? arq.nome : "";
+        const nomeArquivo = nomeBruto.replace(/\.[^/.]+$/, "").trim();
+
+        const etiquetaHTML = nomeArquivo && !/^img[\s_-]*\d+/i.test(nomeArquivo) && !/^\d+$/.test(nomeArquivo)
+          ? `<div class="inline-flex items-center gap-1.5 bg-bh-pink-soft border border-bh-pink/70 text-bh-pink-deep font-extrabold text-xs px-3 py-1 rounded-full mb-3">
+               <i data-lucide="tag" class="w-3 h-3"></i>
+               <span>${nomeArquivo}</span>
+             </div>`
+          : ``;
+
+        html += `
+          <div class="foto-card bg-white p-3.5 rounded-3xl border border-purple-100/80 shadow-xs text-center">
+            ${etiquetaHTML}
+            <a href="${url}" target="_blank" rel="noopener noreferrer" title="Clique para abrir e dar zoom" class="block overflow-hidden rounded-2xl bg-bh-cream">
+              <img src="${url}" class="w-full h-auto max-h-[56vh] object-contain mx-auto rounded-2xl" alt="${nomeArquivo || 'Foto do Set'}" loading="lazy">
+            </a>
+          </div>`;
+      });
+      conteudoDiv.innerHTML = html;
+      atualizarIcones();
+    }
+
+    function fecharModalFoto() {
+      fecharModalSuave("modalFoto");
+    }
+
+    function copiarTexto(elementId, mensagemSucesso, botaoOrigem) {
+      const texto = document.getElementById(elementId).textContent;
+
+      const aplicarFeedback = () => {
+        mostrarToast(mensagemSucesso, "sucesso");
+        if (botaoOrigem) {
+          const originalHTML = botaoOrigem.innerHTML;
+          botaoOrigem.innerHTML = `<i data-lucide="check" class="w-3 h-3"></i><span>Copiado!</span>`;
+          atualizarIcones();
+          setTimeout(() => {
+            botaoOrigem.innerHTML = originalHTML;
+            atualizarIcones();
+          }, 1800);
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(aplicarFeedback).catch(() => {
+          const temp = document.createElement("textarea");
+          temp.value = texto;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          temp.remove();
+          aplicarFeedback();
+        });
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = texto;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+        aplicarFeedback();
+      }
+    }
+
+    function filtrarResultados(filtro) {
+      filtroAtual = filtro;
+
+      const estilosInativos = {
+        todos: "text-slate-600 hover:bg-slate-100 hover:text-bh-ink",
+        nacionais: "text-slate-600 hover:bg-bh-blue-soft hover:text-bh-blue-deep",
+        inters: "text-slate-600 hover:bg-bh-lilac-soft hover:text-bh-lilac-deep",
+        pendentes: "text-slate-600 hover:bg-bh-yellow-soft hover:text-bh-yellow-deep",
+        nagom: "text-slate-600 hover:bg-bh-pink-soft hover:text-bh-pink-deep",
+        recebidos: "text-slate-600 hover:bg-bh-mint-soft hover:text-bh-mint-deep"
+      };
+
+      const estilosAtivos = {
+        todos: "bg-bh-ink text-white shadow-sm",
+        nacionais: "bg-bh-blue-deep text-white shadow-sm",
+        inters: "bg-bh-lilac-deep text-white shadow-sm",
+        pendentes: "bg-amber-500 text-white shadow-sm",
+        nagom: "bg-bh-pink-deep text-white shadow-sm",
+        recebidos: "bg-bh-mint-deep text-white shadow-sm"
+      };
+
+      Object.keys(estilosInativos).forEach(chave => {
+        const btn = document.getElementById(`btn-${chave}`);
+        if (!btn) return;
+        const base = "filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95";
+        btn.className = chave === filtro
+          ? `${base} font-extrabold ${estilosAtivos[chave]}`
+          : `${base} font-bold ${estilosInativos[chave]}`;
+      });
+
+      let filtrados = cacheDados;
+      if (filtro === "nacionais") {
+        filtrados = cacheDados.filter(i => i.tipo === "nacional");
+      } else if (filtro === "inters") {
+        filtrados = cacheDados.filter(i => i.tipo === "inter");
+      } else if (filtro === "pendentes") {
+        filtrados = cacheDados.filter(i => i.resumoPago !== "Pago");
+      } else if (filtro === "nagom") {
+        filtrados = cacheDados.filter(i => i.statusEnvio === "solicitar" || i.statusEnvio === "solicitado");
+      } else if (filtro === "recebidos") {
+        filtrados = cacheDados.filter(i => i.statusEnvio === "recebido");
+      }
+
+      const bannerNaGom = document.getElementById("bannerSolicitarNaGom");
+      if (bannerNaGom) {
+        if (filtro === "nagom" && filtrados.length > 0) {
+          bannerNaGom.classList.remove("hidden");
+        } else {
+          bannerNaGom.classList.add("hidden");
+        }
+      }
+
+      renderizarCards(filtrados);
+    }
+
+    function alternarCard(elementoHeader) {
+      const card = elementoHeader.closest(".ceg-card");
+      if (!card) return;
+      card.classList.toggle("aberto");
+      const expandido = card.classList.contains("aberto");
+      elementoHeader.setAttribute("aria-expanded", expandido ? "true" : "false");
+    }
+
+    function alternarTodosCards() {
+      todosExpandidos = !todosExpandidos;
+      const cards = document.querySelectorAll(".ceg-card");
+      cards.forEach(card => {
+        if (todosExpandidos) card.classList.add("aberto");
+        else card.classList.remove("aberto");
+        const hdr = card.querySelector("[data-card-toggle]");
+        if (hdr) hdr.setAttribute("aria-expanded", todosExpandidos ? "true" : "false");
+      });
+
+      const btn = document.getElementById("btnExpandirTodos");
+      if (btn) {
+        btn.innerHTML = todosExpandidos
+          ? `<i data-lucide="minimize-2" class="w-3.5 h-3.5"></i><span>Recolher todos</span>`
+          : `<i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span>Expandir todos</span>`;
+        atualizarIcones();
+      }
+    }
+
+    function montarParcelasGrid(parcelas) {
+      if (!parcelas || parcelas.length === 0) return "";
+      let html = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">`;
+
+      parcelas.forEach(p => {
+        let corParcela = "";
+        let badgeParcela = "";
+        let acionadorClick = "";
+
+        if (p.pago) {
+          corParcela = "bg-bh-mint-soft/80 border-bh-mint text-bh-mint-deep";
+          badgeParcela = `
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/95 text-bh-mint-deep border border-bh-mint/80 shadow-2xs">
+              <i data-lucide="check" class="w-3 h-3"></i>
+              Pago
+            </span>`;
+        } else if (p.vencida) {
+          corParcela = "bg-bh-pink-soft/90 border-bh-pink text-bh-pink-deep hover:bg-bh-pink/35 hover:border-bh-pink-deep/50 cursor-pointer hover:-translate-y-0.5 hover:shadow-xs active:scale-[0.98]";
+          badgeParcela = `
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-bh-pink-deep border border-bh-pink shadow-2xs">
+              <i data-lucide="alert-triangle" class="w-3 h-3"></i>
+              Multa acionada
+            </span>`;
+          acionadorClick = `onclick="abrirModalPagamento()" title="Prazo vencido! Clique para ver dados de pagamento"`;
+        } else {
+          corParcela = "bg-bh-yellow-soft/95 border-amber-200/90 text-bh-yellow-deep hover:bg-bh-yellow/70 hover:border-amber-300 cursor-pointer hover:-translate-y-0.5 hover:shadow-xs active:scale-[0.98]";
+          badgeParcela = `
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-bh-yellow-deep border border-amber-200 shadow-2xs">
+              <i data-lucide="clock" class="w-3 h-3"></i>
+              A pagar
+            </span>`;
+          acionadorClick = `onclick="abrirModalPagamento()" title="Clique para ver dados de pagamento"`;
+        }
+
+        const tituloLower = String(p.titulo).toLowerCase();
+        let iconeTopo = "calendar";
+        let textoTopo = `Prazo: ${p.prazo}`;
+
+        if (tituloLower.includes("frete inter")) {
+          iconeTopo = "plane";
+          textoTopo = "Frete Inter";
+        } else if (tituloLower.includes("frete")) {
+          iconeTopo = "truck";
+          textoTopo = "Frete Nacional";
+        } else if (tituloLower.includes("taxa")) {
+          iconeTopo = "landmark";
+          textoTopo = "Taxa";
+        }
+
+        html += `
+          <div ${acionadorClick} class="border rounded-2xl p-3.5 flex justify-between sm:flex-col sm:items-start items-center gap-2 transition-all duration-200 ${corParcela}">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold opacity-85">
+              <i data-lucide="${iconeTopo}" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>${textoTopo}</span>
+            </span>
+            <div class="flex items-center justify-between w-auto sm:w-full sm:mt-1 gap-2">
+              <span class="font-display font-bold text-[15px] tabular-nums underline decoration-dotted underline-offset-4">${p.valor}</span>
+              ${badgeParcela}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      return html;
+    }
+
+    function renderizarCards(lista) {
+      const resultadosDiv = document.getElementById("resultados");
+      resultadosDiv.innerHTML = "";
+
+      if (lista.length === 0) {
+        resultadosDiv.innerHTML = `
+          <div class="bg-white/85 backdrop-blur-md p-8 rounded-[28px] text-center border border-purple-100 shadow-soft card-anim">
+            <div class="w-14 h-14 rounded-2xl bg-bh-lilac-soft text-bh-lilac-deep flex items-center justify-center mx-auto mb-3 border border-bh-lilac/70">
+              <i data-lucide="inbox" class="w-7 h-7"></i>
+            </div>
+            <p class="font-display font-bold text-bh-ink text-sm">Nenhuma CEG neste filtro</p>
+            <p class="text-xs text-slate-400 mt-1">Experimente selecionar outra categoria acima.</p>
+          </div>`;
+        atualizarIcones();
+        return;
+      }
+
+      lista.forEach((item, index) => {
+        const isTudoPago = item.resumoPago === "Pago";
+        const temVencida = item.parcelas && item.parcelas.some(p => p.vencida && !p.pago);
+
+        let badgeGeral = "";
+        let faixaLateral = "";
+        if (isTudoPago) {
+          faixaLateral = "bg-bh-mint";
+          badgeGeral = `
+            <span class="inline-flex items-center gap-1 bg-bh-mint-soft text-bh-mint-deep border border-bh-mint text-[11px] font-extrabold px-3 py-1 rounded-full">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              Tudo Pago
+            </span>`;
+        } else if (temVencida) {
+          faixaLateral = "bg-bh-pink-deep";
+          badgeGeral = `
+            <span class="inline-flex items-center gap-1 bg-bh-pink-soft text-bh-pink-deep border border-bh-pink text-[11px] font-extrabold px-3 py-1 rounded-full animate-pulse">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+              Multa Acionada
+            </span>`;
+        } else {
+          faixaLateral = "bg-amber-300";
+          badgeGeral = `
+            <span class="inline-flex items-center gap-1 bg-bh-yellow-soft text-bh-yellow-deep border border-amber-200 text-[11px] font-extrabold px-3 py-1 rounded-full">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              A Pagar
+            </span>`;
+        }
+
+        let badgeTipo = item.tipo === "inter"
+          ? `<span class="inline-flex items-center gap-1 bg-bh-lilac-soft text-bh-lilac-deep border border-bh-lilac text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+               <i data-lucide="globe-2" class="w-3 h-3"></i>
+               Inter
+             </span>`
+          : `<span class="inline-flex items-center gap-1 bg-bh-blue-soft text-bh-blue-deep border border-bh-blue text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+               <i data-lucide="map-pin" class="w-3 h-3"></i>
+               Nacional
+             </span>`;
+
+        let miniBadgeEnvio = "";
+        if (item.statusEnvio === "recebido") {
+          miniBadgeEnvio = `
+            <span class="inline-flex items-center gap-1 bg-bh-mint-soft text-bh-mint-deep border border-bh-mint text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+              <i data-lucide="truck" class="w-3 h-3"></i>
+              Enviado
+            </span>`;
+        } else if (item.statusEnvio === "solicitado") {
+          miniBadgeEnvio = `
+            <span class="inline-flex items-center gap-1 bg-bh-yellow-soft text-bh-yellow-deep border border-amber-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+              <i data-lucide="send" class="w-3 h-3"></i>
+              Envio Solicitado
+            </span>`;
+        } else if (item.statusEnvio === "solicitar") {
+          miniBadgeEnvio = `
+            <span class="inline-flex items-center gap-1 bg-bh-pink-soft text-bh-pink-deep border border-bh-pink text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+              <i data-lucide="bell-ring" class="w-3 h-3"></i>
+              Solicitar Envio!
+            </span>`;
+        }
+
+        let bannerEnvioHTML = "";
+        if (item.statusEnvio === "recebido") {
+          bannerEnvioHTML = `
+            <div class="mb-3.5 bg-bh-mint-soft/90 border border-bh-mint text-bh-mint-deep px-4 py-3 rounded-2xl text-xs font-semibold flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-white text-bh-mint-deep flex items-center justify-center shrink-0 shadow-2xs">
+                <i data-lucide="truck" class="w-4 h-4"></i>
+              </span>
+              <span><strong class="font-extrabold">Itens enviados!</strong> Confira o código de rastreio na planilha da GOM.</span>
+            </div>`;
+        } else if (item.statusEnvio === "solicitado") {
+          bannerEnvioHTML = `
+            <div class="mb-3.5 bg-bh-yellow-soft/90 border border-amber-200 text-bh-yellow-deep px-4 py-3 rounded-2xl text-xs font-semibold flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-white text-bh-yellow-deep flex items-center justify-center shrink-0 shadow-2xs">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </span>
+              <span><strong class="font-extrabold">Envio já solicitado!</strong> Sua solicitação de envio já foi encaminhada para a GOM.</span>
+            </div>`;
+        } else if (item.statusEnvio === "solicitar") {
+          const limiteTexto = item.prazoEnvio ? `até a data limite (<strong class="font-extrabold">${item.prazoEnvio}</strong>)` : `até a data limite`;
+          const chegadaTexto = item.dataChegada ? ` (chegou em ${item.dataChegada})` : "";
+          bannerEnvioHTML = `
+            <div class="mb-3.5 bg-bh-pink-soft/90 border border-bh-pink text-bh-pink-deep px-4 py-3 rounded-2xl text-xs font-semibold flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-white text-bh-pink-deep flex items-center justify-center shrink-0 shadow-2xs">
+                <i data-lucide="bell-ring" class="w-4 h-4"></i>
+              </span>
+              <span><strong class="font-extrabold">A CEG chegou na GOM${chegadaTexto}!</strong> Solicitar envio ${limiteTexto}.</span>
+            </div>`;
+        }
+
+        let conteudoInternoHTML = "";
+        if (item.tipo === "inter" && item.subItens && item.subItens.length > 0) {
+          conteudoInternoHTML = `<div class="space-y-3">`;
+          item.subItens.forEach((sub, idx) => {
+            conteudoInternoHTML += `
+              <div class="bg-bh-cream/90 border border-purple-100 rounded-2xl p-3.5">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-xs font-extrabold text-bh-ink flex items-center gap-2">
+                    <span class="bg-bh-lilac text-bh-lilac-deep w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-extrabold shrink-0">${idx + 1}</span>
+                    <i data-lucide="tag" class="w-3.5 h-3.5 text-bh-pink-deep shrink-0"></i>
+                    <span>Item: <span class="text-bh-pink-deep">${sub.nomeItem}</span></span>
+                  </span>
+                </div>
+                ${montarParcelasGrid(sub.parcelas)}
+              </div>
+            `;
+          });
+          conteudoInternoHTML += `</div>`;
+        } else {
+          conteudoInternoHTML = montarParcelasGrid(item.parcelas);
+        }
+
+        const cegNomeEscapado = String(item.ceg || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const userEscapado = String(item.user || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const tituloPrincipal = item.tipo === "inter" && item.itemResumo ? item.itemResumo : item.item;
+        const atrasoAnimacao = Math.min(index * 45, 360);
+        const classeAberto = todosExpandidos ? "aberto" : "";
+
+        resultadosDiv.innerHTML += `
+          <article class="ceg-card card-anim ${classeAberto} bg-white/95 backdrop-blur-md rounded-[26px] shadow-soft border border-purple-100/90 relative overflow-hidden" style="animation-delay: ${atrasoAnimacao}ms;">
+            <!-- Filete lateral de status -->
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 ${faixaLateral}"></div>
+
+            <!-- Cabeçalho clicável do card -->
+            <div
+              data-card-toggle
+              role="button"
+              tabindex="0"
+              aria-expanded="${todosExpandidos ? "true" : "false"}"
+              onclick="alternarCard(this)"
+              onkeypress="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); alternarCard(this); }"
+              class="p-4 pl-5 md:p-5 md:pl-6 flex flex-col md:flex-row justify-between md:items-center gap-3 cursor-pointer select-none">
+
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-bh-pink-deep bg-bh-pink-soft border border-bh-pink/70 px-3 py-0.5 rounded-full">
+                    ${item.ceg}
+                  </span>
+                  ${badgeTipo}
+                  ${miniBadgeEnvio}
+                </div>
+                <h3 class="font-display text-base md:text-lg font-bold text-bh-ink mt-2 flex items-center gap-2 leading-snug">
+                  <i data-lucide="tag" class="w-4 h-4 text-bh-lilac-deep shrink-0"></i>
+                  <span class="break-words">Itens: ${tituloPrincipal}</span>
+                </h3>
+              </div>
+
+              <div class="flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-purple-50">
+                <div class="flex items-center gap-2">
+                  ${badgeGeral}
+                  <span class="seta-indicador text-slate-400 bg-bh-cream w-8 h-8 flex items-center justify-center rounded-xl border border-purple-100 shrink-0">
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 inline-flex items-center gap-1.5 font-semibold">
+                  <i data-lucide="package" class="w-3.5 h-3.5 text-bh-blue-deep"></i>
+                  <span>Status: <strong class="text-bh-ink">${item.statusCeg}</strong></span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Área expansível -->
+            <div class="detalhes-wrapper">
+              <div class="detalhes-inner">
+                <div class="px-4 pl-5 pb-5 md:px-5 md:pl-6 md:pb-6 pt-3.5 border-t border-purple-100/80 bg-gradient-to-b from-bh-cream/50 to-white">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-3.5">
+                    <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-purple-100/80">
+                      <i data-lucide="user-round" class="w-3.5 h-3.5 text-bh-lilac-deep"></i>
+                      <span>Joiner: <strong class="text-bh-ink">${item.user}</strong></span>
+                    </span>
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); abrirModalFoto('${cegNomeEscapado}', '${item.tipo}', '${userEscapado}')"
+                      class="inline-flex items-center gap-1.5 bg-bh-pink-soft hover:bg-bh-pink/55 text-bh-pink-deep font-extrabold px-3.5 py-1.5 rounded-xl border border-bh-pink/80 transition-all cursor-pointer active:scale-95 shadow-2xs">
+                      <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                      <span>Ver Foto dos Itens</span>
+                    </button>
+                  </div>
+                  ${bannerEnvioHTML}
+                  ${conteudoInternoHTML}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      atualizarIcones();
+    }
+  </script>
 </body>
 </html>
