@@ -79,7 +79,10 @@
   <!-- ========================================================= -->
   <nav class="anim-nav sticky top-0 z-30 bg-soft-bg/85 backdrop-blur-md border-b border-soft-border/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5 min-w-0 group">
+      <button
+        type="button"
+        onclick="voltarParaInicio()"
+        class="flex items-center gap-2.5 min-w-0 group cursor-pointer text-left">
         <span class="w-9 h-9 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center shrink-0 icon-nudge">
           <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
             <path d="M14 14C10.2 9.4 5 9.4 5 14C5 18.6 10.2 18.6 14 14Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
@@ -94,10 +97,9 @@
             Portal do Minihug
           </span>
         </div>
-      </div>
+      </button>
 
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Botão de Ativar/Desativar Sons -->
         <button
           type="button"
           id="btnToggleSom"
@@ -119,7 +121,7 @@
   <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-10">
 
     <!-- CABEÇALHO CENTRALIZADO (MARCA PROTAGONISTA + BUSCA) -->
-    <header id="heroSection" class="anim-hero-frame mb-7 md:mb-8">
+    <header id="heroSection" class="section-fade anim-hero-frame mb-7 md:mb-8">
       <div class="bg-white rounded-[30px] border border-soft-border shadow-card px-6 py-8 md:px-10 md:py-10 relative overflow-hidden text-center">
         <div class="anim-ribbon absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-soft-pink-pastel via-soft-yellow-pastel to-soft-blue-pastel"></div>
 
@@ -180,10 +182,11 @@
       </div>
     </header>
 
-    <!-- ESTADO INICIAL: 3 CARDS -->
-    <section id="estadoInicial" class="section-fade">
+    <!-- ESTADO INICIAL: 3 CARDS INFORMATIVOS + 3 NOVAS ÁREAS NAVEGÁVEIS -->
+    <section id="estadoInicial" class="section-fade space-y-4">
+      <!-- Linha 1: Cards atuais -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="welcome-card-anim group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover hover:-translate-y-1 transition-all duration-200" style="--delay: 420ms;">
+        <div class="welcome-card-anim group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover hover:-translate-y-1 transition-all duration-200" style="--delay: 400ms;">
           <div class="w-11 h-11 rounded-2xl bg-soft-blue-soft border border-soft-blue-border flex items-center justify-center shrink-0 icon-nudge">
             <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
               <rect x="4.5" y="10.5" width="19" height="12.5" rx="3" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5"/>
@@ -197,7 +200,7 @@
           </div>
         </div>
 
-        <div class="welcome-card-anim group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover hover:-translate-y-1 transition-all duration-200" style="--delay: 510ms;">
+        <div class="welcome-card-anim group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover hover:-translate-y-1 transition-all duration-200" style="--delay: 470ms;">
           <div class="w-11 h-11 rounded-2xl bg-soft-yellow-soft border border-soft-yellow-border flex items-center justify-center shrink-0 icon-nudge">
             <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
               <rect x="3.5" y="7.5" width="21" height="14" rx="3.5" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5"/>
@@ -212,7 +215,7 @@
           </div>
         </div>
 
-        <div class="welcome-card-anim group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover hover:-translate-y-1 transition-all duration-200" style="--delay: 600ms;">
+        <div class="welcome-card-anim group bg-white rounded-3xl border border-soft-border p-5 flex items-start gap-3.5 shadow-card hover:border-soft-border-hover hover:-translate-y-1 transition-all duration-200" style="--delay: 540ms;">
           <div class="w-11 h-11 rounded-2xl bg-soft-lilac-soft border border-soft-lilac-border flex items-center justify-center shrink-0 icon-nudge">
             <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
               <rect x="4" y="7" width="20" height="14" rx="3.5" fill="#E6D8FF" stroke="#7A4E63" stroke-width="1.5"/>
@@ -224,6 +227,216 @@
             <h2 class="font-display text-[15px] font-semibold text-soft-ink">Envios &amp; GOMs</h2>
             <p class="text-xs text-soft-muted mt-1 leading-relaxed">Saiba quando seus itens chegam na GOM e solicite envio em um clique.</p>
           </div>
+        </div>
+      </div>
+
+      <!-- Linha 2: Novas áreas navegáveis (Repasses, Nossa equipe, Feedbacks) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- 1. Repasses -->
+        <button
+          type="button"
+          data-ripple
+          onclick="abrirPaginaInterna('repasses')"
+          style="--delay: 610ms;"
+          class="welcome-card-anim btn-interactive group text-left bg-white hover:bg-soft-pink-soft/35 rounded-3xl border border-soft-border hover:border-soft-pink-border p-5 flex items-start gap-3.5 shadow-card hover:shadow-card-hover cursor-pointer">
+          <div class="w-11 h-11 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center shrink-0 icon-nudge">
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+              <path d="M6.5 11H21.5L22.5 21.5C22.6 22.8 21.6 23.8 20.3 23.8H7.7C6.4 23.8 5.4 22.8 5.5 21.5L6.5 11Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M10.5 11V8.8C10.5 6.9 12 5.4 14 5.4C16 5.4 17.5 6.9 17.5 8.8V11" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M14 16.8C12 14.5 9.2 14.5 9.2 16.8C9.2 19.1 12 19.1 14 16.8Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M14 16.8C16 14.5 18.8 14.5 18.8 16.8C18.8 19.1 16 19.1 14 16.8Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.2" stroke-linejoin="round"/>
+              <circle cx="14" cy="16.8" r="1.4" fill="#F27BA0" stroke="#7A4E63" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-[15px] font-semibold text-soft-ink group-hover:text-soft-pink-deep transition-colors">Repasses</h2>
+              <svg class="w-4 h-4 text-soft-faint group-hover:text-soft-pink-deep transition-all group-hover:translate-x-0.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M5 10H15M15 10L10.5 5.5M15 10L10.5 14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="text-xs text-soft-muted mt-1 leading-relaxed">Lojinha da comunidade para anunciar e reservar itens de repasse.</p>
+          </div>
+        </button>
+
+        <!-- 2. Nossa equipe -->
+        <button
+          type="button"
+          data-ripple
+          onclick="abrirPaginaInterna('equipe')"
+          style="--delay: 680ms;"
+          class="welcome-card-anim btn-interactive group text-left bg-white hover:bg-soft-mint-soft/40 rounded-3xl border border-soft-border hover:border-soft-mint-border p-5 flex items-start gap-3.5 shadow-card hover:shadow-card-hover cursor-pointer">
+          <div class="w-11 h-11 rounded-2xl bg-soft-mint-soft border border-soft-mint-border flex items-center justify-center shrink-0 icon-nudge">
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+              <circle cx="11" cy="10.5" r="3.4" fill="#CAF2E0" stroke="#7A4E63" stroke-width="1.5"/>
+              <path d="M5.5 21.5C5.5 18.2 8 16 11 16C14 16 16.5 18.2 16.5 21.5" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="18.2" cy="11.5" r="2.7" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4"/>
+              <path d="M16.5 16.4C17.1 16.1 17.7 16 18.4 16C20.7 16 22.5 17.8 22.5 20.5" stroke="#7A4E63" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M20.8 7.8C20.8 7.8 18.8 6.5 18.8 5.2C18.8 4.6 19.3 4.2 19.9 4.2C20.3 4.2 20.6 4.4 20.8 4.7C21 4.4 21.3 4.2 21.7 4.2C22.3 4.2 22.8 4.6 22.8 5.2C22.8 6.5 20.8 7.8 20.8 7.8Z" fill="#F27BA0"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-[15px] font-semibold text-soft-ink group-hover:text-soft-mint-deep transition-colors">Nossa equipe</h2>
+              <svg class="w-4 h-4 text-soft-faint group-hover:text-soft-mint-deep transition-all group-hover:translate-x-0.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M5 10H15M15 10L10.5 5.5M15 10L10.5 14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="text-xs text-soft-muted mt-1 leading-relaxed">Conheça as pessoas que cuidam da BigHug e das suas caixinhas.</p>
+          </div>
+        </button>
+
+        <!-- 3. Feedbacks -->
+        <button
+          type="button"
+          data-ripple
+          onclick="abrirPaginaInterna('feedbacks')"
+          style="--delay: 750ms;"
+          class="welcome-card-anim btn-interactive group text-left bg-white hover:bg-soft-yellow-soft/60 rounded-3xl border border-soft-border hover:border-soft-yellow-border p-5 flex items-start gap-3.5 shadow-card hover:shadow-card-hover cursor-pointer">
+          <div class="w-11 h-11 rounded-2xl bg-soft-yellow-soft border border-soft-yellow-border flex items-center justify-center shrink-0 icon-nudge">
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+              <path d="M14 4.5L16.7 11L23.6 11.7L18.4 16.3L19.9 23.1L14 19.5L8.1 23.1L9.6 16.3L4.4 11.7L11.3 11L14 4.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="22.5" cy="6.5" r="1.5" fill="#FFC4CF"/>
+              <circle cx="5.5" cy="7.5" r="1.2" fill="#CFE2F3"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-[15px] font-semibold text-soft-ink group-hover:text-soft-yellow-deep transition-colors">Feedbacks</h2>
+              <svg class="w-4 h-4 text-soft-faint group-hover:text-soft-yellow-deep transition-all group-hover:translate-x-0.5 shrink-0" viewBox="0 0 20 20" fill="none"><path d="M5 10H15M15 10L10.5 5.5M15 10L10.5 14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="text-xs text-soft-muted mt-1 leading-relaxed">Veja as fotos e o carinho que recebemos da nossa comunidade.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PÁGINAS INTERNAS (REPASSES, NOSSA EQUIPE, FEEDBACKS)      -->
+    <!-- ========================================================= -->
+    <section id="paginaInterna" class="section-fade hidden space-y-5">
+      <!-- Barra superior de retorno -->
+      <div class="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          data-ripple
+          onclick="voltarParaInicio()"
+          class="btn-interactive group inline-flex items-center gap-2 bg-white hover:bg-soft-pink-soft text-soft-ink hover:text-soft-pink-deep border border-soft-border hover:border-soft-pink-border font-bold text-xs px-4 py-2.5 rounded-full shadow-card cursor-pointer">
+          <svg class="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1 shrink-0" viewBox="0 0 20 20" fill="none">
+            <path d="M15.5 10H4.5M4.5 10L9 5.5M4.5 10L9 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Voltar ao início</span>
+        </button>
+      </div>
+
+      <!-- VIEW 1: REPASSES -->
+      <div id="view-repasses" class="hidden space-y-5">
+        <div class="ceg-card-enter bg-white rounded-[28px] border border-soft-border shadow-card p-6 md:p-8 relative overflow-hidden" style="--delay: 0ms;">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-soft-pink-pastel via-soft-lilac-pastel to-soft-blue-pastel"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+                <path d="M6.5 11H21.5L22.5 21.5C22.6 22.8 21.6 23.8 20.3 23.8H7.7C6.4 23.8 5.4 22.8 5.5 21.5L6.5 11Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M10.5 11V8.8C10.5 6.9 12 5.4 14 5.4C16 5.4 17.5 6.9 17.5 8.8V11" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="14" cy="17" r="2.2" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.3"/>
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-3 py-0.5 rounded-full mb-1.5">Lojinha da Comunidade</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-semibold text-soft-ink">Repasses</h2>
+              <p class="text-sm text-soft-muted mt-1">Espaço dedicado para anunciar, visualizar e reservar itens de repasse da comunidade BigHug.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ceg-card-enter bg-white rounded-[28px] border border-soft-border shadow-card p-8 md:p-12 text-center" style="--delay: 80ms;">
+          <div class="w-14 h-14 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center mx-auto mb-3.5">
+            <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+              <path d="M14 14C10.2 9.4 5 9.4 5 14C5 18.6 10.2 18.6 14 14Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M14 14C17.8 9.4 23 9.4 23 14C23 18.6 17.8 18.6 14 14Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M12.6 16L10 21.8M15.4 16L18 21.8" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="14" cy="14" r="2.7" fill="#F27BA0" stroke="#7A4E63" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-soft-ink">Área de Repasses em preparação</h3>
+          <p class="text-sm text-soft-muted mt-1.5 max-w-md mx-auto">Em breve você poderá conferir os anúncios disponíveis e anunciar seus itens por aqui.</p>
+        </div>
+      </div>
+
+      <!-- VIEW 2: NOSSA EQUIPE -->
+      <div id="view-equipe" class="hidden space-y-5">
+        <div class="ceg-card-enter bg-white rounded-[28px] border border-soft-border shadow-card p-6 md:p-8 relative overflow-hidden" style="--delay: 0ms;">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-soft-mint-pastel via-soft-blue-pastel to-soft-pink-pastel"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-soft-mint-soft border border-soft-mint-border flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+                <circle cx="11" cy="10.5" r="3.4" fill="#CAF2E0" stroke="#7A4E63" stroke-width="1.5"/>
+                <path d="M5.5 21.5C5.5 18.2 8 16 11 16C14 16 16.5 18.2 16.5 21.5" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="18.2" cy="11.5" r="2.7" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4"/>
+                <path d="M16.5 16.4C17.1 16.1 17.7 16 18.4 16C20.7 16 22.5 17.8 22.5 20.5" stroke="#7A4E63" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold text-soft-mint-deep bg-soft-mint-soft border border-soft-mint-border px-3 py-0.5 rounded-full mb-1.5">Staff BigHug</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-semibold text-soft-ink">Nossa equipe</h2>
+              <p class="text-sm text-soft-muted mt-1">Conheça quem organiza cada CEG, cuida dos envios e mantém a comunidade funcionando.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estrutura visual inicial pronta para preenchimento -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="ceg-card-enter bg-white rounded-3xl border border-soft-border shadow-card p-6 text-center flex flex-col items-center" style="--delay: 80ms;">
+            <div class="w-20 h-20 rounded-full bg-soft-pink-soft border-2 border-soft-pink-border flex items-center justify-center mb-3.5 text-soft-pink-deep">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.6" r="3.6" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/><path d="M5.8 19.2C5.8 16.2 8.6 14 12 14C15.4 14 18.2 16.2 18.2 19.2" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-display text-base font-semibold text-soft-ink">Membro da Staff</h3>
+            <span class="text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-2.5 py-0.5 rounded-full mt-1.5">Função em breve</span>
+            <p class="text-xs text-soft-muted mt-3 leading-relaxed">Espaço reservado para foto, nome e apresentação da equipe.</p>
+          </div>
+
+          <div class="ceg-card-enter bg-white rounded-3xl border border-soft-border shadow-card p-6 text-center flex flex-col items-center" style="--delay: 140ms;">
+            <div class="w-20 h-20 rounded-full bg-soft-blue-soft border-2 border-soft-blue-border flex items-center justify-center mb-3.5 text-soft-blue-deep">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.6" r="3.6" fill="#CFE2F3" stroke="#7A4E63" stroke-width="1.5"/><path d="M5.8 19.2C5.8 16.2 8.6 14 12 14C15.4 14 18.2 16.2 18.2 19.2" fill="#E6D8FF" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-display text-base font-semibold text-soft-ink">Membro da Staff</h3>
+            <span class="text-[11px] font-bold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-2.5 py-0.5 rounded-full mt-1.5">Função em breve</span>
+            <p class="text-xs text-soft-muted mt-3 leading-relaxed">Espaço reservado para foto, nome e apresentação da equipe.</p>
+          </div>
+
+          <div class="ceg-card-enter bg-white rounded-3xl border border-soft-border shadow-card p-6 text-center flex flex-col items-center" style="--delay: 200ms;">
+            <div class="w-20 h-20 rounded-full bg-soft-lilac-soft border-2 border-soft-lilac-border flex items-center justify-center mb-3.5 text-soft-lilac-deep">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.6" r="3.6" fill="#E6D8FF" stroke="#7A4E63" stroke-width="1.5"/><path d="M5.8 19.2C5.8 16.2 8.6 14 12 14C15.4 14 18.2 16.2 18.2 19.2" fill="#CAF2E0" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-display text-base font-semibold text-soft-ink">Membro da Staff</h3>
+            <span class="text-[11px] font-bold text-soft-lilac-deep bg-soft-lilac-soft border border-soft-lilac-border px-2.5 py-0.5 rounded-full mt-1.5">Função em breve</span>
+            <p class="text-xs text-soft-muted mt-3 leading-relaxed">Espaço reservado para foto, nome e apresentação da equipe.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: FEEDBACKS -->
+      <div id="view-feedbacks" class="hidden space-y-5">
+        <div class="ceg-card-enter bg-white rounded-[28px] border border-soft-border shadow-card p-6 md:p-8 relative overflow-hidden" style="--delay: 0ms;">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-soft-yellow-pastel via-soft-pink-pastel to-soft-lilac-pastel"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-soft-yellow-soft border border-soft-yellow-border flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+                <path d="M14 4.5L16.7 11L23.6 11.7L18.4 16.3L19.9 23.1L14 19.5L8.1 23.1L9.6 16.3L4.4 11.7L11.3 11L14 4.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold text-soft-yellow-deep bg-soft-yellow-soft border border-soft-yellow-border px-3 py-0.5 rounded-full mb-1.5">Comunidade BigHug</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-semibold text-soft-ink">Feedbacks</h2>
+              <p class="text-sm text-soft-muted mt-1">Galeria de fotos e avaliações enviadas pelos nossos Minihugs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ceg-card-enter bg-white rounded-[28px] border border-soft-border shadow-card p-8 md:p-12 text-center" style="--delay: 80ms;">
+          <div class="w-14 h-14 rounded-2xl bg-soft-yellow-soft border border-soft-yellow-border flex items-center justify-center mx-auto mb-3.5">
+            <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
+              <path d="M14 4.5L16.7 11L23.6 11.7L18.4 16.3L19.9 23.1L14 19.5L8.1 23.1L9.6 16.3L4.4 11.7L11.3 11L14 4.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-soft-ink">Galeria de Feedbacks em breve</h3>
+          <p class="text-sm text-soft-muted mt-1.5 max-w-md mx-auto">Este espaço está pronto para receber as fotos e avaliações da comunidade com visualização ampliada.</p>
         </div>
       </div>
     </section>
@@ -476,7 +689,7 @@
         <svg class="w-3.5 h-3.5 text-soft-pink-deep icon-nudge shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
         </svg>
-        <span class="font-semibold text-soft-muted">Feito com carinho por</span>
+        <span class="font-semibold text-soft-muted">Criado por</span>
         <strong class="font-extrabold text-soft-pink-deep">@fbcrisimhere</strong>
       </a>
     </div>
