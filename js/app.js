@@ -101,6 +101,7 @@ async function abrirPaginaInterna(pagina) {
     });
   }
 
+  if (pagina === "repasses" && typeof RepassesPublico !== "undefined") RepassesPublico.inicializar();
   if (pagina === "equipe") carregarEquipePublica();
   if (pagina === "feedbacks") carregarFeedbacksPublicos();
 
@@ -1384,6 +1385,7 @@ async function carregarEquipePublica() {
     container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-bold text-soft-pink-deep">Não foi possível carregar a equipe agora.</div>`;
   }
 }
+
 async function carregarFeedbacksPublicos() {
   const container = document.getElementById("listaFeedbacksPublicos");
   if (!container) return;
