@@ -187,7 +187,6 @@ const RepassesPublico = (() => {
       return `
         <button
           type="button"
-          data-ripple
           onclick="RepassesPublico.selecionarCeg(${idxGlobal})"
           class="rep-ceg-card text-left rounded-2xl border p-3 transition-all cursor-pointer flex flex-col justify-between gap-2 ${selecionada
             ? "is-selected bg-soft-pink-soft/80 border-soft-pink ring-2 ring-soft-pink-pastel/70 shadow-card"
