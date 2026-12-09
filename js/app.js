@@ -1367,7 +1367,7 @@ async function carregarEquipePublica() {
 
       const temLink = Boolean(urlPerfil);
       const tagAbertura = temLink
-        ? `<a href="${urlPerfil}" target="_blank" rel="noopener noreferrer" data-ripple onclick="SoundFX.play('click')" aria-label="Abrir perfil de ${m.nome} no X" class="team-card team-card-clickable ceg-card-enter group bg-white rounded-3xl border border-soft-border p-6 text-center flex flex-col items-center cursor-pointer" style="--delay: ${Math.min(idx * 70, 350)}ms;">`
+        ? `<a href="${urlPerfil}" target="_blank" rel="noopener noreferrer" onclick="SoundFX.play('click')" aria-label="Abrir perfil de ${m.nome} no X" class="team-card team-card-clickable ceg-card-enter group bg-white rounded-3xl border border-soft-border p-6 text-center flex flex-col items-center cursor-pointer" style="--delay: ${Math.min(idx * 70, 350)}ms;">`
         : `<div class="team-card ceg-card-enter bg-white rounded-3xl border border-soft-border p-6 text-center flex flex-col items-center" style="--delay: ${Math.min(idx * 70, 350)}ms;">`;
       const tagFechamento = temLink ? `</a>` : `</div>`;
 
