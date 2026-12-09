@@ -652,15 +652,9 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-.team-card-ribbon {
-  opacity: 0.55;
-  transition: opacity 0.28s ease;
-}
-
-.team-sparkle-badge {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background-color 0.25s ease,
-              color 0.25s ease;
+.team-avatar {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -669,25 +663,12 @@ body {
     border-color: #F7D2DF;
     background-color: #FFFBFD;
     box-shadow: 0 12px 24px -8px rgba(96, 56, 77, 0.08),
-                0 22px 42px -14px rgba(242, 123, 160, 0.28);
+                0 22px 42px -14px rgba(242, 123, 160, 0.26);
   }
 
-  .team-card-clickable:hover .team-card-ribbon {
-    opacity: 1;
-  }
-
-  .team-card-clickable:hover .team-avatar-ring {
-    transform: scale(1.05) rotate(-2deg);
-  }
-
-  .team-card-clickable:hover .team-sparkle-badge {
-    transform: scale(1.14) rotate(8deg);
-    background-color: #F27BA0;
-    color: #FFFFFF;
-  }
-
-  .team-card-clickable:hover .team-arrow {
-    transform: translate(2px, -2px);
+  .team-card-clickable:hover .team-avatar {
+    transform: scale(1.05);
+    border-color: #F27BA0;
   }
 }
 
