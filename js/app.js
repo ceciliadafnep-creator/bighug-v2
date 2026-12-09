@@ -1384,3 +1384,30 @@ async function carregarEquipePublica() {
     container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-bold text-soft-pink-deep">Não foi possível carregar a equipe agora.</div>`;
   }
 }
+async function carregarFeedbacksPublicos() {
+  const container = document.getElementById("listaFeedbacksPublicos");
+  if (!container) return;
+  container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-semibold text-soft-muted">Carregando feedbacks...</div>`;
+  try {
+    const res = await fetch(`${API_URL_INTER}?action=feedbacks&t=${Date.now()}`);
+    const lista = await res.json();
+    if (!Array.isArray(lista) || lista.length === 0) {
+      container.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-soft-border p-8 text-center text-xs font-semibold text-soft-muted">Nenhum feedback publicado ainda.</div>`;
+      return;
+    }
+    feedbacksPublicosCache = lista.map(f => ({ url: f.url, nome: f.autor || f.legenda || "Feedback BigHug" }));
+    container.innerHTML = lista.map((fb, idx) => `
+      <div class="foto-card group bg-white p-3.5 rounded-3xl border border-soft-border shadow-card flex flex-col gap-2.5" style="--delay: ${Math.min(idx * 65, 360)}ms;">
+        <button type="button" onclick="abrirLightbox(feedbacksPublicosCache, ${idx}, this.querySelector('img'))" class="relative w-full overflow-hidden rounded-2xl bg-soft-bg cursor-zoom-in block">
+          <img src="${fb.url}" alt="${fb.autor || 'Feedback'}" class="w-full h-64 object-cover rounded-2xl" loading="lazy">
+        </button>
+        ${(fb.autor || fb.legenda) ? `
+          <div class="px-1 text-left">
+            ${fb.autor ? `<p class="text-xs font-bold text-soft-pink-deep">${fb.autor}</p>` : ``}
+            ${fb.legenda ? `<p class="text-xs text-soft-muted mt-0.5 leading-relaxed">${fb.legenda}</p>` : ``}
+          </div>` : ``}
+      </div>`).join("");
+  } catch (e) {
+    container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-bold text-soft-pink-deep">Não foi possível carregar os feedbacks agora.</div>`;
+  }
+}
