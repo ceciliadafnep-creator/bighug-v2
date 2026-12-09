@@ -1,7 +1,7 @@
 /* Módulo Público de Repasses (v1 — Registro de Repasse Combinado)
  * - Grid visual com as CEGs cadastradas (Nacionais + Internacionais)
- * - Validação de campos obrigatórios e WhatsApp
- * - Proteção contra cliques repetidos / envios duplicados
+ * - Verificação obrigatória de pagamento na planilha antes de liberar para análise
+ * - Validação de campos obrigatórios, WhatsApp e proteção contra duplicidade
  */
 const RepassesPublico = (() => {
   let cegsLista = [];
@@ -11,6 +11,8 @@ const RepassesPublico = (() => {
   let cegSelecionada = null; // { nome, tipo }
   let enviando = false;
   let currentRequestId = null;
+
+  const ABAS_OCULTAS_FRONT = ["ctrl c", "ctrl + c", "ctrl+c", "importante !!", "inicio", "início", "menu"];
 
   function gerarRequestId() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") {
@@ -26,6 +28,21 @@ const RepassesPublico = (() => {
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function limparTexto(txt) {
+    return String(txt || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]/g, "");
+  }
+
+  function extrairUsuarioParaBusca(texto) {
+    const raw = String(texto || "").trim();
+    const match = raw.match(/@([^\s,()]+)/);
+    if (match && match[1]) return match[1].trim();
+    return raw;
   }
 
   function formatarWhatsappInput(input) {
@@ -49,8 +66,27 @@ const RepassesPublico = (() => {
     return digitos.length >= 10 && digitos.length <= 13;
   }
 
+  function mostrarAlertaBloqueio(mensagem) {
+    const box = document.getElementById("repAlertaBloqueio");
+    if (!box) return;
+    if (!mensagem) {
+      box.classList.add("hidden");
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = `
+      <div class="flex items-start gap-2.5">
+        <span class="mt-0.5 shrink-0">${SOFT_ICONS.alert}</span>
+        <span>${mensagem}</span>
+      </div>`;
+    box.classList.remove("hidden");
+    acionarShake(box);
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   async function inicializar() {
     if (!currentRequestId) currentRequestId = gerarRequestId();
+    mostrarAlertaBloqueio("");
     if (cegsCarregadas) {
       renderizarGridCegs();
       return;
@@ -62,14 +98,18 @@ const RepassesPublico = (() => {
     }
 
     try {
+      const filtrarValidas = (arr, tipo) => (Array.isArray(arr) ? arr : [])
+        .filter(nome => !ABAS_OCULTAS_FRONT.includes(String(nome || "").trim().toLowerCase()))
+        .map(nome => ({ nome, tipo }));
+
       const reqs = [
         fetch(`${API_URL_NACIONAL}?action=listarCegsPublicas&t=${Date.now()}`)
           .then(r => r.json())
-          .then(d => Array.isArray(d.cegs) ? d.cegs.map(nome => ({ nome, tipo: "nacional" })) : [])
+          .then(d => filtrarValidas(d.cegs, "nacional"))
           .catch(() => []),
         fetch(`${API_URL_INTER}?action=listarCegsPublicas&t=${Date.now()}`)
           .then(r => r.json())
-          .then(d => Array.isArray(d.cegs) ? d.cegs.map(nome => ({ nome, tipo: "inter" })) : [])
+          .then(d => filtrarValidas(d.cegs, "inter"))
           .catch(() => [])
       ];
 
@@ -170,6 +210,7 @@ const RepassesPublico = (() => {
     if (!item) return;
     SoundFX.play("click");
     cegSelecionada = { nome: item.nome, tipo: item.tipo };
+    mostrarAlertaBloqueio("");
     atualizarBadgeCegSelecionada();
     renderizarGridCegs();
   }
@@ -190,15 +231,56 @@ const RepassesPublico = (() => {
       </span>`;
   }
 
+  async function verificarPagamentoNaPlanilha(enviaNome, cegObj) {
+    const termoBusca = extrairUsuarioParaBusca(enviaNome);
+    const urlApi = cegObj.tipo === "inter" ? API_URL_INTER : API_URL_NACIONAL;
+
+    const res = await fetch(`${urlApi}?user=${encodeURIComponent(termoBusca)}&t=${Date.now()}`, {
+      method: "GET",
+      redirect: "follow"
+    });
+    const dados = await res.json();
+    if (!Array.isArray(dados)) {
+      return { liberado: false, motivo: "Não foi possível consultar a planilha agora. Tente novamente em instantes." };
+    }
+
+    const alvoCegLimpo = limparTexto(cegObj.nome);
+    const itensNaCeg = dados.filter(item => limparTexto(item.ceg) === alvoCegLimpo);
+
+    if (itensNaCeg.length === 0) {
+      return {
+        liberado: false,
+        motivo: `Não encontramos <strong>${escaparHtml(termoBusca)}</strong> na CEG <strong>${escaparHtml(cegObj.nome)}</strong>. Digite o seu <strong>@</strong> exatamente como está na planilha.`
+      };
+    }
+
+    const temPendente = itensNaCeg.some(item => {
+      if (item.resumoPago !== "Pago") return true;
+      if (Array.isArray(item.parcelas) && item.parcelas.some(p => !p.pago)) return true;
+      return false;
+    });
+
+    if (temPendente) {
+      return {
+        liberado: false,
+        motivo: `Repasse bloqueado: constam <strong>pagamentos pendentes</strong> para <strong>${escaparHtml(termoBusca)}</strong> na CEG <strong>${escaparHtml(cegObj.nome)}</strong>. Só é possível registrar o repasse após quitar todas as parcelas na planilha.`
+      };
+    }
+
+    return { liberado: true };
+  }
+
   async function enviarFormulario(evt) {
     if (evt) evt.preventDefault();
     if (enviando) return;
+    mostrarAlertaBloqueio("");
 
     const enviaNomeEl = document.getElementById("repEnviaNome");
     const enviaWppEl = document.getElementById("repEnviaWhatsapp");
     const itensEl = document.getElementById("repItens");
     const recebeNomeEl = document.getElementById("repRecebeNome");
     const recebeWppEl = document.getElementById("repRecebeWhatsapp");
+    const obsEl = document.getElementById("repObservacaoUsuario");
     const btn = document.getElementById("btnEnviarRepasse");
 
     const enviaNome = (enviaNomeEl?.value || "").trim();
@@ -206,6 +288,7 @@ const RepassesPublico = (() => {
     const itens = (itensEl?.value || "").trim();
     const recebeNome = (recebeNomeEl?.value || "").trim();
     const recebeWhatsapp = (recebeWppEl?.value || "").trim();
+    const observacaoUsuario = (obsEl?.value || "").trim();
 
     if (!enviaNome) {
       SoundFX.play("error");
@@ -230,7 +313,7 @@ const RepassesPublico = (() => {
     if (!itens) {
       SoundFX.play("error");
       acionarShake(itensEl);
-      mostrarToast("Descreva os itens que serão repassados.", "aviso");
+      mostrarToast("Descreva os itens exatamente como estão na planilha.", "aviso");
       itensEl?.focus();
       return;
     }
@@ -251,12 +334,25 @@ const RepassesPublico = (() => {
 
     enviando = true;
     if (!currentRequestId) currentRequestId = gerarRequestId();
-    if (btn) {
-      btn.disabled = true;
-      btn.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Enviando registro...</span>`;
-    }
 
     try {
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Verificando pagamento...</span>`;
+      }
+
+      const check = await verificarPagamentoNaPlanilha(enviaNome, cegSelecionada);
+      if (!check.liberado) {
+        SoundFX.play("error");
+        mostrarAlertaBloqueio(check.motivo);
+        mostrarToast("Repasse bloqueado: verifique o pagamento na planilha.", "erro");
+        return;
+      }
+
+      if (btn) {
+        btn.innerHTML = `<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" stroke-opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Enviando registro...</span>`;
+      }
+
       const res = await fetch(API_URL_INTER, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -269,7 +365,8 @@ const RepassesPublico = (() => {
           cegNome: cegSelecionada.nome,
           itens,
           recebeNome,
-          recebeWhatsapp
+          recebeWhatsapp,
+          observacaoUsuario
         })
       });
 
@@ -292,7 +389,8 @@ const RepassesPublico = (() => {
         resumoEl.innerHTML = `
           <div><strong class="text-soft-ink">CEG:</strong> ${escaparHtml(cegSelecionada.nome)}</div>
           <div><strong class="text-soft-ink">Itens:</strong> ${escaparHtml(itens)}</div>
-          <div><strong class="text-soft-ink">De:</strong> ${escaparHtml(enviaNome)} <span class="text-soft-pink-deep font-bold">→</span> <strong class="text-soft-ink">Para:</strong> ${escaparHtml(recebeNome)}</div>`;
+          <div><strong class="text-soft-ink">De:</strong> ${escaparHtml(enviaNome)} <span class="text-soft-pink-deep font-bold">→</span> <strong class="text-soft-ink">Para:</strong> ${escaparHtml(recebeNome)}</div>
+          ${observacaoUsuario ? `<div><strong class="text-soft-ink">Observação:</strong> ${escaparHtml(observacaoUsuario)}</div>` : ``}`;
       }
 
       document.getElementById("repFormContainer")?.classList.add("hidden");
@@ -314,7 +412,7 @@ const RepassesPublico = (() => {
 
   function novoRegistro() {
     SoundFX.play("click");
-    ["repEnviaNome", "repEnviaWhatsapp", "repItens", "repRecebeNome", "repRecebeWhatsapp", "repCegBusca"].forEach(id => {
+    ["repEnviaNome", "repEnviaWhatsapp", "repItens", "repRecebeNome", "repRecebeWhatsapp", "repObservacaoUsuario", "repCegBusca"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = "";
     });
@@ -322,6 +420,7 @@ const RepassesPublico = (() => {
     buscaCeg = "";
     filtroTipoCeg = "todos";
     currentRequestId = gerarRequestId();
+    mostrarAlertaBloqueio("");
     atualizarBotoesFiltroCeg();
     atualizarBadgeCegSelecionada();
     renderizarGridCegs();
