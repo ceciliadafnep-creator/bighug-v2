@@ -10,35 +10,55 @@
       theme: {
         extend: {
           colors: {
-            bh: {
-              pink: '#ffc4cf',
-              'pink-soft': '#fff1f4',
-              'pink-deep': '#db5c7d',
-              blue: '#cfe2f3',
-              'blue-soft': '#eff6fc',
-              'blue-deep': '#3b7bb5',
-              yellow: '#fff2cc',
-              'yellow-soft': '#fffbeb',
-              'yellow-deep': '#b7791f',
-              lilac: '#e7d8fd',
-              'lilac-soft': '#f6f0ff',
-              'lilac-deep': '#7c4dcc',
-              mint: '#ccf2e1',
-              'mint-soft': '#effcf6',
-              'mint-deep': '#1d8a62',
-              cream: '#fffdf9',
-              ink: '#312e42'
+            atelier: {
+              bg: '#FAF7F5',
+              surface: '#FFFFFF',
+              subtle: '#F4EEEC',
+              border: '#E9E0DD',
+              'border-strong': '#D9CBC7',
+              ink: '#251F28',
+              muted: '#6D6472',
+              faint: '#9E94A3'
+            },
+            brand: {
+              DEFAULT: '#D46282',
+              hover: '#BE4E6E',
+              soft: '#FDF1F4',
+              border: '#F2CED8',
+              deep: '#9E3755'
+            },
+            mist: {
+              DEFAULT: '#567EB5',
+              soft: '#F0F5FC',
+              border: '#D3E1F4',
+              deep: '#385C8E'
+            },
+            sage: {
+              DEFAULT: '#2B8768',
+              soft: '#EEF8F4',
+              border: '#C8E8DB'
+            },
+            honey: {
+              DEFAULT: '#B3781F',
+              soft: '#FDF6EA',
+              border: '#F2DDB8'
+            },
+            berry: {
+              DEFAULT: '#C74463',
+              soft: '#FEF0F3',
+              border: '#F6C9D4'
             }
           },
           fontFamily: {
-            sans: ['Nunito', 'Quicksand', 'sans-serif'],
-            display: ['Quicksand', 'Nunito', 'sans-serif']
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['Fraunces', 'Georgia', 'serif']
           },
           boxShadow: {
-            'soft': '0 10px 30px -12px rgba(96, 80, 128, 0.12)',
-            'soft-hover': '0 18px 36px -12px rgba(219, 92, 125, 0.20)',
-            'pill': '0 4px 14px -4px rgba(124, 77, 204, 0.18)',
-            'modal': '0 25px 60px -15px rgba(49, 46, 66, 0.28)'
+            'card': '0 1px 2px rgba(37, 31, 40, 0.04), 0 8px 24px -16px rgba(37, 31, 40, 0.14)',
+            'card-hover': '0 4px 10px rgba(37, 31, 40, 0.05), 0 18px 36px -14px rgba(212, 98, 130, 0.18)',
+            'bar': '0 12px 32px -18px rgba(37, 31, 40, 0.16)',
+            'modal': '0 28px 70px -18px rgba(37, 31, 40, 0.32)',
+            'pill': '0 6px 18px -6px rgba(212, 98, 130, 0.42)'
           }
         }
       }
@@ -46,15 +66,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,600;9..144,100,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --bg-cream: #fffdf9;
-      --bh-pink: #ffc4cf;
-      --bh-blue: #cfe2f3;
-      --bh-yellow: #fff2cc;
-      --bh-lilac: #e7d8fd;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     html {
@@ -62,52 +80,55 @@
     }
 
     body {
-      font-family: 'Nunito', 'Quicksand', sans-serif;
-      background-color: var(--bg-cream);
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(255, 196, 207, 0.36) 0%, transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(207, 226, 243, 0.45) 0%, transparent 40%),
-        radial-gradient(circle at 85% 88%, rgba(231, 216, 253, 0.42) 0%, transparent 42%),
-        radial-gradient(circle at 14% 85%, rgba(255, 242, 204, 0.5) 0%, transparent 40%);
-      background-attachment: fixed;
-      color: #312e42;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FAF7F5;
+      color: #251F28;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Padrão pontilhado delicado ao fundo */
-    .bg-dots {
+    /* Fundo editorial sutil e controlado (sem poluição visual) */
+    .atelier-ambient {
       position: fixed;
       inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      opacity: 0.38;
-      background-image: radial-gradient(rgba(167, 139, 250, 0.22) 1px, transparent 1px);
-      background-size: 26px 26px;
-    }
-
-    /* Orbes pastéis flutuantes */
-    .blob {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(72px);
       z-index: -1;
-      opacity: 0.55;
       pointer-events: none;
-      animation: floatBlob 14s infinite alternate ease-in-out;
+      background:
+        radial-gradient(ellipse 65% 45% at 10% -5%, rgba(242, 206, 216, 0.42), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 92% 4%, rgba(211, 225, 244, 0.38), transparent 62%);
     }
 
-    @keyframes floatBlob {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(22px, -18px) scale(1.06); }
-      100% { transform: translate(-14px, 20px) scale(0.96); }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Animações de entrada */
-    @keyframes fadeInUp {
+    /* ==========================================
+       SISTEMA DE MOTION DESIGN
+       ========================================== */
+
+    /* Entrada dos blocos principais */
+    @keyframes revealUp {
       from {
         opacity: 0;
-        transform: translateY(16px) scale(0.985);
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-up {
+      opacity: 0;
+      animation: revealUp 0.52s var(--ease-out-expo) forwards;
+    }
+
+    /* Entrada escalonada (stagger) dos cards da grade */
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.975);
       }
       to {
         opacity: 1;
@@ -115,66 +136,48 @@
       }
     }
 
-    .card-anim {
-      animation: fadeInUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .ceg-card-anim {
       opacity: 0;
+      animation: cardEnter 0.44s var(--ease-out-expo) forwards;
     }
 
-    @keyframes floatGentle {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+    /* Transição de saída da grade ao trocar filtro ou página */
+    .grid-stage {
+      transition: opacity 0.18s var(--ease-smooth), transform 0.22s var(--ease-smooth);
     }
 
-    .float-gentle {
-      animation: floatGentle 4.2s ease-in-out infinite;
+    .grid-stage.is-transitioning {
+      opacity: 0;
+      transform: translateY(8px);
     }
 
-    @keyframes popSuccess {
-      0% { transform: scale(0.85); opacity: 0; }
-      60% { transform: scale(1.04); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .anim-success {
-      animation: popSuccess 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Shimmer para estado de carregamento */
-    @keyframes shimmer {
-      0% { background-position: -400px 0; }
-      100% { background-position: 400px 0; }
-    }
-
-    .skeleton {
-      background: linear-gradient(90deg, #f8f5fb 25%, #fff5f8 50%, #f3f7fc 75%);
-      background-size: 800px 100%;
-      animation: shimmer 1.6s infinite linear;
-    }
-
-    /* Cards das CEGs e expansão fluida */
+    /* Hover e interação tátil dos cards de CEG */
     .ceg-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.28s ease;
+      transition:
+        transform 0.28s var(--ease-out-expo),
+        box-shadow 0.28s var(--ease-out-expo),
+        border-color 0.22s ease;
     }
 
     .ceg-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 34px -14px rgba(124, 77, 204, 0.16);
-      border-color: #f4b6c6;
+      box-shadow: 0 4px 10px rgba(37, 31, 40, 0.05), 0 18px 36px -14px rgba(212, 98, 130, 0.18);
+      border-color: #E5B9C6;
     }
 
     .ceg-card.aberto {
-      border-color: #f4b6c6;
-      box-shadow: 0 18px 38px -14px rgba(219, 92, 125, 0.18);
+      border-color: #DF9EB1;
+      box-shadow: 0 4px 12px rgba(37, 31, 40, 0.05), 0 20px 40px -16px rgba(212, 98, 130, 0.22);
     }
 
+    /* Expansão fluida do card sem quebrar a grade */
     .detalhes-wrapper {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.28s ease;
+      transition:
+        grid-template-rows 0.38s var(--ease-out-expo),
+        opacity 0.26s ease;
     }
 
     .ceg-card.aberto .detalhes-wrapper {
@@ -186,36 +189,90 @@
       overflow: hidden;
     }
 
+    /* Revelação coordenada do conteúdo interno ao expandir */
+    .detalhes-stagger {
+      transform: translateY(-6px);
+      opacity: 0;
+      transition:
+        transform 0.34s var(--ease-out-expo) 0.06s,
+        opacity 0.28s ease 0.06s;
+    }
+
+    .ceg-card.aberto .detalhes-stagger {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Rotação do ícone de expansão */
     .seta-indicador {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.2s ease,
-                  color 0.2s ease;
+      transition:
+        transform 0.34s var(--ease-spring),
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
     }
 
     .ceg-card.aberto .seta-indicador {
       transform: rotate(180deg);
-      background-color: #fff1f4;
-      color: #db5c7d;
-      border-color: #ffc4cf;
+      background-color: #FDF1F4;
+      color: #D46282;
+      border-color: #F2CED8;
     }
 
-    /* Foto card */
-    .foto-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.28s ease,
-                  border-color 0.28s ease;
+    /* Pill deslizante dos filtros */
+    #filterIndicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 12px;
+      background-color: #251F28;
+      box-shadow: 0 4px 12px -4px rgba(37, 31, 40, 0.35);
+      transition:
+        transform 0.34s var(--ease-out-expo),
+        width 0.34s var(--ease-out-expo),
+        background-color 0.26s ease;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .foto-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 28px -12px rgba(219, 92, 125, 0.22);
-      border-color: #ffc4cf;
+    .filtro-btn {
+      position: relative;
+      z-index: 1;
+      transition: color 0.22s ease, transform 0.16s var(--ease-spring);
     }
 
-    /* Transição suave de modais (entrada e saída) */
+    .filtro-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Micro-pop para valor total de pagamento */
+    @keyframes valuePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.09); color: #D46282; }
+      100% { transform: scale(1); }
+    }
+
+    .value-pop {
+      animation: valuePop 0.32s var(--ease-spring);
+    }
+
+    /* Skeleton shimmer */
+    @keyframes shimmer {
+      0% { background-position: -450px 0; }
+      100% { background-position: 450px 0; }
+    }
+
+    .skeleton-line {
+      background: linear-gradient(90deg, #F3ECEA 25%, #FAF5F4 50%, #F3ECEA 75%);
+      background-size: 900px 100%;
+      animation: shimmer 1.5s infinite linear;
+    }
+
+    /* Modais: abertura/fechamento coordenado */
     .modal-backdrop {
       opacity: 0;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.24s var(--ease-smooth);
     }
 
     .modal-backdrop.modal-visible {
@@ -224,9 +281,10 @@
 
     .modal-panel {
       opacity: 0;
-      transform: translateY(14px) scale(0.96);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.24s ease;
+      transform: translateY(18px) scale(0.96);
+      transition:
+        transform 0.32s var(--ease-out-expo),
+        opacity 0.24s var(--ease-smooth);
     }
 
     .modal-backdrop.modal-visible .modal-panel {
@@ -234,17 +292,30 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Toast flutuante */
-    .toast-item {
-      animation: toastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* Animação SVG de sucesso no comprovante */
+    @keyframes drawCheck {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
     }
 
-    .toast-item.toast-out {
-      animation: toastOut 0.25s ease forwards;
+    .check-path {
+      stroke-dasharray: 36;
+      stroke-dashoffset: 36;
+      animation: drawCheck 0.45s var(--ease-out-expo) 0.1s forwards;
     }
 
+    @keyframes successPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .success-pop {
+      animation: successPop 0.36s var(--ease-spring) forwards;
+    }
+
+    /* Toasts */
     @keyframes toastIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      from { opacity: 0; transform: translateY(14px) scale(0.94); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -253,29 +324,41 @@
       to { opacity: 0; transform: translateY(8px) scale(0.95); }
     }
 
-    /* Barra de rolagem delicada */
+    .toast-item {
+      animation: toastIn 0.32s var(--ease-out-expo) forwards;
+    }
+
+    .toast-item.toast-out {
+      animation: toastOut 0.22s ease forwards;
+    }
+
+    /* Foto card */
+    .foto-card {
+      transition: transform 0.26s var(--ease-out-expo), box-shadow 0.26s ease, border-color 0.2s ease;
+    }
+    .foto-card:hover {
+      transform: translateY(-2px);
+      border-color: #E5B9C6;
+      box-shadow: 0 14px 28px -14px rgba(37, 31, 40, 0.16);
+    }
+
+    /* Scrollbar refinada */
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     .custom-scroll::-webkit-scrollbar-track {
-      background: rgba(241, 236, 248, 0.6);
+      background: #F4EEEC;
       border-radius: 999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(219, 92, 125, 0.3);
+      background: #D9C4CB;
       border-radius: 999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(219, 92, 125, 0.5);
+      background: #D46282;
     }
 
-    /* Números alinhados */
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Ocultar scrollbar nos filtros no mobile mantendo scroll suave */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -284,7 +367,7 @@
       scrollbar-width: none;
     }
 
-    /* Preferência por movimento reduzido */
+    /* Acessibilidade: prefers-reduced-motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -292,407 +375,480 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .card-anim, .modal-panel, .modal-backdrop {
+      .reveal-up, .ceg-card-anim, .modal-backdrop, .modal-panel, .detalhes-stagger {
         opacity: 1 !important;
         transform: none !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen text-bh-ink px-4 py-6 md:px-8 md:py-10 relative selection:bg-bh-pink/60 selection:text-bh-ink">
+<body class="min-h-screen relative selection:bg-brand-soft selection:text-brand-deep">
 
-  <!-- Camadas decorativas de fundo -->
-  <div class="bg-dots"></div>
-  <div class="blob w-80 h-80 bg-bh-pink top-[-60px] left-[-60px]"></div>
-  <div class="blob w-96 h-96 bg-bh-blue top-[10%] right-[-90px]" style="animation-delay: -4s;"></div>
-  <div class="blob w-80 h-80 bg-bh-lilac bottom-[-60px] left-[12%]" style="animation-delay: -7s;"></div>
-  <div class="blob w-72 h-72 bg-bh-yellow bottom-[8%] right-[8%]" style="animation-delay: -2s;"></div>
+  <div class="atelier-ambient"></div>
 
-  <!-- Container de Toasts (feedback de cópia e avisos) -->
+  <!-- Container de Toasts -->
   <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-6 z-[70] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
-  <div class="max-w-3xl mx-auto">
-
-    <!-- CABEÇALHO -->
-    <header class="text-center mb-7 md:mb-9 relative">
-      <!-- Linha superior com crédito e tag do portal -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
-        <span class="inline-flex items-center gap-1.5 bg-bh-blue-soft/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-bh-blue text-[11px] font-bold text-bh-blue-deep shadow-xs">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          Portal do Joiner
+  <!-- ========================================================= -->
+  <!-- BARRA SUPERIOR DA MARCA                                   -->
+  <!-- ========================================================= -->
+  <nav class="sticky top-0 z-30 bg-atelier-bg/85 backdrop-blur-md border-b border-atelier-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center shadow-pill shrink-0">
+          <i data-lucide="ribbon" class="w-4 h-4"></i>
         </span>
-        <a href="https://x.com/fbcrisimhere" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-bh-pink text-[11px] font-bold text-bh-pink-deep shadow-xs hover:bg-bh-pink-soft hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer">
-          <i data-lucide="ribbon" class="w-3.5 h-3.5"></i>
-          Feito por @fbcrisimhere
-        </a>
+        <div class="flex items-baseline gap-2 truncate">
+          <span class="font-display font-bold text-base text-atelier-ink tracking-tight truncate">BigHug CEGs</span>
+          <span class="hidden sm:inline-block text-[11px] font-semibold text-atelier-faint border-l border-atelier-border pl-2">Portal do Joiner</span>
+        </div>
       </div>
 
-      <!-- Título principal com destaque delicado -->
-      <div class="relative inline-block">
-        <span class="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-bh-yellow/90 border border-amber-200/70 text-amber-500 shadow-xs absolute -top-3 -left-10 -rotate-12 float-gentle">
-          <i data-lucide="star" class="w-4 h-4 fill-amber-300/60"></i>
-        </span>
-        <span class="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-2xl bg-bh-lilac/80 border border-purple-200/80 text-bh-lilac-deep shadow-xs absolute -bottom-1 -right-10 rotate-12 float-gentle" style="animation-delay: -1.8s;">
-          <i data-lucide="heart" class="w-4 h-4 fill-purple-300/60"></i>
-        </span>
+      <a
+        href="https://x.com/fbcrisimhere"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-atelier-muted hover:text-brand bg-atelier-surface hover:bg-brand-soft px-3 py-1.5 rounded-full border border-atelier-border hover:border-brand-border transition-all active:scale-95 shrink-0">
+        <i data-lucide="sparkles" class="w-3 h-3 text-brand"></i>
+        <span>@fbcrisimhere</span>
+      </a>
+    </div>
+  </nav>
 
-        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-bh-pink-deep via-purple-500 to-bh-blue-deep drop-shadow-2xs py-1 select-none">
-          ⠀︵⠀𝓑ighug cegs ⠀◌Ⳋ𝅄
-        </h1>
-      </div>
+  <!-- ========================================================= -->
+  <!-- CONTEÚDO PRINCIPAL (MAX-W-6XL PARA COMPOSIÇÃO HORIZONTAL) -->
+  <!-- ========================================================= -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-10">
 
-      <p class="text-slate-500 text-sm md:text-[15px] max-w-lg mx-auto mt-2.5 leading-relaxed">
-        Digite seu <strong class="text-bh-pink-deep font-extrabold">@</strong> para acompanhar seus itens, prazos, pagamentos e envios. Clique em cada CEG para abrir todos os detalhes.
-      </p>
+    <!-- CABEÇALHO EDITORIAL + CONSULTA EM COMPOSIÇÃO SPLIT -->
+    <header class="reveal-up mb-7 md:mb-8">
+      <div class="bg-atelier-surface rounded-[28px] border border-atelier-border shadow-card p-6 md:p-8 lg:p-9 relative overflow-hidden">
+        <!-- Detalhe arquitetônico sutil no canto -->
+        <div class="hidden lg:block absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brand-soft/70 pointer-events-none"></div>
+        <div class="hidden lg:block absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-mist-soft/80 pointer-events-none"></div>
 
-      <!-- Barra de cores assinatura BigHug -->
-      <div class="flex items-center justify-center gap-1.5 mt-4">
-        <span class="w-7 h-1.5 rounded-full bg-bh-pink"></span>
-        <span class="w-7 h-1.5 rounded-full bg-bh-yellow"></span>
-        <span class="w-7 h-1.5 rounded-full bg-bh-blue"></span>
-        <span class="w-7 h-1.5 rounded-full bg-bh-lilac"></span>
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <!-- Coluna Esquerda: Identidade da Marca -->
+          <div class="lg:col-span-6 space-y-2.5">
+            <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-brand bg-brand-soft px-3 py-1 rounded-full border border-brand-border/80">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+              <span>Consulta de Claims</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-atelier-ink tracking-tight leading-[1.12]">
+              ⠀︵⠀𝓑ighug cegs ⠀◌Ⳋ𝅄
+            </h1>
+
+            <p class="text-sm text-atelier-muted leading-relaxed max-w-md">
+              Acompanhe seus itens nacionais e internacionais, confira prazos, realize pagamentos e solicite envios em um único painel organizado.
+            </p>
+          </div>
+
+          <!-- Coluna Direita: Módulo de Pesquisa -->
+          <div class="lg:col-span-6">
+            <div class="bg-atelier-bg p-2 rounded-[22px] border border-atelier-border transition-all duration-200 focus-within:bg-atelier-surface focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/10">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <div class="relative flex-1 flex items-center group">
+                  <span class="absolute left-3.5 text-atelier-faint group-focus-within:text-brand transition-colors pointer-events-none flex items-center">
+                    <i data-lucide="at-sign" class="w-4 h-4"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Digite seu @ (ex: @seu_user)"
+                    autocomplete="off"
+                    class="w-full pl-10 pr-4 py-3 rounded-2xl bg-transparent text-atelier-ink font-semibold text-sm placeholder:font-normal placeholder:text-atelier-faint focus:outline-none"
+                    onkeypress="if(event.key === 'Enter') buscarItens()"
+                  >
+                </div>
+                <button
+                  id="btnBuscar"
+                  type="button"
+                  onclick="buscarItens()"
+                  class="inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-hover active:scale-[0.97] text-white font-bold text-sm px-6 py-3 rounded-2xl transition-all duration-200 shadow-pill cursor-pointer shrink-0 disabled:opacity-70 disabled:cursor-wait">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                  <span>Consultar</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-[11px] text-atelier-faint mt-2.5 px-1 flex items-center gap-1.5">
+              <i data-lucide="info" class="w-3.5 h-3.5 text-mist shrink-0"></i>
+              <span>Use o mesmo <strong class="text-atelier-muted font-semibold">@</strong> cadastrado nas planilhas da BigHug.</span>
+            </p>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- CAMPO DE CONSULTA -->
-    <section class="mb-7">
-      <div class="bg-white/90 backdrop-blur-xl p-2.5 md:p-3 rounded-[28px] shadow-soft border border-white ring-1 ring-purple-100/80 transition-all duration-300 focus-within:ring-2 focus-within:ring-bh-pink focus-within:shadow-soft-hover">
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <div class="relative w-full flex items-center group">
-            <span class="absolute left-4 text-purple-400 group-focus-within:text-bh-pink-deep transition-colors pointer-events-none flex items-center">
-              <i data-lucide="at-sign" class="w-5 h-5"></i>
-            </span>
-            <input
-              type="text"
-              id="userInput"
-              placeholder="Digite seu @ (ex: @seu_user)"
-              autocomplete="off"
-              class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-bh-cream border border-purple-100/90 focus:bg-white focus:border-bh-pink focus:outline-none text-bh-ink font-bold text-sm md:text-[15px] placeholder:font-medium placeholder:text-slate-400 transition-all"
-              onkeypress="if(event.key === 'Enter') buscarItens()"
-            >
-          </div>
-          <button
-            id="btnBuscar"
-            onclick="buscarItens()"
-            class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-400 via-pink-400 to-purple-400 hover:from-rose-500 hover:via-pink-500 hover:to-purple-500 active:scale-[0.97] text-white font-extrabold text-sm px-7 py-3.5 rounded-2xl transition-all duration-200 shadow-pill hover:shadow-soft-hover cursor-pointer shrink-0 disabled:opacity-70 disabled:cursor-wait">
-            <i data-lucide="search" class="w-4 h-4"></i>
-            <span>Consultar</span>
-          </button>
+    <!-- ESTADO INICIAL (BOAS-VINDAS COMPACTO ANTES DA BUSCA) -->
+    <section id="estadoInicial" class="reveal-up grid grid-cols-1 md:grid-cols-3 gap-4" style="animation-delay: 90ms;">
+      <div class="bg-atelier-surface rounded-2xl border border-atelier-border p-5 flex items-start gap-3.5 shadow-card">
+        <div class="w-10 h-10 rounded-xl bg-mist-soft text-mist border border-mist-border/80 flex items-center justify-center shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold text-atelier-ink">Visão organizada</h2>
+          <p class="text-xs text-atelier-muted mt-1 leading-relaxed">Todas as suas CEGs exibidas em grade limpa, separadas por categoria e status.</p>
         </div>
       </div>
 
-      <!-- Dica inicial antes da primeira busca -->
-      <div id="estadoInicial" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 card-anim">
-        <div class="bg-white/75 backdrop-blur-sm border border-bh-blue/70 rounded-2xl p-4 flex items-start gap-3 shadow-2xs">
-          <div class="w-9 h-9 rounded-xl bg-bh-blue-soft text-bh-blue-deep flex items-center justify-center shrink-0">
-            <i data-lucide="package-search" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <p class="text-xs font-extrabold text-bh-ink">Acompanhe tudo</p>
-            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Veja suas CEGs nacionais e internacionais em um só lugar.</p>
-          </div>
+      <div class="bg-atelier-surface rounded-2xl border border-atelier-border p-5 flex items-start gap-3.5 shadow-card">
+        <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand border border-brand-border/80 flex items-center justify-center shrink-0">
+          <i data-lucide="receipt" class="w-4 h-4"></i>
         </div>
-        <div class="bg-white/75 backdrop-blur-sm border border-bh-yellow rounded-2xl p-4 flex items-start gap-3 shadow-2xs">
-          <div class="w-9 h-9 rounded-xl bg-bh-yellow-soft text-bh-yellow-deep flex items-center justify-center shrink-0">
-            <i data-lucide="wallet" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <p class="text-xs font-extrabold text-bh-ink">Pague com facilidade</p>
-            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Selecione parcelas pendentes e anexe o comprovante direto aqui.</p>
-          </div>
+        <div>
+          <h2 class="text-sm font-bold text-atelier-ink">Pagamentos reunidos</h2>
+          <p class="text-xs text-atelier-muted mt-1 leading-relaxed">Marque várias parcelas de uma vez, some o total automático e anexe o comprovante.</p>
         </div>
-        <div class="bg-white/75 backdrop-blur-sm border border-bh-pink/70 rounded-2xl p-4 flex items-start gap-3 shadow-2xs">
-          <div class="w-9 h-9 rounded-xl bg-bh-pink-soft text-bh-pink-deep flex items-center justify-center shrink-0">
-            <i data-lucide="send" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <p class="text-xs font-extrabold text-bh-ink">Envios organizados</p>
-            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Saiba quando seus itens chegam na GOM e solicite envio rápido.</p>
-          </div>
+      </div>
+
+      <div class="bg-atelier-surface rounded-2xl border border-atelier-border p-5 flex items-start gap-3.5 shadow-card">
+        <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage border border-sage-border/80 flex items-center justify-center shrink-0">
+          <i data-lucide="package-check" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold text-atelier-ink">Envios descomplicados</h2>
+          <p class="text-xs text-atelier-muted mt-1 leading-relaxed">Veja rapidamente o que chegou na GOM e acesse o formulário certo em um clique.</p>
         </div>
       </div>
     </section>
 
-    <!-- ESTADO DE CARREGAMENTO -->
-    <div id="loading" class="hidden py-6 space-y-4 card-anim">
-      <div class="bg-white/85 backdrop-blur-md rounded-3xl p-6 border border-bh-lilac/70 shadow-soft text-center">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-bh-pink-soft via-bh-lilac-soft to-bh-blue-soft border border-white shadow-sm mb-3 relative">
-          <i data-lucide="loader-2" class="w-7 h-7 text-bh-pink-deep animate-spin"></i>
-        </div>
-        <p class="text-sm font-extrabold text-bh-ink">Buscando seus itens nas planilhas...</p>
-        <p class="text-xs text-slate-400 mt-1">Organizando suas CEGs nacionais e internacionais</p>
-      </div>
-      <!-- Preview skeleton -->
-      <div class="space-y-3 opacity-80">
-        <div class="bg-white/80 rounded-3xl p-5 border border-white shadow-xs space-y-3">
-          <div class="flex items-center justify-between gap-3">
-            <div class="h-5 w-40 rounded-full skeleton"></div>
-            <div class="h-5 w-24 rounded-full skeleton"></div>
+    <!-- ESTADO DE CARREGAMENTO (SKELETON EM GRADE 3 COLUNAS) -->
+    <section id="loading" class="hidden space-y-5">
+      <div class="flex items-center justify-between bg-atelier-surface border border-atelier-border rounded-2xl px-5 py-3.5 shadow-card">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+          </span>
+          <div>
+            <p class="text-xs font-bold text-atelier-ink">Consultando planilhas da BigHug...</p>
+            <p class="text-[11px] text-atelier-faint">Sincronizando pedidos nacionais e internacionais</p>
           </div>
-          <div class="h-5 w-2/3 rounded-xl skeleton"></div>
         </div>
-        <div class="bg-white/70 rounded-3xl p-5 border border-white shadow-xs space-y-3">
-          <div class="flex items-center justify-between gap-3">
-            <div class="h-5 w-32 rounded-full skeleton"></div>
-            <div class="h-5 w-20 rounded-full skeleton"></div>
-          </div>
-          <div class="h-5 w-1/2 rounded-xl skeleton"></div>
+        <div class="hidden sm:flex gap-2">
+          <div class="w-20 h-7 rounded-lg skeleton-line"></div>
+          <div class="w-20 h-7 rounded-lg skeleton-line"></div>
         </div>
       </div>
-    </div>
 
-    <!-- PAINEL DE RESUMO E FILTROS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-atelier-surface rounded-2xl border border-atelier-border p-5 space-y-3.5">
+          <div class="flex justify-between"><div class="h-5 w-20 rounded-full skeleton-line"></div><div class="h-5 w-24 rounded-full skeleton-line"></div></div>
+          <div class="h-5 w-4/5 rounded-lg skeleton-line"></div>
+          <div class="h-4 w-1/2 rounded-lg skeleton-line"></div>
+          <div class="pt-3 border-t border-atelier-subtle flex justify-between"><div class="h-4 w-28 rounded skeleton-line"></div><div class="h-7 w-20 rounded-lg skeleton-line"></div></div>
+        </div>
+        <div class="bg-atelier-surface rounded-2xl border border-atelier-border p-5 space-y-3.5">
+          <div class="flex justify-between"><div class="h-5 w-20 rounded-full skeleton-line"></div><div class="h-5 w-24 rounded-full skeleton-line"></div></div>
+          <div class="h-5 w-3/4 rounded-lg skeleton-line"></div>
+          <div class="h-4 w-2/5 rounded-lg skeleton-line"></div>
+          <div class="pt-3 border-t border-atelier-subtle flex justify-between"><div class="h-4 w-28 rounded skeleton-line"></div><div class="h-7 w-20 rounded-lg skeleton-line"></div></div>
+        </div>
+        <div class="hidden lg:block bg-atelier-surface rounded-2xl border border-atelier-border p-5 space-y-3.5">
+          <div class="flex justify-between"><div class="h-5 w-20 rounded-full skeleton-line"></div><div class="h-5 w-24 rounded-full skeleton-line"></div></div>
+          <div class="h-5 w-2/3 rounded-lg skeleton-line"></div>
+          <div class="h-4 w-1/2 rounded-lg skeleton-line"></div>
+          <div class="pt-3 border-t border-atelier-subtle flex justify-between"><div class="h-4 w-28 rounded skeleton-line"></div><div class="h-7 w-20 rounded-lg skeleton-line"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAINEL DE RESUMO + NAVEGAÇÃO DE FILTROS                   -->
+    <!-- ========================================================= -->
     <section id="painelResumo" class="hidden mb-6 space-y-4">
 
-      <!-- Cards de Resumo -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <!-- Indicadores de Resumo (Faixa horizontal compacta e equilibrada) -->
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5">
         <!-- Total de CEGs -->
-        <div class="bg-white/90 backdrop-blur-md p-4 rounded-3xl border border-bh-blue/80 shadow-soft hover:-translate-y-1 transition-all duration-200 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-bh-blue-deep/80">Total de CEGs</span>
-            <span class="w-8 h-8 rounded-xl bg-bh-blue-soft text-bh-blue-deep flex items-center justify-center">
-              <i data-lucide="layers" class="w-4 h-4"></i>
-            </span>
+        <div class="bg-atelier-surface rounded-2xl border border-atelier-border p-4 sm:p-5 shadow-card flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-atelier-faint">Total de CEGs</p>
+            <p id="statTotalCegs" class="font-display text-2xl sm:text-3xl font-bold text-atelier-ink tabular-nums mt-0.5 leading-none">0</p>
+            <p class="text-[11px] text-atelier-muted mt-1.5">Pedidos localizados</p>
           </div>
-          <p id="statTotalCegs" class="font-display text-2xl md:text-3xl font-bold text-bh-ink tabular-nums">0</p>
-          <p class="text-[11px] text-slate-400 font-semibold mt-0.5">Claims registrados</p>
+          <div class="w-11 h-11 rounded-2xl bg-mist-soft text-mist border border-mist-border/80 flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
         </div>
 
         <!-- Quitadas -->
-        <div class="bg-white/90 backdrop-blur-md p-4 rounded-3xl border border-bh-mint shadow-soft hover:-translate-y-1 transition-all duration-200 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-bh-mint-deep/85">Quitadas</span>
-            <span class="w-8 h-8 rounded-xl bg-bh-mint-soft text-bh-mint-deep flex items-center justify-center">
-              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-            </span>
+        <div class="bg-atelier-surface rounded-2xl border border-atelier-border p-4 sm:p-5 shadow-card flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-atelier-faint">Quitadas</p>
+            <p id="statQuitadas" class="font-display text-2xl sm:text-3xl font-bold text-sage tabular-nums mt-0.5 leading-none">0</p>
+            <p class="text-[11px] text-atelier-muted mt-1.5">100% regularizadas</p>
           </div>
-          <p id="statQuitadas" class="font-display text-2xl md:text-3xl font-bold text-bh-mint-deep tabular-nums">0</p>
-          <p class="text-[11px] text-slate-400 font-semibold mt-0.5">100% pagas</p>
+          <div class="w-11 h-11 rounded-2xl bg-sage-soft text-sage border border-sage-border/80 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </div>
         </div>
 
-        <!-- A Pagar (Clicável) -->
+        <!-- A Pagar (Card interativo de ação principal) -->
         <button
           type="button"
           onclick="abrirModalPagamento()"
           title="Clique para abrir informações de pagamento"
-          class="col-span-2 sm:col-span-1 text-left bg-gradient-to-br from-white via-bh-yellow-soft/60 to-bh-pink-soft/50 backdrop-blur-md p-4 rounded-3xl border border-amber-200/90 hover:border-bh-pink shadow-soft hover:shadow-soft-hover hover:-translate-y-1 active:scale-[0.98] transition-all duration-200 cursor-pointer group relative overflow-hidden">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-bh-yellow-deep">A Pagar</span>
-            <span class="w-8 h-8 rounded-xl bg-bh-yellow text-bh-yellow-deep flex items-center justify-center group-hover:scale-110 transition-transform">
-              <i data-lucide="credit-card" class="w-4 h-4"></i>
+          class="col-span-2 lg:col-span-1 text-left bg-atelier-surface hover:bg-brand-soft/45 rounded-2xl border border-brand-border hover:border-brand p-4 sm:p-5 shadow-card hover:shadow-card-hover transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.985] cursor-pointer flex items-center justify-between gap-3 group">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand">Saldo a Pagar</p>
+            <p id="statPendentes" class="font-display text-2xl sm:text-3xl font-bold text-atelier-ink tabular-nums mt-0.5 leading-none">R$ 0,00</p>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-brand mt-1.5">
+              <span>Abrir pagamento &amp; comprovante</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
             </span>
           </div>
-          <p id="statPendentes" class="font-display text-2xl md:text-[26px] font-bold text-amber-600 tabular-nums leading-tight">R$ 0,00</p>
-          <p class="text-[11px] text-bh-pink-deep font-bold mt-1 inline-flex items-center gap-1">
-            <span>Clique para pagar</span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-          </p>
+          <div class="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 shadow-pill group-hover:scale-105 transition-transform duration-200">
+            <i data-lucide="credit-card" class="w-5 h-5"></i>
+          </div>
         </button>
       </div>
 
-      <!-- Barra de Filtros Moderna -->
-      <div class="bg-white/85 backdrop-blur-md p-2.5 rounded-3xl border border-purple-100/90 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0 -mx-0.5 px-0.5">
-          <button onclick="filtrarResultados('todos')" id="btn-todos" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 bg-bh-ink text-white shadow-sm">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-            <span>Todas</span>
-          </button>
-          <button onclick="filtrarResultados('nacionais')" id="btn-nacionais" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-blue-soft hover:text-bh-blue-deep">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-            <span>Nacionais</span>
-          </button>
-          <button onclick="filtrarResultados('inters')" id="btn-inters" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-lilac-soft hover:text-bh-lilac-deep">
-            <i data-lucide="globe-2" class="w-3.5 h-3.5"></i>
-            <span>Internacionais</span>
-          </button>
-          <button onclick="filtrarResultados('pendentes')" id="btn-pendentes" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-yellow-soft hover:text-bh-yellow-deep">
-            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-            <span>A Pagar</span>
-          </button>
-          <button onclick="filtrarResultados('nagom')" id="btn-nagom" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-pink-soft hover:text-bh-pink-deep">
-            <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
-            <span>Na GOM</span>
-          </button>
-          <button onclick="filtrarResultados('recebidos')" id="btn-recebidos" class="filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95 text-slate-600 hover:bg-bh-mint-soft hover:text-bh-mint-deep">
-            <i data-lucide="truck" class="w-3.5 h-3.5"></i>
-            <span>Enviados</span>
-          </button>
+      <!-- Barra de Navegação e Filtros (Sem cortes, com pill deslizante) -->
+      <div class="bg-atelier-surface rounded-2xl border border-atelier-border shadow-bar p-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <!-- Trilha de abas rolável no mobile, espaçosa no desktop -->
+        <div class="overflow-x-auto no-scrollbar -mx-0.5 px-0.5">
+          <div id="filterTrack" class="relative inline-flex items-center gap-1 p-1 bg-atelier-bg rounded-xl border border-atelier-border/70 min-w-max">
+            <div id="filterIndicator" aria-hidden="true"></div>
+
+            <button type="button" onclick="filtrarResultados('todos')" id="btn-todos" class="filtro-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer text-white">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+              <span>Todas</span>
+              <span id="count-todos" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/15 tabular-nums">0</span>
+            </button>
+
+            <button type="button" onclick="filtrarResultados('nacionais')" id="btn-nacionais" class="filtro-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer text-atelier-muted hover:text-atelier-ink">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              <span>Nacionais</span>
+              <span id="count-nacionais" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-atelier-subtle text-atelier-muted tabular-nums">0</span>
+            </button>
+
+            <button type="button" onclick="filtrarResultados('inters')" id="btn-inters" class="filtro-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer text-atelier-muted hover:text-atelier-ink">
+              <i data-lucide="globe-2" class="w-3.5 h-3.5"></i>
+              <span>Internacionais</span>
+              <span id="count-inters" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-atelier-subtle text-atelier-muted tabular-nums">0</span>
+            </button>
+
+            <button type="button" onclick="filtrarResultados('pendentes')" id="btn-pendentes" class="filtro-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer text-atelier-muted hover:text-atelier-ink">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              <span>A Pagar</span>
+              <span id="count-pendentes" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-atelier-subtle text-atelier-muted tabular-nums">0</span>
+            </button>
+
+            <button type="button" onclick="filtrarResultados('nagom')" id="btn-nagom" class="filtro-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer text-atelier-muted hover:text-atelier-ink">
+              <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
+              <span>Na GOM</span>
+              <span id="count-nagom" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-atelier-subtle text-atelier-muted tabular-nums">0</span>
+            </button>
+
+            <button type="button" onclick="filtrarResultados('recebidos')" id="btn-recebidos" class="filtro-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer text-atelier-muted hover:text-atelier-ink">
+              <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+              <span>Enviados</span>
+              <span id="count-recebidos" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-atelier-subtle text-atelier-muted tabular-nums">0</span>
+            </button>
+          </div>
         </div>
 
-        <button
-          onclick="alternarTodosCards()"
-          id="btnExpandirTodos"
-          class="inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-bh-lilac-deep bg-bh-lilac-soft/80 hover:bg-bh-lilac/70 px-3.5 py-2 rounded-2xl transition-all cursor-pointer shrink-0 active:scale-95">
-          <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i>
-          <span>Expandir todos</span>
-        </button>
+        <!-- Ação secundária à direita (nunca sobrepõe os filtros) -->
+        <div class="flex items-center justify-between lg:justify-end gap-2 pt-1.5 lg:pt-0 border-t lg:border-t-0 border-atelier-subtle shrink-0 px-1 lg:px-0">
+          <span id="resumoPaginaTopo" class="text-[11px] font-medium text-atelier-faint lg:hidden"></span>
+          <button
+            type="button"
+            onclick="alternarTodosCards()"
+            id="btnExpandirTodos"
+            class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-atelier-ink bg-atelier-bg hover:bg-brand-soft hover:text-brand border border-atelier-border hover:border-brand-border px-3.5 py-2 rounded-xl transition-all cursor-pointer active:scale-95 shrink-0">
+            <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i>
+            <span>Expandir todos</span>
+          </button>
+        </div>
       </div>
 
-      <!-- AVISO CLICÁVEL NA ABA "NA GOM" (Único gatilho do modal de envio) -->
+      <!-- AVISO CLICÁVEL NA ABA "NA GOM" -->
       <div
         id="bannerSolicitarNaGom"
         onclick="abrirModalEnvio()"
         role="button"
         tabindex="0"
         onkeypress="if(event.key === 'Enter' || event.key === ' ') abrirModalEnvio()"
-        class="hidden bg-gradient-to-r from-bh-pink-soft via-white to-bh-lilac-soft hover:from-bh-pink/40 hover:to-bh-lilac/40 border border-bh-pink text-bh-pink-deep px-5 py-3.5 rounded-3xl text-xs md:text-sm font-extrabold flex items-center justify-between gap-3 cursor-pointer transition-all duration-200 shadow-soft hover:shadow-soft-hover hover:-translate-y-0.5 active:scale-[0.99] card-anim">
-        <div class="flex items-center gap-3">
-          <span class="w-9 h-9 rounded-2xl bg-white border border-bh-pink/60 text-bh-pink-deep flex items-center justify-center shrink-0 shadow-2xs">
-            <i data-lucide="package-open" class="w-4 h-4"></i>
+        class="hidden bg-atelier-surface hover:bg-brand-soft/40 border border-brand-border hover:border-brand rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition-all duration-200 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.99] reveal-up">
+        <div class="flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-brand-soft text-brand border border-brand-border flex items-center justify-center shrink-0">
+            <i data-lucide="package-open" class="w-5 h-5"></i>
           </span>
-          <div class="text-left">
-            <p class="text-bh-ink font-extrabold text-xs md:text-sm">Seus itens já chegaram na GOM!</p>
-            <p class="text-[11px] md:text-xs text-bh-pink-deep font-bold">Clique aqui para solicitar envio dos seus itens</p>
+          <div>
+            <p class="text-sm font-bold text-atelier-ink">Itens prontos na GOM</p>
+            <p class="text-xs text-atelier-muted">Clique aqui para solicitar envio dos seus itens</p>
           </div>
         </div>
-        <span class="inline-flex items-center gap-1 bg-bh-pink-deep text-white text-[11px] font-extrabold px-3.5 py-2 rounded-xl shrink-0 shadow-xs">
-          <span>Solicitar</span>
+        <span class="inline-flex items-center justify-center gap-1.5 bg-brand text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-pill shrink-0">
+          <span>Solicitar envio</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </span>
       </div>
     </section>
 
-    <!-- LISTA DE CEGs -->
-    <main id="resultados" class="space-y-4 pb-10"></main>
+    <!-- ========================================================= -->
+    <!-- GRADE HORIZONTAL DE CEGs + PAGINAÇÃO                      -->
+    <!-- ========================================================= -->
+    <main>
+      <div id="resultados" class="grid-stage grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
+
+      <!-- Barra de Paginação -->
+      <div id="paginacaoContainer" class="hidden mt-7 flex flex-col sm:flex-row items-center justify-between gap-3 bg-atelier-surface border border-atelier-border rounded-2xl px-4 py-3 shadow-card">
+        <p id="paginacaoInfo" class="text-xs font-medium text-atelier-muted tabular-nums"></p>
+        <div id="paginacaoControles" class="flex items-center gap-1.5"></div>
+      </div>
+    </main>
   </div>
 
   <!-- ========================================================= -->
   <!-- MODAL 1: INFORMAÇÕES DE PAGAMENTO E ENVIO DE COMPROVANTE  -->
   <!-- ========================================================= -->
-  <div id="modalPagamento" onclick="if(event.target === this) fecharModalPagamento()" class="modal-backdrop hidden fixed inset-0 bg-bh-ink/45 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
-    <div class="modal-panel bg-bh-cream rounded-[30px] max-w-2xl w-full shadow-modal border border-white ring-1 ring-bh-pink/40 relative max-h-[92vh] flex flex-col overflow-hidden">
+  <div id="modalPagamento" onclick="if(event.target === this) fecharModalPagamento()" class="modal-backdrop hidden fixed inset-0 bg-atelier-ink/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel bg-atelier-surface rounded-[26px] max-w-2xl w-full shadow-modal border border-atelier-border relative max-h-[92vh] flex flex-col overflow-hidden">
 
-      <!-- Cabeçalho do Modal -->
-      <div class="px-5 pt-5 pb-4 md:px-6 md:pt-6 bg-gradient-to-r from-bh-pink-soft/80 via-white to-bh-blue-soft/70 border-b border-purple-100/70 flex items-start justify-between gap-3 shrink-0">
+      <!-- Cabeçalho -->
+      <div class="px-5 py-4 md:px-6 md:py-5 bg-atelier-bg border-b border-atelier-border flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-white border border-bh-pink/70 text-bh-pink-deep flex items-center justify-center shadow-xs shrink-0">
+          <span class="w-10 h-10 rounded-xl bg-brand-soft text-brand border border-brand-border flex items-center justify-center shrink-0">
             <i data-lucide="credit-card" class="w-5 h-5"></i>
-          </div>
+          </span>
           <div>
-            <h3 class="font-display text-lg font-bold text-bh-ink leading-tight">Informações de Pagamento</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Selecione os itens, realize o pagamento e anexe o comprovante</p>
+            <h3 class="font-display text-lg font-bold text-atelier-ink leading-tight">Informações de Pagamento</h3>
+            <p class="text-xs text-atelier-muted mt-0.5">Marque os itens, faça a transferência e envie o comprovante</p>
           </div>
         </div>
-        <button onclick="fecharModalPagamento()" aria-label="Fechar janela" class="w-9 h-9 rounded-2xl bg-white/90 hover:bg-bh-pink-soft text-slate-400 hover:text-bh-pink-deep border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer active:scale-90 shrink-0">
+        <button
+          type="button"
+          onclick="fecharModalPagamento()"
+          aria-label="Fechar janela de pagamento"
+          class="w-9 h-9 rounded-xl bg-atelier-surface hover:bg-atelier-subtle text-atelier-muted hover:text-atelier-ink border border-atelier-border flex items-center justify-center transition-all cursor-pointer active:scale-90 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <!-- Conteúdo rolável do Modal -->
-      <div class="p-5 md:px-6 space-y-4 overflow-y-auto custom-scroll flex-1">
+      <!-- Corpo rolável -->
+      <div class="p-5 md:p-6 space-y-5 overflow-y-auto custom-scroll flex-1">
 
-        <!-- Etapa 1: Seleção de itens -->
+        <!-- Passo 1: Seleção de Parcelas -->
         <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <p class="text-xs font-extrabold text-bh-ink flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-bh-pink/70 text-bh-pink-deep inline-flex items-center justify-center text-[11px] font-extrabold">1</span>
-              Selecione os itens que deseja pagar agora
-            </p>
-            <button type="button" onclick="alternarSelecaoTodosPagamentos()" id="btnSelecionarTodosPag" class="text-[11px] font-extrabold text-bh-lilac-deep hover:text-bh-pink-deep transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-atelier-ink text-white text-[11px] font-bold inline-flex items-center justify-center">1</span>
+              <span class="text-xs font-bold text-atelier-ink">Selecione os itens que deseja pagar agora</span>
+            </div>
+            <button
+              type="button"
+              onclick="alternarSelecaoTodosPagamentos()"
+              id="btnSelecionarTodosPag"
+              class="text-xs font-bold text-brand hover:text-brand-hover transition cursor-pointer">
               Selecionar todos
             </button>
           </div>
 
-          <div id="listaSeletorPagamento" class="space-y-2 overflow-y-auto max-h-48 p-2.5 bg-white rounded-2xl border border-purple-100 custom-scroll shadow-inner">
-            <!-- Preenchido via JavaScript -->
+          <div id="listaSeletorPagamento" class="space-y-1.5 overflow-y-auto max-h-48 p-2.5 bg-atelier-bg rounded-2xl border border-atelier-border custom-scroll">
+            <!-- Preenchido via JS -->
           </div>
         </div>
 
-        <!-- Destaque Total Selecionado -->
-        <div class="bg-gradient-to-r from-bh-yellow-soft via-bh-yellow/70 to-bh-yellow-soft border border-amber-200/90 rounded-2xl px-4 py-3.5 flex items-center justify-between shadow-2xs">
+        <!-- Total Selecionado -->
+        <div class="bg-brand-soft/65 border border-brand-border rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-white/90 text-bh-yellow-deep flex items-center justify-center shadow-2xs">
+            <span class="w-9 h-9 rounded-xl bg-atelier-surface text-brand border border-brand-border/80 flex items-center justify-center shrink-0">
               <i data-lucide="calculator" class="w-4 h-4"></i>
             </span>
             <div>
-              <p class="text-[11px] font-extrabold text-bh-yellow-deep uppercase tracking-wider">Total Selecionado</p>
-              <p class="text-[11px] text-amber-800/70 font-semibold">Atualizado conforme a seleção acima</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-brand-deep">Total Selecionado</p>
+              <p id="qtdSelecionadaLabel" class="text-[11px] text-atelier-muted">Nenhum item selecionado</p>
             </div>
           </div>
-          <span id="valorTotalSelecionado" class="font-display text-xl md:text-2xl font-bold text-amber-700 tabular-nums">R$ 0,00</span>
+          <span id="valorTotalSelecionado" class="font-display text-2xl font-bold text-atelier-ink tabular-nums">R$ 0,00</span>
         </div>
 
-        <!-- Blocos: Chave Pix e Cartão -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Blocos de Pagamento: Pix & Cartão -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <!-- Pix -->
-          <div class="bg-white border border-bh-pink/70 rounded-2xl p-3.5 flex flex-col justify-between shadow-2xs">
+          <div class="bg-atelier-bg/70 border border-atelier-border rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-bh-pink-deep uppercase tracking-wider">
-                  <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
-                  Chave Pix (E-mail)
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-atelier-ink">
+                  <i data-lucide="qr-code" class="w-3.5 h-3.5 text-brand"></i>
+                  Chave Pix
                 </span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bh-pink-soft text-bh-pink-deep">PicPay</span>
+                <span class="text-[10px] font-bold text-brand-deep bg-brand-soft border border-brand-border px-2 py-0.5 rounded-full">PicPay</span>
               </div>
-              <div class="flex items-center justify-between gap-2 bg-bh-pink-soft/50 px-3 py-2 rounded-xl border border-bh-pink/60 mb-2.5">
-                <span id="chavePixTexto" class="text-xs font-extrabold text-bh-ink select-all truncate">bighug.cegs@gmail.com</span>
+
+              <div class="flex items-center justify-between gap-2 bg-atelier-surface px-3 py-2 rounded-xl border border-atelier-border">
+                <span id="chavePixTexto" class="text-xs font-bold text-atelier-ink select-all truncate">bighug.cegs@gmail.com</span>
                 <button
                   type="button"
                   onclick="copiarTexto('chavePixTexto', 'Chave Pix copiada com sucesso!', this)"
-                  class="inline-flex items-center gap-1 text-[11px] bg-bh-pink-deep hover:bg-rose-600 active:scale-95 text-white font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0 shadow-2xs">
+                  class="inline-flex items-center gap-1 text-[11px] font-bold bg-brand hover:bg-brand-hover active:scale-95 text-white px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0">
                   <i data-lucide="copy" class="w-3 h-3"></i>
                   <span>Copiar</span>
                 </button>
               </div>
             </div>
-            <div class="text-[11px] text-slate-500 leading-relaxed bg-bh-cream rounded-xl px-2.5 py-1.5 border border-slate-100">
-              <strong class="text-bh-ink">Titular:</strong> Isabela Esteves Fernandes<br>
-              <strong class="text-bh-ink">Banco:</strong> PicPay
+
+            <div class="text-[11px] text-atelier-muted leading-relaxed pt-2 border-t border-atelier-border/70">
+              <strong class="text-atelier-ink font-semibold">Titular:</strong> Isabela Esteves Fernandes<br>
+              <strong class="text-atelier-ink font-semibold">Banco:</strong> PicPay
             </div>
           </div>
 
           <!-- Cartão / WhatsApp -->
-          <div class="bg-white border border-bh-blue/90 rounded-2xl p-3.5 flex flex-col justify-between shadow-2xs">
+          <div class="bg-atelier-bg/70 border border-atelier-border rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-bh-blue-deep uppercase tracking-wider">
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-atelier-ink">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5 text-mist"></i>
                   Pagar com Cartão?
                 </span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bh-blue-soft text-bh-blue-deep">WhatsApp</span>
+                <span class="text-[10px] font-bold text-mist-deep bg-mist-soft border border-mist-border px-2 py-0.5 rounded-full">WhatsApp</span>
               </div>
-              <p class="text-[11px] text-slate-500 mb-2">Chame no WhatsApp para solicitar o link de pagamento:</p>
-              <div class="flex items-center justify-between gap-2 bg-bh-blue-soft/60 px-3 py-2 rounded-xl border border-bh-blue/70 mb-2.5">
-                <span id="telefoneCartao" class="text-xs font-extrabold text-bh-ink truncate">+55 11 92239-1357</span>
+
+              <div class="flex items-center justify-between gap-2 bg-atelier-surface px-3 py-2 rounded-xl border border-atelier-border">
+                <span id="telefoneCartao" class="text-xs font-bold text-atelier-ink truncate">+55 11 92239-1357</span>
                 <button
                   type="button"
-                  onclick="copiarTexto('telefoneCartao', 'Número do WhatsApp copiado!', this)"
-                  class="inline-flex items-center gap-1 text-[11px] bg-bh-blue-deep hover:bg-sky-700 active:scale-95 text-white font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0 shadow-2xs">
+                  onclick="copiarTexto('telefoneCartao', 'Número de contato copiado!', this)"
+                  class="inline-flex items-center gap-1 text-[11px] font-bold bg-atelier-ink hover:bg-black active:scale-95 text-white px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0">
                   <i data-lucide="copy" class="w-3 h-3"></i>
                   <span>Copiar</span>
                 </button>
               </div>
             </div>
+
             <a
               href="https://wa.me/5511922391357"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 w-full text-[11px] font-extrabold text-bh-mint-deep bg-bh-mint-soft hover:bg-bh-mint/70 border border-bh-mint py-2 rounded-xl transition active:scale-[0.98]">
+              class="inline-flex items-center justify-center gap-1.5 w-full text-xs font-bold text-sage bg-sage-soft hover:bg-sage/15 border border-sage-border py-2 rounded-xl transition active:scale-[0.98]">
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              <span>Abrir conversa no WhatsApp</span>
+              <span>Chamar no WhatsApp</span>
             </a>
           </div>
         </div>
 
-        <!-- Etapa 2: Anexar Comprovante -->
-        <div class="bg-bh-lilac-soft/65 border border-bh-lilac rounded-2xl p-4">
-          <p class="text-xs font-extrabold text-bh-lilac-deep mb-1 flex items-center gap-2">
-            <span class="w-5 h-5 rounded-full bg-bh-lilac text-bh-lilac-deep inline-flex items-center justify-center text-[11px] font-extrabold">2</span>
-            Anexar Comprovante (JPG, PNG ou PDF)
-          </p>
-          <p class="text-[11px] text-slate-500 mb-3">
-            Marque os itens pagos acima, selecione o comprovante e clique em <strong>Confirmar Pagamento</strong>.
+        <!-- Passo 2: Upload do Comprovante -->
+        <div class="bg-atelier-bg/70 border border-atelier-border rounded-2xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-5 h-5 rounded-full bg-atelier-ink text-white text-[11px] font-bold inline-flex items-center justify-center">2</span>
+            <span class="text-xs font-bold text-atelier-ink">Anexar Comprovante (JPG, PNG ou PDF)</span>
+          </div>
+          <p class="text-[11px] text-atelier-muted mb-3 pl-7">
+            Anexe o arquivo do comprovante e clique em <strong>Confirmar Pagamento</strong> abaixo.
           </p>
 
           <label
             for="inputArquivoComprovante"
-            class="group flex flex-col sm:flex-row items-center gap-3 p-3 rounded-2xl bg-white border-2 border-dashed border-purple-200 hover:border-bh-lilac-deep/60 hover:bg-bh-lilac-soft/30 transition-all cursor-pointer">
-            <span class="inline-flex items-center gap-1.5 bg-bh-lilac-soft group-hover:bg-bh-lilac text-bh-lilac-deep font-extrabold text-xs px-4 py-2 rounded-xl transition shrink-0">
+            class="group flex flex-col sm:flex-row items-center gap-3 p-3 rounded-xl bg-atelier-surface border border-dashed border-atelier-border-strong hover:border-brand hover:bg-brand-soft/30 transition-all cursor-pointer">
+            <span class="inline-flex items-center gap-1.5 bg-atelier-bg group-hover:bg-brand group-hover:text-white text-atelier-ink border border-atelier-border group-hover:border-brand font-bold text-xs px-3.5 py-2 rounded-lg transition-colors shrink-0">
               <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
               <span>Escolher arquivo</span>
             </span>
-            <span id="nomeArquivoSelecionado" class="text-xs text-slate-500 font-semibold truncate max-w-full text-center sm:text-left">
-              Nenhum arquivo selecionado (JPG, PNG ou PDF)
+            <span id="nomeArquivoSelecionado" class="text-xs text-atelier-muted font-medium truncate max-w-full text-center sm:text-left">
+              Nenhum arquivo escolhido
             </span>
             <input
               type="file"
@@ -703,24 +859,23 @@
             >
           </label>
 
-          <div id="statusEnvioComprovante" class="hidden mt-3 text-xs font-extrabold text-center py-2.5 px-3.5 rounded-xl"></div>
+          <div id="statusEnvioComprovante" class="hidden mt-3 text-xs font-bold text-center py-2.5 px-3.5 rounded-xl"></div>
         </div>
       </div>
 
-      <!-- Rodapé fixo do Modal -->
-      <div class="px-5 py-4 md:px-6 bg-white/95 border-t border-purple-100/80 grid grid-cols-2 gap-2.5 shrink-0">
+      <!-- Rodapé -->
+      <div class="px-5 py-4 md:px-6 bg-atelier-bg border-t border-atelier-border grid grid-cols-2 gap-2.5 shrink-0">
         <button
           type="button"
           onclick="fecharModalPagamento()"
-          class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 font-extrabold py-3 rounded-2xl transition cursor-pointer text-xs">
-          <i data-lucide="x" class="w-4 h-4"></i>
+          class="w-full inline-flex items-center justify-center gap-1.5 bg-atelier-surface hover:bg-atelier-subtle active:scale-[0.98] text-atelier-ink border border-atelier-border font-bold py-3 rounded-xl transition cursor-pointer text-xs">
           <span>Cancelar</span>
         </button>
         <button
           type="button"
           id="btnEnviarComprovante"
           onclick="enviarComprovanteDrive()"
-          class="w-full inline-flex items-center justify-center gap-1.5 bg-bh-ink hover:bg-slate-900 active:scale-[0.98] text-white font-extrabold py-3 rounded-2xl transition cursor-pointer text-xs shadow-sm disabled:opacity-70 disabled:cursor-wait">
+          class="w-full inline-flex items-center justify-center gap-1.5 bg-atelier-ink hover:bg-black active:scale-[0.98] text-white font-bold py-3 rounded-xl transition cursor-pointer text-xs shadow-sm disabled:opacity-70 disabled:cursor-wait">
           <i data-lucide="check-circle" class="w-4 h-4"></i>
           <span>Confirmar Pagamento</span>
         </button>
@@ -731,25 +886,32 @@
   <!-- ========================================================= -->
   <!-- MODAL 2: FOTOS DO SET                                     -->
   <!-- ========================================================= -->
-  <div id="modalFoto" onclick="if(event.target === this) fecharModalFoto()" class="modal-backdrop hidden fixed inset-0 bg-bh-ink/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
-    <div class="modal-panel bg-bh-cream rounded-[30px] max-w-2xl w-full shadow-modal border border-white ring-1 ring-bh-pink/40 relative max-h-[90vh] flex flex-col overflow-hidden">
+  <div id="modalFoto" onclick="if(event.target === this) fecharModalFoto()" class="modal-backdrop hidden fixed inset-0 bg-atelier-ink/55 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel bg-atelier-surface rounded-[26px] max-w-2xl w-full shadow-modal border border-atelier-border relative max-h-[90vh] flex flex-col overflow-hidden">
 
-      <div class="px-5 pt-5 pb-4 md:px-6 bg-gradient-to-r from-bh-pink-soft/80 via-white to-bh-lilac-soft/70 border-b border-purple-100/70 flex items-center justify-between gap-3 shrink-0">
-        <h3 id="tituloModalFoto" class="font-display text-base md:text-lg font-bold text-bh-ink flex items-center gap-2.5 truncate">
-          <span class="w-9 h-9 rounded-2xl bg-white border border-bh-pink/70 text-bh-pink-deep flex items-center justify-center shrink-0">
+      <div class="px-5 py-4 md:px-6 bg-atelier-bg border-b border-atelier-border flex items-center justify-between gap-3 shrink-0">
+        <h3 id="tituloModalFoto" class="font-display text-base md:text-lg font-bold text-atelier-ink flex items-center gap-2.5 truncate">
+          <span class="w-9 h-9 rounded-xl bg-brand-soft text-brand border border-brand-border flex items-center justify-center shrink-0">
             <i data-lucide="camera" class="w-4 h-4"></i>
           </span>
           <span class="truncate">Fotos do Set</span>
         </h3>
-        <button onclick="fecharModalFoto()" aria-label="Fechar fotos" class="w-9 h-9 rounded-2xl bg-white/90 hover:bg-bh-pink-soft text-slate-400 hover:text-bh-pink-deep border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer active:scale-90 shrink-0">
+        <button
+          type="button"
+          onclick="fecharModalFoto()"
+          aria-label="Fechar fotos"
+          class="w-9 h-9 rounded-xl bg-atelier-surface hover:bg-atelier-subtle text-atelier-muted hover:text-atelier-ink border border-atelier-border flex items-center justify-center transition-all cursor-pointer active:scale-90 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div id="conteudoFotoModal" class="p-4 md:p-5 overflow-y-auto custom-scroll flex-1 space-y-4 text-center"></div>
+      <div id="conteudoFotoModal" class="p-4 md:p-5 overflow-y-auto custom-scroll flex-1 space-y-4 text-center bg-atelier-bg/40"></div>
 
-      <div class="px-5 py-4 md:px-6 bg-white/95 border-t border-purple-100/80 shrink-0">
-        <button onclick="fecharModalFoto()" class="w-full bg-gradient-to-r from-rose-400 to-pink-400 hover:from-rose-500 hover:to-pink-500 active:scale-[0.98] text-white font-extrabold py-3 rounded-2xl transition cursor-pointer text-xs shadow-sm">
+      <div class="px-5 py-3.5 md:px-6 bg-atelier-bg border-t border-atelier-border shrink-0">
+        <button
+          type="button"
+          onclick="fecharModalFoto()"
+          class="w-full bg-atelier-ink hover:bg-black active:scale-[0.98] text-white font-bold py-3 rounded-xl transition cursor-pointer text-xs">
           Fechar Galeria
         </button>
       </div>
@@ -759,19 +921,23 @@
   <!-- ========================================================= -->
   <!-- MODAL 3: SOLICITAR ENVIO (ESCOLHA DA GOM)                 -->
   <!-- ========================================================= -->
-  <div id="modalEnvio" onclick="if(event.target === this) fecharModalEnvio()" class="modal-backdrop hidden fixed inset-0 bg-bh-ink/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="modal-panel bg-bh-cream rounded-[30px] max-w-md w-full shadow-modal border border-white ring-1 ring-bh-pink/40 relative overflow-hidden">
+  <div id="modalEnvio" onclick="if(event.target === this) fecharModalEnvio()" class="modal-backdrop hidden fixed inset-0 bg-atelier-ink/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="modal-panel bg-atelier-surface rounded-[26px] max-w-md w-full shadow-modal border border-atelier-border relative overflow-hidden">
 
-      <div class="px-6 pt-6 pb-4 bg-gradient-to-r from-bh-pink-soft/80 via-white to-bh-lilac-soft/80 border-b border-purple-100/70 text-center relative">
-        <button onclick="fecharModalEnvio()" aria-label="Fechar janela de envio" class="absolute top-4 right-4 w-9 h-9 rounded-2xl bg-white/90 hover:bg-bh-pink-soft text-slate-400 hover:text-bh-pink-deep border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer active:scale-90">
+      <div class="px-6 pt-6 pb-4 bg-atelier-bg border-b border-atelier-border text-center relative">
+        <button
+          type="button"
+          onclick="fecharModalEnvio()"
+          aria-label="Fechar janela de envio"
+          class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-atelier-surface hover:bg-atelier-subtle text-atelier-muted hover:text-atelier-ink border border-atelier-border flex items-center justify-center transition-all cursor-pointer active:scale-90">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
 
-        <div class="w-12 h-12 rounded-2xl bg-white border border-bh-pink/70 text-bh-pink-deep flex items-center justify-center mx-auto mb-2.5 shadow-xs">
+        <div class="w-11 h-11 rounded-2xl bg-brand-soft text-brand border border-brand-border flex items-center justify-center mx-auto mb-2.5">
           <i data-lucide="package-open" class="w-5 h-5"></i>
         </div>
-        <h3 class="font-display text-lg font-bold text-bh-ink">Solicitar Envio</h3>
-        <p class="text-xs text-slate-500 mt-1">Qual GOM você deseja solicitar envio?</p>
+        <h3 class="font-display text-lg font-bold text-atelier-ink">Solicitar Envio</h3>
+        <p class="text-xs text-atelier-muted mt-1">Qual GOM você deseja solicitar envio?</p>
       </div>
 
       <div class="p-6">
@@ -781,18 +947,18 @@
             href="https://forms.gle/ha3risf8nvDgCEri9"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex flex-col items-center justify-center bg-gradient-to-b from-white to-bh-pink-soft/90 hover:to-bh-pink/45 border border-bh-pink/80 hover:border-bh-pink-deep/50 py-5 px-3 rounded-3xl transition-all duration-200 hover:-translate-y-1 hover:shadow-soft-hover active:scale-95 text-center">
-            <span class="w-14 h-14 rounded-2xl bg-white border border-bh-pink/60 flex items-center justify-center text-3xl shadow-2xs mb-2.5 group-hover:scale-110 transition-transform">
+            class="group flex flex-col items-center justify-center bg-atelier-bg hover:bg-brand-soft/60 border border-atelier-border hover:border-brand py-5 px-3 rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover active:scale-95 text-center">
+            <span class="w-14 h-14 rounded-2xl bg-atelier-surface border border-brand-border flex items-center justify-center text-3xl shadow-xs mb-3 group-hover:scale-110 transition-transform duration-200">
               🐺
             </span>
-            <span class="font-display text-base font-bold text-bh-ink">Haney</span>
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-bh-pink-deep bg-white/90 px-2.5 py-0.5 rounded-full border border-bh-pink/60 mt-1">
+            <span class="font-display text-base font-bold text-atelier-ink">Haney</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-brand-deep bg-brand-soft border border-brand-border px-2.5 py-0.5 rounded-full mt-1">
               <i data-lucide="map-pin" class="w-3 h-3"></i>
               (SP)
             </span>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 group-hover:text-bh-pink-deep mt-2.5 transition-colors">
-              <span>Formulário</span>
-              <i data-lucide="external-link" class="w-3 h-3"></i>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-atelier-faint group-hover:text-brand mt-3 transition-colors">
+              <span>Abrir formulário</span>
+              <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
             </span>
           </a>
 
@@ -801,18 +967,18 @@
             href="https://forms.gle/kEnGzx8yPQQaBzNP7"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex flex-col items-center justify-center bg-gradient-to-b from-white to-bh-lilac-soft/90 hover:to-bh-lilac/55 border border-bh-lilac hover:border-bh-lilac-deep/50 py-5 px-3 rounded-3xl transition-all duration-200 hover:-translate-y-1 hover:shadow-soft active:scale-95 text-center">
-            <span class="w-14 h-14 rounded-2xl bg-white border border-bh-lilac flex items-center justify-center text-3xl shadow-2xs mb-2.5 group-hover:scale-110 transition-transform">
+            class="group flex flex-col items-center justify-center bg-atelier-bg hover:bg-mist-soft/75 border border-atelier-border hover:border-mist py-5 px-3 rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-card-hover active:scale-95 text-center">
+            <span class="w-14 h-14 rounded-2xl bg-atelier-surface border border-mist-border flex items-center justify-center text-3xl shadow-xs mb-3 group-hover:scale-110 transition-transform duration-200">
               🥟
             </span>
-            <span class="font-display text-base font-bold text-bh-ink">Rena</span>
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-bh-lilac-deep bg-white/90 px-2.5 py-0.5 rounded-full border border-bh-lilac mt-1">
+            <span class="font-display text-base font-bold text-atelier-ink">Rena</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-mist-deep bg-mist-soft border border-mist-border px-2.5 py-0.5 rounded-full mt-1">
               <i data-lucide="map-pin" class="w-3 h-3"></i>
               (RJ)
             </span>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 group-hover:text-bh-lilac-deep mt-2.5 transition-colors">
-              <span>Formulário</span>
-              <i data-lucide="external-link" class="w-3 h-3"></i>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-atelier-faint group-hover:text-mist mt-3 transition-colors">
+              <span>Abrir formulário</span>
+              <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
             </span>
           </a>
         </div>
@@ -820,7 +986,7 @@
         <button
           type="button"
           onclick="fecharModalEnvio()"
-          class="w-full bg-bh-ink hover:bg-slate-900 active:scale-[0.98] text-white font-extrabold py-3 rounded-2xl transition cursor-pointer text-xs">
+          class="w-full bg-atelier-ink hover:bg-black active:scale-[0.98] text-white font-bold py-3 rounded-xl transition cursor-pointer text-xs">
           Cancelar
         </button>
       </div>
@@ -831,9 +997,13 @@
     const API_URL_NACIONAL = "https://script.google.com/macros/s/AKfycbwsUFQ80dEPIcomPQsXjxJwuzFafNjmcHfT5gBLHL0pmQ4ko3-V0GtB6kPp109VMnVaqg/exec";
     const API_URL_INTER = "https://script.google.com/macros/s/AKfycbwg61IPvSQLxe8xpvEcgKuFM2WZG7Yc92z1dzEVZUIljSh_rwg3QuAHgdBDLdjiby_Q/exec";
 
+    const ITENS_POR_PAGINA = 9;
+
     let cacheDados = [];
-    let todosExpandidos = false;
+    let listaFiltradaAtual = [];
     let filtroAtual = "todos";
+    let paginaAtual = 1;
+    let todosExpandidos = false;
 
     function atualizarIcones() {
       if (window.lucide && typeof window.lucide.createIcons === "function") {
@@ -845,7 +1015,10 @@
       atualizarIcones();
     });
 
-    // Fechar modais com tecla ESC
+    window.addEventListener("resize", () => {
+      posicionarIndicadorFiltro(filtroAtual);
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         fecharModalPagamento();
@@ -854,7 +1027,9 @@
       }
     });
 
-    // Helper para abrir/fechar modais com animação fluida
+    /* ==========================================
+       HELPERS DE ANIMAÇÃO E FEEDBACK
+       ========================================== */
     function abrirModalSuave(modalId) {
       const modal = document.getElementById(modalId);
       if (!modal) return;
@@ -872,46 +1047,69 @@
       modal.classList.remove("modal-visible");
       setTimeout(() => {
         modal.classList.add("hidden");
-        // Restaura scroll apenas se nenhum outro modal estiver aberto
         const algumAberto = ["modalPagamento", "modalFoto", "modalEnvio"]
           .some(id => !document.getElementById(id).classList.contains("hidden"));
         if (!algumAberto) {
           document.body.style.overflow = "";
         }
-      }, 220);
+      }, 240);
     }
 
-    // Sistema de Toast delicado para feedback visual
+    function animarNumero(el, valorFinal, formatador) {
+      if (!el) return;
+      const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduzido) {
+        el.textContent = formatador ? formatador(valorFinal) : String(valorFinal);
+        return;
+      }
+
+      const duracao = 520;
+      const inicio = performance.now();
+
+      function passo(agora) {
+        const progresso = Math.min((agora - inicio) / duracao, 1);
+        const easing = 1 - Math.pow(1 - progresso, 3);
+        const atual = valorFinal * easing;
+        el.textContent = formatador ? formatador(atual) : String(Math.round(atual));
+        if (progresso < 1) {
+          requestAnimationFrame(passo);
+        } else {
+          el.textContent = formatador ? formatador(valorFinal) : String(valorFinal);
+        }
+      }
+      requestAnimationFrame(passo);
+    }
+
     function mostrarToast(mensagem, tipo = "sucesso") {
       const container = document.getElementById("toastContainer");
       if (!container) return;
 
       const estilos = {
         sucesso: {
-          classes: "bg-white border-bh-mint text-bh-mint-deep",
-          iconeBg: "bg-bh-mint-soft text-bh-mint-deep",
+          borda: "border-sage-border",
+          iconeBg: "bg-sage-soft text-sage",
           icone: "check-circle-2"
         },
         aviso: {
-          classes: "bg-white border-amber-200 text-bh-yellow-deep",
-          iconeBg: "bg-bh-yellow-soft text-bh-yellow-deep",
+          borda: "border-honey-border",
+          iconeBg: "bg-honey-soft text-honey",
           icone: "alert-circle"
         },
         erro: {
-          classes: "bg-white border-bh-pink text-bh-pink-deep",
-          iconeBg: "bg-bh-pink-soft text-bh-pink-deep",
+          borda: "border-berry-border",
+          iconeBg: "bg-berry-soft text-berry",
           icone: "x-circle"
         }
       };
 
       const cfg = estilos[tipo] || estilos.sucesso;
       const toast = document.createElement("div");
-      toast.className = `toast-item pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-soft text-xs font-extrabold max-w-sm ${cfg.classes}`;
+      toast.className = `toast-item pointer-events-auto flex items-center gap-2.5 bg-atelier-surface px-4 py-3 rounded-2xl border shadow-bar text-xs font-semibold text-atelier-ink max-w-sm ${cfg.borda}`;
       toast.innerHTML = `
         <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${cfg.iconeBg}">
           <i data-lucide="${cfg.icone}" class="w-4 h-4"></i>
         </span>
-        <span class="text-bh-ink leading-snug">${mensagem}</span>
+        <span class="leading-snug">${mensagem}</span>
       `;
 
       container.appendChild(toast);
@@ -919,10 +1117,32 @@
 
       setTimeout(() => {
         toast.classList.add("toast-out");
-        setTimeout(() => toast.remove(), 260);
+        setTimeout(() => toast.remove(), 230);
       }, 3000);
     }
 
+    function posicionarIndicadorFiltro(filtro) {
+      const btn = document.getElementById(`btn-${filtro}`);
+      const indicador = document.getElementById("filterIndicator");
+      if (!btn || !indicador) return;
+
+      const coresIndicador = {
+        todos: "#251F28",
+        nacionais: "#567EB5",
+        inters: "#385C8E",
+        pendentes: "#B3781F",
+        nagom: "#D46282",
+        recebidos: "#2B8768"
+      };
+
+      indicador.style.width = `${btn.offsetWidth}px`;
+      indicador.style.transform = `translateX(${btn.offsetLeft}px)`;
+      indicador.style.backgroundColor = coresIndicador[filtro] || "#251F28";
+    }
+
+    /* ==========================================
+       REGRAS DE NEGÓCIO (PRESERVADAS)
+       ========================================== */
     function agruparInternacionais(lista) {
       const nacionais = [];
       const intersMapa = {};
@@ -980,6 +1200,50 @@
       return [...nacionais, ...intersAgrupadas];
     }
 
+    function calcularResumoQtdItens(item) {
+      if (item.tipo === "inter" && item.subItens && item.subItens.length > 0) {
+        const qtd = item.subItens.length;
+        const nomes = item.subItens.map(s => s.nomeItem);
+        const listaCurta = qtd <= 2 ? nomes.join(", ") : `${nomes.slice(0, 2).join(", ")} +${qtd - 2}`;
+        return {
+          qtdTexto: `${qtd} ${qtd === 1 ? "item" : "itens"}`,
+          descricao: listaCurta
+        };
+      }
+
+      const raw = String(item.item || "").trim();
+      // Detecta listas numéricas tipo "11 e 29", "3, 8, 25, 27 e 42" ou "274"
+      if (/^\d+(?:(?:\s*,\s*|\s+e\s+)\d+)*$/i.test(raw)) {
+        const partes = raw.split(/\s*,\s*|\s+e\s+/i).filter(Boolean);
+        const qtd = partes.length;
+        return {
+          qtdTexto: `${qtd} ${qtd === 1 ? "item" : "itens"}`,
+          descricao: raw
+        };
+      }
+
+      return {
+        qtdTexto: "Itens",
+        descricao: raw || "—"
+      };
+    }
+
+    function atualizarContadoresFiltros() {
+      const contadores = {
+        todos: cacheDados.length,
+        nacionais: cacheDados.filter(i => i.tipo === "nacional").length,
+        inters: cacheDados.filter(i => i.tipo === "inter").length,
+        pendentes: cacheDados.filter(i => i.resumoPago !== "Pago").length,
+        nagom: cacheDados.filter(i => i.statusEnvio === "solicitar" || i.statusEnvio === "solicitado").length,
+        recebidos: cacheDados.filter(i => i.statusEnvio === "recebido").length
+      };
+
+      Object.keys(contadores).forEach(chave => {
+        const el = document.getElementById(`count-${chave}`);
+        if (el) el.textContent = contadores[chave];
+      });
+    }
+
     async function buscarItens() {
       const input = document.getElementById("userInput").value.trim();
       const resultadosDiv = document.getElementById("resultados");
@@ -987,10 +1251,11 @@
       const painelResumo = document.getElementById("painelResumo");
       const bannerNaGom = document.getElementById("bannerSolicitarNaGom");
       const estadoInicial = document.getElementById("estadoInicial");
+      const paginacaoContainer = document.getElementById("paginacaoContainer");
       const btnBuscar = document.getElementById("btnBuscar");
 
       if (!input) {
-        mostrarToast("Digite o seu @ para consultar seus itens.", "aviso");
+        mostrarToast("Digite seu @ para realizar a consulta.", "aviso");
         document.getElementById("userInput").focus();
         return;
       }
@@ -999,6 +1264,7 @@
       resultadosDiv.innerHTML = "";
       painelResumo.classList.add("hidden");
       if (bannerNaGom) bannerNaGom.classList.add("hidden");
+      if (paginacaoContainer) paginacaoContainer.classList.add("hidden");
       loading.classList.remove("hidden");
 
       if (btnBuscar) {
@@ -1044,14 +1310,13 @@
 
         if (dados.length === 0) {
           resultadosDiv.innerHTML = `
-            <div class="bg-white/90 backdrop-blur-md p-8 md:p-10 rounded-[30px] text-center border border-bh-pink/60 shadow-soft card-anim">
-              <div class="w-16 h-16 rounded-3xl bg-bh-pink-soft text-bh-pink-deep flex items-center justify-center mx-auto mb-4 border border-bh-pink/60">
-                <i data-lucide="search-x" class="w-8 h-8"></i>
+            <div class="col-span-full bg-atelier-surface p-10 rounded-[26px] text-center border border-atelier-border shadow-card reveal-up">
+              <div class="w-14 h-14 rounded-2xl bg-brand-soft text-brand border border-brand-border flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
               </div>
-              <h3 class="font-display text-lg font-bold text-bh-ink mb-1">Nenhum item encontrado</h3>
-              <p class="text-sm text-slate-500 max-w-md mx-auto">
-                Não localizamos registros para <strong class="text-bh-pink-deep">${input}</strong>.<br>
-                <span class="text-xs text-slate-400">Verifique se digitou seu @ exatamente como está na planilha.</span>
+              <h3 class="font-display text-lg font-bold text-atelier-ink">Nenhum item encontrado</h3>
+              <p class="text-sm text-atelier-muted mt-1 max-w-md mx-auto">
+                Não localizamos registros para <strong class="text-brand">${input}</strong>. Verifique se o @ foi digitado exatamente como consta na planilha.
               </p>
             </div>`;
           atualizarIcones();
@@ -1079,29 +1344,33 @@
           }
         });
 
-        const valorFormatado = somaTotalPendentes.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        painelResumo.classList.remove("hidden");
+        atualizarContadoresFiltros();
 
-        document.getElementById("statTotalCegs").textContent = total;
-        document.getElementById("statQuitadas").textContent = quitadas;
-        document.getElementById("statPendentes").textContent = valorFormatado;
+        animarNumero(document.getElementById("statTotalCegs"), total);
+        animarNumero(document.getElementById("statQuitadas"), quitadas);
+        animarNumero(
+          document.getElementById("statPendentes"),
+          somaTotalPendentes,
+          v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+        );
 
         const btnExp = document.getElementById("btnExpandirTodos");
         if (btnExp) {
           btnExp.innerHTML = `<i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span>Expandir todos</span>`;
         }
 
-        painelResumo.classList.remove("hidden");
-        filtrarResultados("todos");
+        filtrarResultados("todos", true);
       } catch (erro) {
         console.error(erro);
         loading.classList.add("hidden");
         resultadosDiv.innerHTML = `
-          <div class="bg-white/95 p-7 rounded-[30px] text-center border border-rose-200 shadow-soft card-anim">
-            <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-3 border border-rose-200">
+          <div class="col-span-full bg-atelier-surface p-8 rounded-[26px] text-center border border-berry-border shadow-card reveal-up">
+            <div class="w-14 h-14 rounded-2xl bg-berry-soft text-berry border border-berry-border flex items-center justify-center mx-auto mb-3">
               <i data-lucide="wifi-off" class="w-7 h-7"></i>
             </div>
-            <p class="font-display font-bold text-bh-ink text-base mb-1">Ops! Erro ao conectar com a planilha</p>
-            <p class="text-xs text-slate-500 max-w-md mx-auto">Verifique sua conexão ou se uma "Nova versão" foi publicada em Gerenciar implantações.</p>
+            <h3 class="font-display text-base font-bold text-atelier-ink">Erro ao conectar com a planilha</h3>
+            <p class="text-xs text-atelier-muted mt-1 max-w-md mx-auto">Verifique sua conexão ou se publicou uma "Nova versão" em Gerenciar implantações.</p>
           </div>`;
         atualizarIcones();
       } finally {
@@ -1113,15 +1382,520 @@
       }
     }
 
+    /* ==========================================
+       FILTROS & PAGINAÇÃO COM TRANSIÇÃO SUAVE
+       ========================================== */
+    function filtrarResultados(filtro, imediato = false) {
+      filtroAtual = filtro;
+      paginaAtual = 1;
+      todosExpandidos = false;
+
+      const btnExp = document.getElementById("btnExpandirTodos");
+      if (btnExp) {
+        btnExp.innerHTML = `<i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span>Expandir todos</span>`;
+      }
+
+      const chaves = ["todos", "nacionais", "inters", "pendentes", "nagom", "recebidos"];
+      chaves.forEach(chave => {
+        const btn = document.getElementById(`btn-${chave}`);
+        const badge = document.getElementById(`count-${chave}`);
+        if (!btn) return;
+        const ativo = chave === filtro;
+        btn.className = ativo
+          ? "filtro-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer text-white"
+          : "filtro-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer text-atelier-muted hover:text-atelier-ink";
+        if (badge) {
+          badge.className = ativo
+            ? "text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/20 text-white tabular-nums transition-colors"
+            : "text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-atelier-subtle text-atelier-muted tabular-nums transition-colors";
+        }
+      });
+
+      requestAnimationFrame(() => posicionarIndicadorFiltro(filtro));
+
+      let filtrados = cacheDados;
+      if (filtro === "nacionais") {
+        filtrados = cacheDados.filter(i => i.tipo === "nacional");
+      } else if (filtro === "inters") {
+        filtrados = cacheDados.filter(i => i.tipo === "inter");
+      } else if (filtro === "pendentes") {
+        filtrados = cacheDados.filter(i => i.resumoPago !== "Pago");
+      } else if (filtro === "nagom") {
+        filtrados = cacheDados.filter(i => i.statusEnvio === "solicitar" || i.statusEnvio === "solicitado");
+      } else if (filtro === "recebidos") {
+        filtrados = cacheDados.filter(i => i.statusEnvio === "recebido");
+      }
+
+      listaFiltradaAtual = filtrados;
+
+      const bannerNaGom = document.getElementById("bannerSolicitarNaGom");
+      if (bannerNaGom) {
+        if (filtro === "nagom" && filtrados.length > 0) {
+          bannerNaGom.classList.remove("hidden");
+        } else {
+          bannerNaGom.classList.add("hidden");
+        }
+      }
+
+      transicionarRenderGrade(imediato);
+    }
+
+    function irParaPagina(novaPagina) {
+      const totalPaginas = Math.max(1, Math.ceil(listaFiltradaAtual.length / ITENS_POR_PAGINA));
+      const destino = Math.min(Math.max(1, novaPagina), totalPaginas);
+      if (destino === paginaAtual) return;
+      paginaAtual = destino;
+      todosExpandidos = false;
+
+      const btnExp = document.getElementById("btnExpandirTodos");
+      if (btnExp) {
+        btnExp.innerHTML = `<i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span>Expandir todos</span>`;
+      }
+
+      transicionarRenderGrade(false, true);
+    }
+
+    function transicionarRenderGrade(imediato = false, rolarParaTopo = false) {
+      const stage = document.getElementById("resultados");
+      const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const executar = () => {
+        const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA;
+        const fim = inicio + ITENS_POR_PAGINA;
+        const fatia = listaFiltradaAtual.slice(inicio, fim);
+
+        renderizarCards(fatia);
+        renderizarPaginacao();
+
+        stage.classList.remove("is-transitioning");
+        if (rolarParaTopo) {
+          const painel = document.getElementById("painelResumo");
+          if (painel) {
+            painel.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      };
+
+      if (imediato || reduzido) {
+        executar();
+        return;
+      }
+
+      stage.classList.add("is-transitioning");
+      setTimeout(executar, 160);
+    }
+
+    function renderizarPaginacao() {
+      const container = document.getElementById("paginacaoContainer");
+      const info = document.getElementById("paginacaoInfo");
+      const controles = document.getElementById("paginacaoControles");
+      const topoMobile = document.getElementById("resumoPaginaTopo");
+
+      const total = listaFiltradaAtual.length;
+      const totalPaginas = Math.ceil(total / ITENS_POR_PAGINA);
+
+      if (topoMobile) {
+        topoMobile.textContent = total > 0
+          ? `${total} ${total === 1 ? "CEG" : "CEGs"}`
+          : "";
+      }
+
+      if (totalPaginas <= 1) {
+        container.classList.add("hidden");
+        return;
+      }
+
+      const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA + 1;
+      const fim = Math.min(paginaAtual * ITENS_POR_PAGINA, total);
+      info.textContent = `Mostrando ${inicio}–${fim} de ${total} CEGs`;
+
+      let html = `
+        <button
+          type="button"
+          onclick="irParaPagina(${paginaAtual - 1})"
+          ${paginaAtual === 1 ? "disabled" : ""}
+          aria-label="Página anterior"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border border-atelier-border bg-atelier-bg hover:bg-brand-soft hover:text-brand hover:border-brand-border text-atelier-ink transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Anterior</span>
+        </button>
+      `;
+
+      // Números de página inteligentes com reticências
+      const paginas = [];
+      for (let p = 1; p <= totalPaginas; p++) {
+        if (p === 1 || p === totalPaginas || Math.abs(p - paginaAtual) <= 1) {
+          paginas.push(p);
+        } else if (paginas[paginas.length - 1] !== "...") {
+          paginas.push("...");
+        }
+      }
+
+      paginas.forEach(p => {
+        if (p === "...") {
+          html += `<span class="px-1.5 text-xs text-atelier-faint select-none">…</span>`;
+        } else if (p === paginaAtual) {
+          html += `
+            <button type="button" aria-current="page" class="w-8 h-8 rounded-xl text-xs font-bold bg-brand text-white shadow-pill tabular-nums cursor-default">
+              ${p}
+            </button>`;
+        } else {
+          html += `
+            <button type="button" onclick="irParaPagina(${p})" class="w-8 h-8 rounded-xl text-xs font-bold bg-atelier-bg hover:bg-brand-soft text-atelier-muted hover:text-brand border border-transparent hover:border-brand-border transition active:scale-95 tabular-nums cursor-pointer">
+              ${p}
+            </button>`;
+        }
+      });
+
+      html += `
+        <button
+          type="button"
+          onclick="irParaPagina(${paginaAtual + 1})"
+          ${paginaAtual === totalPaginas ? "disabled" : ""}
+          aria-label="Próxima página"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border border-atelier-border bg-atelier-bg hover:bg-brand-soft hover:text-brand hover:border-brand-border text-atelier-ink transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+          <span class="hidden sm:inline">Próxima</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        </button>
+      `;
+
+      controles.innerHTML = html;
+      container.classList.remove("hidden");
+      atualizarIcones();
+    }
+
+    /* ==========================================
+       EXPANSÃO DE CARDS
+       ========================================== */
+    function alternarCard(elementoGatilho) {
+      const card = elementoGatilho.closest(".ceg-card");
+      if (!card) return;
+      card.classList.toggle("aberto");
+      const aberto = card.classList.contains("aberto");
+      const btn = card.querySelector("[data-card-toggle]");
+      if (btn) btn.setAttribute("aria-expanded", aberto ? "true" : "false");
+      const label = card.querySelector("[data-toggle-label]");
+      if (label) label.textContent = aberto ? "Ocultar" : "Detalhes";
+    }
+
+    function alternarTodosCards() {
+      todosExpandidos = !todosExpandidos;
+      const cards = document.querySelectorAll(".ceg-card");
+      cards.forEach(card => {
+        if (todosExpandidos) card.classList.add("aberto");
+        else card.classList.remove("aberto");
+        const btn = card.querySelector("[data-card-toggle]");
+        if (btn) btn.setAttribute("aria-expanded", todosExpandidos ? "true" : "false");
+        const label = card.querySelector("[data-toggle-label]");
+        if (label) label.textContent = todosExpandidos ? "Ocultar" : "Detalhes";
+      });
+
+      const btn = document.getElementById("btnExpandirTodos");
+      if (btn) {
+        btn.innerHTML = todosExpandidos
+          ? `<i data-lucide="minimize-2" class="w-3.5 h-3.5"></i><span>Recolher todos</span>`
+          : `<i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span>Expandir todos</span>`;
+        atualizarIcones();
+      }
+    }
+
+    /* ==========================================
+       RENDERIZAÇÃO DE PARCELAS E CARDS DA GRADE
+       ========================================== */
+    function montarParcelasGrid(parcelas) {
+      if (!parcelas || parcelas.length === 0) return "";
+      let html = `<div class="space-y-2">`;
+
+      parcelas.forEach(p => {
+        let corLinha = "";
+        let badgeStatus = "";
+        let clickAttr = "";
+
+        if (p.pago) {
+          corLinha = "bg-sage-soft/75 border-sage-border/90 text-atelier-ink";
+          badgeStatus = `
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-atelier-surface text-sage border border-sage-border shrink-0">
+              <i data-lucide="check" class="w-2.5 h-2.5"></i>
+              Pago
+            </span>`;
+        } else if (p.vencida) {
+          corLinha = "bg-berry-soft/85 border-berry-border hover:border-berry text-atelier-ink cursor-pointer hover:-translate-y-0.5 active:scale-[0.99]";
+          badgeStatus = `
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-atelier-surface text-berry border border-berry-border shrink-0">
+              <i data-lucide="alert-triangle" class="w-2.5 h-2.5"></i>
+              Multa acionada
+            </span>`;
+          clickAttr = `onclick="event.stopPropagation(); abrirModalPagamento()" title="Prazo vencido! Clique para ver dados de pagamento"`;
+        } else {
+          corLinha = "bg-honey-soft/85 border-honey-border hover:border-honey text-atelier-ink cursor-pointer hover:-translate-y-0.5 active:scale-[0.99]";
+          badgeStatus = `
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-atelier-surface text-honey border border-honey-border shrink-0">
+              <i data-lucide="clock" class="w-2.5 h-2.5"></i>
+              A pagar
+            </span>`;
+          clickAttr = `onclick="event.stopPropagation(); abrirModalPagamento()" title="Clique para ver dados de pagamento"`;
+        }
+
+        const tituloLower = String(p.titulo).toLowerCase();
+        let iconeTopo = "calendar";
+        let labelTopo = `Prazo: ${p.prazo}`;
+
+        if (tituloLower.includes("frete inter")) {
+          iconeTopo = "plane";
+          labelTopo = "Frete Inter";
+        } else if (tituloLower.includes("frete")) {
+          iconeTopo = "truck";
+          labelTopo = "Frete Nacional";
+        } else if (tituloLower.includes("taxa")) {
+          iconeTopo = "landmark";
+          labelTopo = "Taxa";
+        }
+
+        html += `
+          <div ${clickAttr} class="border rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 transition-all duration-200 ${corLinha}">
+            <div class="min-w-0">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-atelier-muted block truncate">
+                <i data-lucide="${iconeTopo}" class="w-3 h-3 shrink-0"></i>
+                <span class="truncate">${labelTopo}</span>
+              </span>
+              <span class="font-bold text-sm text-atelier-ink tabular-nums block mt-0.5">${p.valor}</span>
+            </div>
+            ${badgeStatus}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      return html;
+    }
+
+    function renderizarCards(lista) {
+      const resultadosDiv = document.getElementById("resultados");
+      resultadosDiv.innerHTML = "";
+
+      if (lista.length === 0) {
+        resultadosDiv.innerHTML = `
+          <div class="col-span-full bg-atelier-surface p-10 rounded-[26px] text-center border border-atelier-border shadow-card reveal-up">
+            <div class="w-14 h-14 rounded-2xl bg-atelier-bg text-atelier-muted border border-atelier-border flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="inbox" class="w-6 h-6"></i>
+            </div>
+            <p class="font-display font-bold text-atelier-ink text-base">Nenhuma CEG neste filtro</p>
+            <p class="text-xs text-atelier-muted mt-1">Selecione outra aba acima para visualizar seus demais pedidos.</p>
+          </div>`;
+        atualizarIcones();
+        return;
+      }
+
+      lista.forEach((item, index) => {
+        const isTudoPago = item.resumoPago === "Pago";
+        const temVencida = item.parcelas && item.parcelas.some(p => p.vencida && !p.pago);
+        const resumoQtd = calcularResumoQtdItens(item);
+
+        // Status financeiro
+        let badgeFinanceiro = "";
+        let pontoStatus = "";
+        if (isTudoPago) {
+          pontoStatus = "bg-sage";
+          badgeFinanceiro = `
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-sage bg-sage-soft border border-sage-border px-2.5 py-0.5 rounded-full">
+              <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+              Tudo Pago
+            </span>`;
+        } else if (temVencida) {
+          pontoStatus = "bg-berry";
+          badgeFinanceiro = `
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-berry bg-berry-soft border border-berry-border px-2.5 py-0.5 rounded-full">
+              <i data-lucide="alert-triangle" class="w-3 h-3"></i>
+              Multa Acionada
+            </span>`;
+        } else {
+          pontoStatus = "bg-honey";
+          badgeFinanceiro = `
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-honey bg-honey-soft border border-honey-border px-2.5 py-0.5 rounded-full">
+              <i data-lucide="clock" class="w-3 h-3"></i>
+              A Pagar
+            </span>`;
+        }
+
+        // Badge Nacional / Internacional
+        const badgeTipo = item.tipo === "inter"
+          ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-mist-deep bg-mist-soft border border-mist-border px-2 py-0.5 rounded-md">
+               <i data-lucide="globe-2" class="w-3 h-3"></i>
+               Inter
+             </span>`
+          : `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-atelier-muted bg-atelier-bg border border-atelier-border px-2 py-0.5 rounded-md">
+               <i data-lucide="map-pin" class="w-3 h-3"></i>
+               Nacional
+             </span>`;
+
+        // Tag discreta de envio no card
+        let miniBadgeEnvio = "";
+        if (item.statusEnvio === "recebido") {
+          miniBadgeEnvio = `
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-sage bg-sage-soft border border-sage-border px-2 py-0.5 rounded-md">
+              <i data-lucide="truck" class="w-3 h-3"></i>
+              Enviado
+            </span>`;
+        } else if (item.statusEnvio === "solicitado") {
+          miniBadgeEnvio = `
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-honey bg-honey-soft border border-honey-border px-2 py-0.5 rounded-md">
+              <i data-lucide="send" class="w-3 h-3"></i>
+              Solicitado
+            </span>`;
+        } else if (item.statusEnvio === "solicitar") {
+          miniBadgeEnvio = `
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-brand-deep bg-brand-soft border border-brand-border px-2 py-0.5 rounded-md">
+              <i data-lucide="bell-ring" class="w-3 h-3"></i>
+              Solicitar Envio
+            </span>`;
+        }
+
+        // Banner informativo dentro da área expandida (não clicável)
+        let bannerEnvioHTML = "";
+        if (item.statusEnvio === "recebido") {
+          bannerEnvioHTML = `
+            <div class="mb-3 bg-sage-soft/80 border border-sage-border text-sage px-3 py-2.5 rounded-xl text-[11px] font-medium flex items-start gap-2">
+              <i data-lucide="truck" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i>
+              <span><strong class="font-bold">Itens enviados!</strong> Confira o código de rastreio na planilha da GOM.</span>
+            </div>`;
+        } else if (item.statusEnvio === "solicitado") {
+          bannerEnvioHTML = `
+            <div class="mb-3 bg-honey-soft/80 border border-honey-border text-honey px-3 py-2.5 rounded-xl text-[11px] font-medium flex items-start gap-2">
+              <i data-lucide="send" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i>
+              <span><strong class="font-bold">Envio já solicitado!</strong> Sua solicitação foi encaminhada para a GOM.</span>
+            </div>`;
+        } else if (item.statusEnvio === "solicitar") {
+          const limiteTexto = item.prazoEnvio ? `até <strong class="font-bold">${item.prazoEnvio}</strong>` : `até a data limite`;
+          const chegadaTexto = item.dataChegada ? ` (chegou em ${item.dataChegada})` : "";
+          bannerEnvioHTML = `
+            <div class="mb-3 bg-brand-soft/80 border border-brand-border text-brand-deep px-3 py-2.5 rounded-xl text-[11px] font-medium flex items-start gap-2">
+              <i data-lucide="bell-ring" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i>
+              <span><strong class="font-bold">Chegou na GOM${chegadaTexto}!</strong> Solicitar envio ${limiteTexto}.</span>
+            </div>`;
+        }
+
+        // Conteúdo interno (subitens para Inter ou parcelas diretas para Nacional)
+        let conteudoInternoHTML = "";
+        if (item.tipo === "inter" && item.subItens && item.subItens.length > 0) {
+          conteudoInternoHTML = `<div class="space-y-2.5">`;
+          item.subItens.forEach((sub, idx) => {
+            conteudoInternoHTML += `
+              <div class="bg-atelier-bg/75 border border-atelier-border/80 rounded-xl p-2.5">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="w-5 h-5 rounded-md bg-atelier-surface border border-atelier-border text-atelier-ink text-[10px] font-bold inline-flex items-center justify-center shrink-0">${idx + 1}</span>
+                  <span class="text-xs font-bold text-atelier-ink truncate">${sub.nomeItem}</span>
+                </div>
+                ${montarParcelasGrid(sub.parcelas)}
+              </div>
+            `;
+          });
+          conteudoInternoHTML += `</div>`;
+        } else {
+          conteudoInternoHTML = montarParcelasGrid(item.parcelas);
+        }
+
+        const cegNomeEscapado = String(item.ceg || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const userEscapado = String(item.user || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const atraso = Math.min(index * 45, 360);
+        const classeAberto = todosExpandidos ? "aberto" : "";
+
+        resultadosDiv.innerHTML += `
+          <article class="ceg-card ceg-card-anim ${classeAberto} bg-atelier-surface rounded-2xl border border-atelier-border shadow-card flex flex-col overflow-hidden" style="animation-delay: ${atraso}ms;">
+
+            <!-- Área Principal do Card (Compacta e Clicável) -->
+            <div
+              data-card-toggle
+              role="button"
+              tabindex="0"
+              aria-expanded="${todosExpandidos ? "true" : "false"}"
+              onclick="alternarCard(this)"
+              onkeypress="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); alternarCard(this); }"
+              class="p-4 sm:p-5 cursor-pointer select-none flex flex-col gap-3">
+
+              <!-- Linha 1: Tipo + Status Financeiro -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${badgeTipo}
+                  ${miniBadgeEnvio}
+                </div>
+                ${badgeFinanceiro}
+              </div>
+
+              <!-- Linha 2: Nome da CEG em destaque + Resumo dos Itens -->
+              <div class="min-w-0">
+                <h3 class="font-display text-[17px] font-bold text-atelier-ink leading-snug line-clamp-2" title="${item.ceg}">
+                  ${item.ceg}
+                </h3>
+                <div class="mt-2 flex items-center gap-2 text-xs text-atelier-muted">
+                  <span class="inline-flex items-center gap-1 font-bold text-atelier-ink bg-atelier-bg border border-atelier-border/80 px-2 py-0.5 rounded-md shrink-0">
+                    <i data-lucide="tag" class="w-3 h-3 text-brand"></i>
+                    <span>${resumoQtd.qtdTexto}</span>
+                  </span>
+                  <span class="truncate" title="${resumoQtd.descricao}">${resumoQtd.descricao}</span>
+                </div>
+              </div>
+
+              <!-- Linha 3: Status de Andamento + Botão Discreto de Expandir -->
+              <div class="pt-3 mt-0.5 border-t border-atelier-subtle flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full ${pontoStatus} shrink-0"></span>
+                  <span class="text-xs font-medium text-atelier-muted truncate" title="Status: ${item.statusCeg}">
+                    ${item.statusCeg || "Em andamento"}
+                  </span>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-atelier-muted shrink-0">
+                  <span data-toggle-label>${todosExpandidos ? "Ocultar" : "Detalhes"}</span>
+                  <span class="seta-indicador w-6 h-6 rounded-lg bg-atelier-bg border border-atelier-border flex items-center justify-center text-atelier-muted">
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Área Expandida (Animada e Coordenada) -->
+            <div class="detalhes-wrapper">
+              <div class="detalhes-inner">
+                <div class="detalhes-stagger px-4 pb-4 sm:px-5 sm:pb-5 pt-3.5 border-t border-atelier-border/80 bg-atelier-bg/45">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] text-atelier-muted min-w-0 truncate">
+                      <i data-lucide="user-round" class="w-3.5 h-3.5 text-atelier-faint shrink-0"></i>
+                      <strong class="text-atelier-ink font-semibold truncate">${item.user}</strong>
+                    </span>
+
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); abrirModalFoto('${cegNomeEscapado}', '${item.tipo}', '${userEscapado}')"
+                      class="inline-flex items-center gap-1.5 bg-atelier-surface hover:bg-brand-soft text-atelier-ink hover:text-brand font-bold text-[11px] px-2.5 py-1.5 rounded-lg border border-atelier-border hover:border-brand-border transition-all cursor-pointer active:scale-95 shrink-0">
+                      <i data-lucide="camera" class="w-3.5 h-3.5 text-brand"></i>
+                      <span>Ver Fotos</span>
+                    </button>
+                  </div>
+
+                  ${bannerEnvioHTML}
+                  ${conteudoInternoHTML}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      atualizarIcones();
+    }
+
+    /* ==========================================
+       MODAL DE PAGAMENTO & UPLOAD DE COMPROVANTE
+       ========================================== */
     function atualizarNomeArquivoComprovante(input) {
       const labelNome = document.getElementById("nomeArquivoSelecionado");
       if (!labelNome) return;
       if (input && input.files && input.files.length > 0) {
         labelNome.textContent = input.files[0].name;
-        labelNome.className = "text-xs text-bh-lilac-deep font-extrabold truncate max-w-full text-center sm:text-left";
+        labelNome.className = "text-xs text-brand-deep font-bold truncate max-w-full text-center sm:text-left";
       } else {
-        labelNome.textContent = "Nenhum arquivo selecionado (JPG, PNG ou PDF)";
-        labelNome.className = "text-xs text-slate-500 font-semibold truncate max-w-full text-center sm:text-left";
+        labelNome.textContent = "Nenhum arquivo escolhido";
+        labelNome.className = "text-xs text-atelier-muted font-medium truncate max-w-full text-center sm:text-left";
       }
     }
 
@@ -1164,17 +1938,17 @@
               let nomeExibicao = `${item.ceg} (${p.titulo})`;
               let nomeSeguro = nomeExibicao.replace(/"/g, '&quot;');
               let tagVencida = p.vencida
-                ? `<span class="text-[10px] font-extrabold text-bh-pink-deep bg-bh-pink-soft px-2 py-0.5 rounded-full">Multa</span>`
+                ? `<span class="text-[10px] font-bold text-berry bg-berry-soft border border-berry-border px-1.5 py-0.5 rounded-md shrink-0">Multa</span>`
                 : ``;
 
               htmlItens += `
-                <label class="flex items-center justify-between gap-2 bg-bh-cream/70 hover:bg-bh-pink-soft/40 p-2.5 rounded-xl border border-purple-100/80 hover:border-bh-pink transition-all cursor-pointer">
+                <label class="flex items-center justify-between gap-2.5 bg-atelier-surface hover:bg-brand-soft/45 px-3 py-2.5 rounded-xl border border-atelier-border hover:border-brand-border transition-all cursor-pointer">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <input type="checkbox" value="${valorNum}" data-nome="${nomeSeguro}" onchange="atualizarSomaCarrinho()" class="checkbox-pagamento w-4 h-4 accent-rose-400 rounded cursor-pointer shrink-0">
-                    <span class="text-xs font-bold text-bh-ink truncate">${nomeExibicao}</span>
+                    <input type="checkbox" value="${valorNum}" data-nome="${nomeSeguro}" onchange="atualizarSomaCarrinho()" class="checkbox-pagamento w-4 h-4 accent-[#D46282] rounded cursor-pointer shrink-0">
+                    <span class="text-xs font-semibold text-atelier-ink truncate">${nomeExibicao}</span>
                     ${tagVencida}
                   </div>
-                  <span class="text-xs font-extrabold text-bh-pink-deep tabular-nums shrink-0">${p.valor}</span>
+                  <span class="text-xs font-bold text-atelier-ink tabular-nums shrink-0">${p.valor}</span>
                 </label>
               `;
             }
@@ -1184,11 +1958,11 @@
 
       if (contadorPendentes === 0) {
         containerLista.innerHTML = `
-          <div class="text-center py-5">
-            <div class="w-10 h-10 rounded-2xl bg-bh-mint-soft text-bh-mint-deep flex items-center justify-center mx-auto mb-2">
-              <i data-lucide="party-popper" class="w-5 h-5"></i>
+          <div class="text-center py-6">
+            <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage border border-sage-border flex items-center justify-center mx-auto mb-2">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
             </div>
-            <p class="text-xs font-bold text-slate-500">Nenhum item pendente encontrado! Tudo em dia.</p>
+            <p class="text-xs font-semibold text-atelier-muted">Nenhum item pendente encontrado. Tudo em dia!</p>
           </div>`;
         if (btnSelTodos) btnSelTodos.classList.add("hidden");
       } else {
@@ -1196,11 +1970,11 @@
         if (btnSelTodos) btnSelTodos.classList.remove("hidden");
       }
 
-      atualizarSomaCarrinho();
+      atualizarSomaCarrinho(false);
       abrirModalSuave("modalPagamento");
     }
 
-    function atualizarSomaCarrinho() {
+    function atualizarSomaCarrinho(animar = true) {
       const todos = document.querySelectorAll(".checkbox-pagamento");
       const checkboxes = document.querySelectorAll(".checkbox-pagamento:checked");
       let soma = 0;
@@ -1208,8 +1982,24 @@
         soma += parseFloat(cb.value) || 0;
       });
 
-      const formatado = soma.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-      document.getElementById("valorTotalSelecionado").textContent = formatado;
+      const formatado = soma.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      const valorEl = document.getElementById("valorTotalSelecionado");
+      if (valorEl) {
+        valorEl.textContent = formatado;
+        if (animar) {
+          valorEl.classList.remove("value-pop");
+          void valorEl.offsetWidth;
+          valorEl.classList.add("value-pop");
+        }
+      }
+
+      const qtdLabel = document.getElementById("qtdSelecionadaLabel");
+      if (qtdLabel) {
+        const n = checkboxes.length;
+        qtdLabel.textContent = n === 0
+          ? "Nenhum item selecionado"
+          : `${n} ${n === 1 ? "parcela selecionada" : "parcelas selecionadas"}`;
+      }
 
       const btnSelTodos = document.getElementById("btnSelecionarTodosPag");
       if (btnSelTodos && todos.length > 0) {
@@ -1249,8 +2039,8 @@
 
       btn.disabled = true;
       btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Enviando...</span>`;
-      statusDiv.className = "mt-3 text-xs font-extrabold text-center py-2.5 px-3.5 rounded-xl bg-bh-yellow-soft text-bh-yellow-deep border border-amber-200 flex items-center justify-center gap-2";
-      statusDiv.innerHTML = `<i data-lucide="upload-cloud" class="w-4 h-4 animate-bounce"></i><span>Enviando comprovante... Aguarde</span>`;
+      statusDiv.className = "mt-3 text-xs font-bold text-center py-2.5 px-3.5 rounded-xl bg-honey-soft text-honey border border-honey-border flex items-center justify-center gap-2";
+      statusDiv.innerHTML = `<i data-lucide="upload-cloud" class="w-4 h-4 animate-bounce"></i><span>Enviando comprovante para o sistema...</span>`;
       atualizarIcones();
 
       const reader = new FileReader();
@@ -1279,8 +2069,14 @@
           }
 
           if (resJson.sucesso) {
-            statusDiv.className = "mt-3 text-xs font-extrabold text-center py-3 px-4 rounded-xl bg-bh-mint-soft text-bh-mint-deep border border-bh-mint flex items-center justify-center gap-2 anim-success";
-            statusDiv.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Comprovante enviado com sucesso!</span>`;
+            statusDiv.className = "mt-3 text-xs font-bold text-center py-3 px-4 rounded-xl bg-sage-soft text-sage border border-sage-border flex items-center justify-center gap-2.5 success-pop";
+            statusDiv.innerHTML = `
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" opacity="0.25"></circle>
+                <path class="check-path" d="M8 12.5l2.5 2.5L16 9.5"></path>
+              </svg>
+              <span>Comprovante enviado com sucesso!</span>
+            `;
             fileInput.value = "";
             atualizarNomeArquivoComprovante(fileInput);
             mostrarToast("Comprovante enviado com sucesso!", "sucesso");
@@ -1289,7 +2085,7 @@
           }
         } catch (err) {
           console.error(err);
-          statusDiv.className = "mt-3 text-xs font-extrabold text-center py-2.5 px-3.5 rounded-xl bg-bh-pink-soft text-bh-pink-deep border border-bh-pink flex items-center justify-center gap-2";
+          statusDiv.className = "mt-3 text-xs font-bold text-center py-2.5 px-3.5 rounded-xl bg-berry-soft text-berry border border-berry-border flex items-center justify-center gap-2";
           statusDiv.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i><span>Erro ao enviar: ${err.message}</span>`;
           mostrarToast("Não foi possível enviar o comprovante.", "erro");
         } finally {
@@ -1305,6 +2101,9 @@
       fecharModalSuave("modalPagamento");
     }
 
+    /* ==========================================
+       MODAL DE ENVIO
+       ========================================== */
     function abrirModalEnvio() {
       abrirModalSuave("modalEnvio");
     }
@@ -1313,10 +2112,13 @@
       fecharModalSuave("modalEnvio");
     }
 
+    /* ==========================================
+       MODAL DE FOTOS DO SET
+       ========================================== */
     async function abrirModalFoto(cegNome, tipoCeg, userName) {
       const conteudoDiv = document.getElementById("conteudoFotoModal");
       document.getElementById("tituloModalFoto").innerHTML = `
-        <span class="w-9 h-9 rounded-2xl bg-white border border-bh-pink/70 text-bh-pink-deep flex items-center justify-center shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-brand-soft text-brand border border-brand-border flex items-center justify-center shrink-0">
           <i data-lucide="camera" class="w-4 h-4"></i>
         </span>
         <span class="truncate">${cegNome}</span>
@@ -1325,10 +2127,10 @@
 
       conteudoDiv.innerHTML = `
         <div class="py-12 text-center">
-          <div class="w-12 h-12 rounded-2xl bg-bh-pink-soft text-bh-pink-deep flex items-center justify-center mx-auto mb-3 border border-bh-pink/60">
-            <i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i>
+          <div class="w-12 h-12 rounded-2xl bg-brand-soft text-brand border border-brand-border flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i>
           </div>
-          <p class="text-xs text-bh-pink-deep font-extrabold">Carregando fotos dos itens...</p>
+          <p class="text-xs font-bold text-atelier-ink">Carregando fotos dos itens...</p>
         </div>`;
       atualizarIcones();
 
@@ -1341,10 +2143,10 @@
       } catch (e) {
         conteudoDiv.innerHTML = `
           <div class="py-10 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-2.5">
-              <i data-lucide="image-off" class="w-6 h-6"></i>
+            <div class="w-12 h-12 rounded-2xl bg-berry-soft text-berry border border-berry-border flex items-center justify-center mx-auto mb-2.5">
+              <i data-lucide="image-off" class="w-5 h-5"></i>
             </div>
-            <p class="text-sm font-bold text-rose-500">Não foi possível carregar as fotos.</p>
+            <p class="text-sm font-bold text-berry">Não foi possível carregar as fotos.</p>
           </div>`;
         atualizarIcones();
       }
@@ -1355,19 +2157,19 @@
       if (!arquivos || arquivos.length === 0) {
         conteudoDiv.innerHTML = `
           <div class="py-10 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-bh-lilac-soft text-bh-lilac-deep flex items-center justify-center mx-auto mb-2.5">
-              <i data-lucide="images" class="w-6 h-6"></i>
+            <div class="w-12 h-12 rounded-2xl bg-atelier-surface text-atelier-muted border border-atelier-border flex items-center justify-center mx-auto mb-2.5">
+              <i data-lucide="images" class="w-5 h-5"></i>
             </div>
-            <p class="text-sm font-bold text-slate-500">Nenhuma foto encontrada para esta CEG.</p>
+            <p class="text-sm font-semibold text-atelier-muted">Nenhuma foto encontrada para esta CEG.</p>
           </div>`;
         atualizarIcones();
         return;
       }
 
       let html = `
-        <div class="inline-flex items-center gap-1.5 bg-bh-blue-soft/80 border border-bh-blue text-bh-blue-deep text-[11px] font-bold px-3.5 py-1.5 rounded-full mb-1">
-          <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-          <span>Toque na imagem para abrir em tela cheia e dar zoom</span>
+        <div class="inline-flex items-center gap-1.5 bg-atelier-surface border border-atelier-border text-atelier-muted text-[11px] font-semibold px-3 py-1.5 rounded-full">
+          <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-brand"></i>
+          <span>Toque na imagem para abrir em tela cheia</span>
         </div>`;
 
       arquivos.forEach((arq) => {
@@ -1376,17 +2178,17 @@
         const nomeArquivo = nomeBruto.replace(/\.[^/.]+$/, "").trim();
 
         const etiquetaHTML = nomeArquivo && !/^img[\s_-]*\d+/i.test(nomeArquivo) && !/^\d+$/.test(nomeArquivo)
-          ? `<div class="inline-flex items-center gap-1.5 bg-bh-pink-soft border border-bh-pink/70 text-bh-pink-deep font-extrabold text-xs px-3 py-1 rounded-full mb-3">
+          ? `<div class="inline-flex items-center gap-1.5 bg-brand-soft border border-brand-border text-brand-deep font-bold text-xs px-3 py-1 rounded-full mb-3">
                <i data-lucide="tag" class="w-3 h-3"></i>
                <span>${nomeArquivo}</span>
              </div>`
           : ``;
 
         html += `
-          <div class="foto-card bg-white p-3.5 rounded-3xl border border-purple-100/80 shadow-xs text-center">
+          <div class="foto-card bg-atelier-surface p-3.5 rounded-2xl border border-atelier-border shadow-card text-center">
             ${etiquetaHTML}
-            <a href="${url}" target="_blank" rel="noopener noreferrer" title="Clique para abrir e dar zoom" class="block overflow-hidden rounded-2xl bg-bh-cream">
-              <img src="${url}" class="w-full h-auto max-h-[56vh] object-contain mx-auto rounded-2xl" alt="${nomeArquivo || 'Foto do Set'}" loading="lazy">
+            <a href="${url}" target="_blank" rel="noopener noreferrer" title="Clique para abrir e dar zoom" class="block overflow-hidden rounded-xl bg-atelier-bg">
+              <img src="${url}" class="w-full h-auto max-h-[56vh] object-contain mx-auto rounded-xl" alt="${nomeArquivo || 'Foto do Set'}" loading="lazy">
             </a>
           </div>`;
       });
@@ -1398,6 +2200,9 @@
       fecharModalSuave("modalFoto");
     }
 
+    /* ==========================================
+       CÓPIA COM FEEDBACK ANIMADO
+       ========================================== */
     function copiarTexto(elementId, mensagemSucesso, botaoOrigem) {
       const texto = document.getElementById(elementId).textContent;
 
@@ -1433,361 +2238,6 @@
         temp.remove();
         aplicarFeedback();
       }
-    }
-
-    function filtrarResultados(filtro) {
-      filtroAtual = filtro;
-
-      const estilosInativos = {
-        todos: "text-slate-600 hover:bg-slate-100 hover:text-bh-ink",
-        nacionais: "text-slate-600 hover:bg-bh-blue-soft hover:text-bh-blue-deep",
-        inters: "text-slate-600 hover:bg-bh-lilac-soft hover:text-bh-lilac-deep",
-        pendentes: "text-slate-600 hover:bg-bh-yellow-soft hover:text-bh-yellow-deep",
-        nagom: "text-slate-600 hover:bg-bh-pink-soft hover:text-bh-pink-deep",
-        recebidos: "text-slate-600 hover:bg-bh-mint-soft hover:text-bh-mint-deep"
-      };
-
-      const estilosAtivos = {
-        todos: "bg-bh-ink text-white shadow-sm",
-        nacionais: "bg-bh-blue-deep text-white shadow-sm",
-        inters: "bg-bh-lilac-deep text-white shadow-sm",
-        pendentes: "bg-amber-500 text-white shadow-sm",
-        nagom: "bg-bh-pink-deep text-white shadow-sm",
-        recebidos: "bg-bh-mint-deep text-white shadow-sm"
-      };
-
-      Object.keys(estilosInativos).forEach(chave => {
-        const btn = document.getElementById(`btn-${chave}`);
-        if (!btn) return;
-        const base = "filtro-btn shrink-0 inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-2xl transition-all duration-200 cursor-pointer active:scale-95";
-        btn.className = chave === filtro
-          ? `${base} font-extrabold ${estilosAtivos[chave]}`
-          : `${base} font-bold ${estilosInativos[chave]}`;
-      });
-
-      let filtrados = cacheDados;
-      if (filtro === "nacionais") {
-        filtrados = cacheDados.filter(i => i.tipo === "nacional");
-      } else if (filtro === "inters") {
-        filtrados = cacheDados.filter(i => i.tipo === "inter");
-      } else if (filtro === "pendentes") {
-        filtrados = cacheDados.filter(i => i.resumoPago !== "Pago");
-      } else if (filtro === "nagom") {
-        filtrados = cacheDados.filter(i => i.statusEnvio === "solicitar" || i.statusEnvio === "solicitado");
-      } else if (filtro === "recebidos") {
-        filtrados = cacheDados.filter(i => i.statusEnvio === "recebido");
-      }
-
-      const bannerNaGom = document.getElementById("bannerSolicitarNaGom");
-      if (bannerNaGom) {
-        if (filtro === "nagom" && filtrados.length > 0) {
-          bannerNaGom.classList.remove("hidden");
-        } else {
-          bannerNaGom.classList.add("hidden");
-        }
-      }
-
-      renderizarCards(filtrados);
-    }
-
-    function alternarCard(elementoHeader) {
-      const card = elementoHeader.closest(".ceg-card");
-      if (!card) return;
-      card.classList.toggle("aberto");
-      const expandido = card.classList.contains("aberto");
-      elementoHeader.setAttribute("aria-expanded", expandido ? "true" : "false");
-    }
-
-    function alternarTodosCards() {
-      todosExpandidos = !todosExpandidos;
-      const cards = document.querySelectorAll(".ceg-card");
-      cards.forEach(card => {
-        if (todosExpandidos) card.classList.add("aberto");
-        else card.classList.remove("aberto");
-        const hdr = card.querySelector("[data-card-toggle]");
-        if (hdr) hdr.setAttribute("aria-expanded", todosExpandidos ? "true" : "false");
-      });
-
-      const btn = document.getElementById("btnExpandirTodos");
-      if (btn) {
-        btn.innerHTML = todosExpandidos
-          ? `<i data-lucide="minimize-2" class="w-3.5 h-3.5"></i><span>Recolher todos</span>`
-          : `<i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i><span>Expandir todos</span>`;
-        atualizarIcones();
-      }
-    }
-
-    function montarParcelasGrid(parcelas) {
-      if (!parcelas || parcelas.length === 0) return "";
-      let html = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">`;
-
-      parcelas.forEach(p => {
-        let corParcela = "";
-        let badgeParcela = "";
-        let acionadorClick = "";
-
-        if (p.pago) {
-          corParcela = "bg-bh-mint-soft/80 border-bh-mint text-bh-mint-deep";
-          badgeParcela = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/95 text-bh-mint-deep border border-bh-mint/80 shadow-2xs">
-              <i data-lucide="check" class="w-3 h-3"></i>
-              Pago
-            </span>`;
-        } else if (p.vencida) {
-          corParcela = "bg-bh-pink-soft/90 border-bh-pink text-bh-pink-deep hover:bg-bh-pink/35 hover:border-bh-pink-deep/50 cursor-pointer hover:-translate-y-0.5 hover:shadow-xs active:scale-[0.98]";
-          badgeParcela = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-bh-pink-deep border border-bh-pink shadow-2xs">
-              <i data-lucide="alert-triangle" class="w-3 h-3"></i>
-              Multa acionada
-            </span>`;
-          acionadorClick = `onclick="abrirModalPagamento()" title="Prazo vencido! Clique para ver dados de pagamento"`;
-        } else {
-          corParcela = "bg-bh-yellow-soft/95 border-amber-200/90 text-bh-yellow-deep hover:bg-bh-yellow/70 hover:border-amber-300 cursor-pointer hover:-translate-y-0.5 hover:shadow-xs active:scale-[0.98]";
-          badgeParcela = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-bh-yellow-deep border border-amber-200 shadow-2xs">
-              <i data-lucide="clock" class="w-3 h-3"></i>
-              A pagar
-            </span>`;
-          acionadorClick = `onclick="abrirModalPagamento()" title="Clique para ver dados de pagamento"`;
-        }
-
-        const tituloLower = String(p.titulo).toLowerCase();
-        let iconeTopo = "calendar";
-        let textoTopo = `Prazo: ${p.prazo}`;
-
-        if (tituloLower.includes("frete inter")) {
-          iconeTopo = "plane";
-          textoTopo = "Frete Inter";
-        } else if (tituloLower.includes("frete")) {
-          iconeTopo = "truck";
-          textoTopo = "Frete Nacional";
-        } else if (tituloLower.includes("taxa")) {
-          iconeTopo = "landmark";
-          textoTopo = "Taxa";
-        }
-
-        html += `
-          <div ${acionadorClick} class="border rounded-2xl p-3.5 flex justify-between sm:flex-col sm:items-start items-center gap-2 transition-all duration-200 ${corParcela}">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold opacity-85">
-              <i data-lucide="${iconeTopo}" class="w-3.5 h-3.5 shrink-0"></i>
-              <span>${textoTopo}</span>
-            </span>
-            <div class="flex items-center justify-between w-auto sm:w-full sm:mt-1 gap-2">
-              <span class="font-display font-bold text-[15px] tabular-nums underline decoration-dotted underline-offset-4">${p.valor}</span>
-              ${badgeParcela}
-            </div>
-          </div>
-        `;
-      });
-
-      html += `</div>`;
-      return html;
-    }
-
-    function renderizarCards(lista) {
-      const resultadosDiv = document.getElementById("resultados");
-      resultadosDiv.innerHTML = "";
-
-      if (lista.length === 0) {
-        resultadosDiv.innerHTML = `
-          <div class="bg-white/85 backdrop-blur-md p-8 rounded-[28px] text-center border border-purple-100 shadow-soft card-anim">
-            <div class="w-14 h-14 rounded-2xl bg-bh-lilac-soft text-bh-lilac-deep flex items-center justify-center mx-auto mb-3 border border-bh-lilac/70">
-              <i data-lucide="inbox" class="w-7 h-7"></i>
-            </div>
-            <p class="font-display font-bold text-bh-ink text-sm">Nenhuma CEG neste filtro</p>
-            <p class="text-xs text-slate-400 mt-1">Experimente selecionar outra categoria acima.</p>
-          </div>`;
-        atualizarIcones();
-        return;
-      }
-
-      lista.forEach((item, index) => {
-        const isTudoPago = item.resumoPago === "Pago";
-        const temVencida = item.parcelas && item.parcelas.some(p => p.vencida && !p.pago);
-
-        let badgeGeral = "";
-        let faixaLateral = "";
-        if (isTudoPago) {
-          faixaLateral = "bg-bh-mint";
-          badgeGeral = `
-            <span class="inline-flex items-center gap-1 bg-bh-mint-soft text-bh-mint-deep border border-bh-mint text-[11px] font-extrabold px-3 py-1 rounded-full">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-              Tudo Pago
-            </span>`;
-        } else if (temVencida) {
-          faixaLateral = "bg-bh-pink-deep";
-          badgeGeral = `
-            <span class="inline-flex items-center gap-1 bg-bh-pink-soft text-bh-pink-deep border border-bh-pink text-[11px] font-extrabold px-3 py-1 rounded-full animate-pulse">
-              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
-              Multa Acionada
-            </span>`;
-        } else {
-          faixaLateral = "bg-amber-300";
-          badgeGeral = `
-            <span class="inline-flex items-center gap-1 bg-bh-yellow-soft text-bh-yellow-deep border border-amber-200 text-[11px] font-extrabold px-3 py-1 rounded-full">
-              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-              A Pagar
-            </span>`;
-        }
-
-        let badgeTipo = item.tipo === "inter"
-          ? `<span class="inline-flex items-center gap-1 bg-bh-lilac-soft text-bh-lilac-deep border border-bh-lilac text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-               <i data-lucide="globe-2" class="w-3 h-3"></i>
-               Inter
-             </span>`
-          : `<span class="inline-flex items-center gap-1 bg-bh-blue-soft text-bh-blue-deep border border-bh-blue text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-               <i data-lucide="map-pin" class="w-3 h-3"></i>
-               Nacional
-             </span>`;
-
-        let miniBadgeEnvio = "";
-        if (item.statusEnvio === "recebido") {
-          miniBadgeEnvio = `
-            <span class="inline-flex items-center gap-1 bg-bh-mint-soft text-bh-mint-deep border border-bh-mint text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-              <i data-lucide="truck" class="w-3 h-3"></i>
-              Enviado
-            </span>`;
-        } else if (item.statusEnvio === "solicitado") {
-          miniBadgeEnvio = `
-            <span class="inline-flex items-center gap-1 bg-bh-yellow-soft text-bh-yellow-deep border border-amber-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-              <i data-lucide="send" class="w-3 h-3"></i>
-              Envio Solicitado
-            </span>`;
-        } else if (item.statusEnvio === "solicitar") {
-          miniBadgeEnvio = `
-            <span class="inline-flex items-center gap-1 bg-bh-pink-soft text-bh-pink-deep border border-bh-pink text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
-              <i data-lucide="bell-ring" class="w-3 h-3"></i>
-              Solicitar Envio!
-            </span>`;
-        }
-
-        let bannerEnvioHTML = "";
-        if (item.statusEnvio === "recebido") {
-          bannerEnvioHTML = `
-            <div class="mb-3.5 bg-bh-mint-soft/90 border border-bh-mint text-bh-mint-deep px-4 py-3 rounded-2xl text-xs font-semibold flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-xl bg-white text-bh-mint-deep flex items-center justify-center shrink-0 shadow-2xs">
-                <i data-lucide="truck" class="w-4 h-4"></i>
-              </span>
-              <span><strong class="font-extrabold">Itens enviados!</strong> Confira o código de rastreio na planilha da GOM.</span>
-            </div>`;
-        } else if (item.statusEnvio === "solicitado") {
-          bannerEnvioHTML = `
-            <div class="mb-3.5 bg-bh-yellow-soft/90 border border-amber-200 text-bh-yellow-deep px-4 py-3 rounded-2xl text-xs font-semibold flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-xl bg-white text-bh-yellow-deep flex items-center justify-center shrink-0 shadow-2xs">
-                <i data-lucide="send" class="w-4 h-4"></i>
-              </span>
-              <span><strong class="font-extrabold">Envio já solicitado!</strong> Sua solicitação de envio já foi encaminhada para a GOM.</span>
-            </div>`;
-        } else if (item.statusEnvio === "solicitar") {
-          const limiteTexto = item.prazoEnvio ? `até a data limite (<strong class="font-extrabold">${item.prazoEnvio}</strong>)` : `até a data limite`;
-          const chegadaTexto = item.dataChegada ? ` (chegou em ${item.dataChegada})` : "";
-          bannerEnvioHTML = `
-            <div class="mb-3.5 bg-bh-pink-soft/90 border border-bh-pink text-bh-pink-deep px-4 py-3 rounded-2xl text-xs font-semibold flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-xl bg-white text-bh-pink-deep flex items-center justify-center shrink-0 shadow-2xs">
-                <i data-lucide="bell-ring" class="w-4 h-4"></i>
-              </span>
-              <span><strong class="font-extrabold">A CEG chegou na GOM${chegadaTexto}!</strong> Solicitar envio ${limiteTexto}.</span>
-            </div>`;
-        }
-
-        let conteudoInternoHTML = "";
-        if (item.tipo === "inter" && item.subItens && item.subItens.length > 0) {
-          conteudoInternoHTML = `<div class="space-y-3">`;
-          item.subItens.forEach((sub, idx) => {
-            conteudoInternoHTML += `
-              <div class="bg-bh-cream/90 border border-purple-100 rounded-2xl p-3.5">
-                <div class="flex items-center justify-between mb-2.5">
-                  <span class="text-xs font-extrabold text-bh-ink flex items-center gap-2">
-                    <span class="bg-bh-lilac text-bh-lilac-deep w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-extrabold shrink-0">${idx + 1}</span>
-                    <i data-lucide="tag" class="w-3.5 h-3.5 text-bh-pink-deep shrink-0"></i>
-                    <span>Item: <span class="text-bh-pink-deep">${sub.nomeItem}</span></span>
-                  </span>
-                </div>
-                ${montarParcelasGrid(sub.parcelas)}
-              </div>
-            `;
-          });
-          conteudoInternoHTML += `</div>`;
-        } else {
-          conteudoInternoHTML = montarParcelasGrid(item.parcelas);
-        }
-
-        const cegNomeEscapado = String(item.ceg || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-        const userEscapado = String(item.user || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-        const tituloPrincipal = item.tipo === "inter" && item.itemResumo ? item.itemResumo : item.item;
-        const atrasoAnimacao = Math.min(index * 45, 360);
-        const classeAberto = todosExpandidos ? "aberto" : "";
-
-        resultadosDiv.innerHTML += `
-          <article class="ceg-card card-anim ${classeAberto} bg-white/95 backdrop-blur-md rounded-[26px] shadow-soft border border-purple-100/90 relative overflow-hidden" style="animation-delay: ${atrasoAnimacao}ms;">
-            <!-- Filete lateral de status -->
-            <div class="absolute left-0 top-0 bottom-0 w-1.5 ${faixaLateral}"></div>
-
-            <!-- Cabeçalho clicável do card -->
-            <div
-              data-card-toggle
-              role="button"
-              tabindex="0"
-              aria-expanded="${todosExpandidos ? "true" : "false"}"
-              onclick="alternarCard(this)"
-              onkeypress="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); alternarCard(this); }"
-              class="p-4 pl-5 md:p-5 md:pl-6 flex flex-col md:flex-row justify-between md:items-center gap-3 cursor-pointer select-none">
-
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-bh-pink-deep bg-bh-pink-soft border border-bh-pink/70 px-3 py-0.5 rounded-full">
-                    ${item.ceg}
-                  </span>
-                  ${badgeTipo}
-                  ${miniBadgeEnvio}
-                </div>
-                <h3 class="font-display text-base md:text-lg font-bold text-bh-ink mt-2 flex items-center gap-2 leading-snug">
-                  <i data-lucide="tag" class="w-4 h-4 text-bh-lilac-deep shrink-0"></i>
-                  <span class="break-words">Itens: ${tituloPrincipal}</span>
-                </h3>
-              </div>
-
-              <div class="flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-purple-50">
-                <div class="flex items-center gap-2">
-                  ${badgeGeral}
-                  <span class="seta-indicador text-slate-400 bg-bh-cream w-8 h-8 flex items-center justify-center rounded-xl border border-purple-100 shrink-0">
-                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                  </span>
-                </div>
-                <p class="text-xs text-slate-500 inline-flex items-center gap-1.5 font-semibold">
-                  <i data-lucide="package" class="w-3.5 h-3.5 text-bh-blue-deep"></i>
-                  <span>Status: <strong class="text-bh-ink">${item.statusCeg}</strong></span>
-                </p>
-              </div>
-            </div>
-
-            <!-- Área expansível -->
-            <div class="detalhes-wrapper">
-              <div class="detalhes-inner">
-                <div class="px-4 pl-5 pb-5 md:px-5 md:pl-6 md:pb-6 pt-3.5 border-t border-purple-100/80 bg-gradient-to-b from-bh-cream/50 to-white">
-                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-3.5">
-                    <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-purple-100/80">
-                      <i data-lucide="user-round" class="w-3.5 h-3.5 text-bh-lilac-deep"></i>
-                      <span>Joiner: <strong class="text-bh-ink">${item.user}</strong></span>
-                    </span>
-                    <button
-                      type="button"
-                      onclick="event.stopPropagation(); abrirModalFoto('${cegNomeEscapado}', '${item.tipo}', '${userEscapado}')"
-                      class="inline-flex items-center gap-1.5 bg-bh-pink-soft hover:bg-bh-pink/55 text-bh-pink-deep font-extrabold px-3.5 py-1.5 rounded-xl border border-bh-pink/80 transition-all cursor-pointer active:scale-95 shadow-2xs">
-                      <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                      <span>Ver Foto dos Itens</span>
-                    </button>
-                  </div>
-                  ${bannerEnvioHTML}
-                  ${conteudoInternoHTML}
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      });
-
-      atualizarIcones();
     }
   </script>
 </body>
