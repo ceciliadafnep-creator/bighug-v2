@@ -1351,86 +1351,36 @@ async function carregarEquipePublica() {
       return;
     }
     container.innerHTML = equipe.map((m, idx) => {
-      const temLink = Boolean(m.twitterUrl && m.twitterUrl.trim());
-      const urlPerfil = temLink
-        ? (/^https?:\/\//i.test(m.twitterUrl.trim()) ? m.twitterUrl.trim() : `https://x.com/${m.twitterUrl.trim().replace(/^@/, "")}`)
-        : "";
-      const handleX = temLink
-        ? urlPerfil.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "@").replace(/\/$/, "")
-        : "";
+      const linkSalvo = String(m.twitterUrl || "").trim();
+      const descLimpa = String(m.descricao || "").trim();
+      const handleDaDesc = /^@[A-Za-z0-9_]+$/.test(descLimpa) ? descLimpa.slice(1) : "";
 
+      let urlPerfil = "";
+      if (linkSalvo) {
+        urlPerfil = /^https?:\/\//i.test(linkSalvo)
+          ? linkSalvo
+          : `https://x.com/${linkSalvo.replace(/^@/, "")}`;
+      } else if (handleDaDesc) {
+        urlPerfil = `https://x.com/${handleDaDesc}`;
+      }
+
+      const temLink = Boolean(urlPerfil);
       const tagAbertura = temLink
-        ? `<a href="${urlPerfil}" target="_blank" rel="noopener noreferrer" data-ripple onclick="SoundFX.play('click')" aria-label="Abrir perfil de ${m.nome} no X" class="team-card team-card-clickable ceg-card-enter group relative overflow-hidden bg-white rounded-[28px] border border-soft-border p-6 text-center flex flex-col items-center cursor-pointer" style="--delay: ${Math.min(idx * 70, 350)}ms;">`
-        : `<div class="team-card ceg-card-enter group relative overflow-hidden bg-white rounded-[28px] border border-soft-border p-6 text-center flex flex-col items-center" style="--delay: ${Math.min(idx * 70, 350)}ms;">`;
+        ? `<a href="${urlPerfil}" target="_blank" rel="noopener noreferrer" data-ripple onclick="SoundFX.play('click')" aria-label="Abrir perfil de ${m.nome} no X" class="team-card team-card-clickable ceg-card-enter group bg-white rounded-3xl border border-soft-border p-6 text-center flex flex-col items-center cursor-pointer" style="--delay: ${Math.min(idx * 70, 350)}ms;">`
+        : `<div class="team-card ceg-card-enter bg-white rounded-3xl border border-soft-border p-6 text-center flex flex-col items-center" style="--delay: ${Math.min(idx * 70, 350)}ms;">`;
       const tagFechamento = temLink ? `</a>` : `</div>`;
 
       return `
         ${tagAbertura}
-          <div class="team-card-ribbon absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-soft-pink-pastel via-soft-yellow-pastel to-soft-lilac-pastel"></div>
-
-          <div class="relative mb-3.5">
-            <div class="team-avatar-ring w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-soft-pink-pastel via-soft-yellow-pastel to-soft-blue-pastel transition-transform duration-300">
-              ${m.fotoUrl
-                ? `<img src="${m.fotoUrl}" alt="${m.nome}" class="w-full h-full rounded-full object-cover bg-white border-2 border-white">`
-                : `<div class="w-full h-full rounded-full bg-soft-pink-soft border-2 border-white flex items-center justify-center">${SOFT_ICONS.user}</div>`}
-            </div>
-            ${temLink ? `
-              <span class="team-sparkle-badge absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white border border-soft-pink-border shadow-card flex items-center justify-center text-soft-pink-deep">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-              </span>` : ``}
-          </div>
-
-          <h3 class="font-display text-[17px] font-semibold text-soft-ink group-hover:text-soft-pink-deep transition-colors">${m.nome}</h3>
-
+          ${m.fotoUrl
+            ? `<img src="${m.fotoUrl}" alt="${m.nome}" class="team-avatar w-24 h-24 rounded-full object-cover border-2 border-soft-pink-border mb-3.5 shadow-card">`
+            : `<div class="team-avatar w-24 h-24 rounded-full bg-soft-pink-soft border-2 border-soft-pink-border flex items-center justify-center mb-3.5">${SOFT_ICONS.user}</div>`}
+          <h3 class="font-display text-base font-semibold text-soft-ink group-hover:text-soft-pink-deep transition-colors">${m.nome}</h3>
           ${m.funcao ? `<span class="text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-3 py-0.5 rounded-full mt-1.5">${m.funcao}</span>` : ``}
-
-          ${m.descricao ? `<p class="text-xs text-soft-muted mt-3 leading-relaxed">${m.descricao}</p>` : ``}
-
-          ${temLink ? `
-            <div class="mt-auto pt-4 w-full flex justify-center">
-              <span class="team-x-pill inline-flex items-center gap-1.5 text-[11px] font-bold text-soft-blue-deep bg-soft-blue-soft/80 group-hover:bg-soft-pink-soft group-hover:text-soft-pink-deep border border-soft-blue-border group-hover:border-soft-pink-border px-3.5 py-1.5 rounded-full transition-colors">
-                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-                <span class="truncate max-w-[140px]">${handleX}</span>
-                <svg class="team-arrow w-3 h-3 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="none">
-                  <path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </div>` : ``}
+          ${m.descricao ? `<p class="text-xs text-soft-muted group-hover:text-soft-pink-deep transition-colors mt-3 leading-relaxed">${m.descricao}</p>` : ``}
         ${tagFechamento}`;
     }).join("");
   } catch (e) {
     container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-bold text-soft-pink-deep">Não foi possível carregar a equipe agora.</div>`;
-  }
-}
-
-async function carregarFeedbacksPublicos() {
-  const container = document.getElementById("listaFeedbacksPublicos");
-  if (!container) return;
-  container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-semibold text-soft-muted">Carregando feedbacks...</div>`;
-  try {
-    const res = await fetch(`${API_URL_INTER}?action=feedbacks&t=${Date.now()}`);
-    const lista = await res.json();
-    if (!Array.isArray(lista) || lista.length === 0) {
-      container.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-soft-border p-8 text-center text-xs font-semibold text-soft-muted">Nenhum feedback publicado ainda.</div>`;
-      return;
-    }
-    feedbacksPublicosCache = lista.map(f => ({ url: f.url, nome: f.autor || f.legenda || "Feedback BigHug" }));
-    container.innerHTML = lista.map((fb, idx) => `
-      <div class="foto-card group bg-white p-3.5 rounded-3xl border border-soft-border shadow-card flex flex-col gap-2.5" style="--delay: ${Math.min(idx * 65, 360)}ms;">
-        <button type="button" onclick="abrirLightbox(feedbacksPublicosCache, ${idx}, this.querySelector('img'))" class="relative w-full overflow-hidden rounded-2xl bg-soft-bg cursor-zoom-in block">
-          <img src="${fb.url}" alt="${fb.autor || 'Feedback'}" class="w-full h-64 object-cover rounded-2xl" loading="lazy">
-        </button>
-        ${(fb.autor || fb.legenda) ? `
-          <div class="px-1 text-left">
-            ${fb.autor ? `<p class="text-xs font-bold text-soft-pink-deep">${fb.autor}</p>` : ``}
-            ${fb.legenda ? `<p class="text-xs text-soft-muted mt-0.5 leading-relaxed">${fb.legenda}</p>` : ``}
-          </div>` : ``}
-      </div>`).join("");
-  } catch (e) {
-    container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-bold text-soft-pink-deep">Não foi possível carregar os feedbacks agora.</div>`;
   }
 }
