@@ -1,4 +1,4 @@
-/* Lógica Principal: Consulta, Navegação entre Páginas, Filtros, Paginação, Pagamentos e Envio */
+/* Lógica Principal: Consulta, Navegação entre Páginas, Filtros, Paginação, Pagamentos, Envio e Conteúdo Público */
 let cacheDados = [];
 let listaFiltradaAtual = [];
 let filtroAtual = "todos";
@@ -8,6 +8,7 @@ let ultimoTotalCarrinho = 0;
 let transicaoGradeTimer = null;
 let previewComprovanteDataUrl = null;
 let paginaInternaAtual = null;
+let feedbacksPublicosCache = [];
 
 document.addEventListener("DOMContentLoaded", () => {
   const mapaFiltroIcones = {
@@ -44,6 +45,9 @@ document.addEventListener("keydown", (e) => {
     fecharModalPagamento();
     fecharModalFoto();
     fecharModalEnvio();
+    fecharModalSuave("modalAdminLogin");
+    fecharModalSuave("modalAdminConfirm");
+    fecharModalSuave("modalVerComprovante");
   }
 });
 
@@ -56,8 +60,12 @@ async function abrirPaginaInterna(pagina) {
   const hero = document.getElementById("heroSection");
   const estadoInicial = document.getElementById("estadoInicial");
   const paginaInterna = document.getElementById("paginaInterna");
+  const painelAdmin = document.getElementById("painelAdmin");
   const views = ["repasses", "equipe", "feedbacks"];
 
+  if (painelAdmin && !painelAdmin.classList.contains("hidden")) {
+    painelAdmin.classList.add("hidden");
+  }
   if (hero && !hero.classList.contains("hidden")) {
     hero.classList.add("is-leaving");
   }
@@ -93,6 +101,9 @@ async function abrirPaginaInterna(pagina) {
     });
   }
 
+  if (pagina === "equipe") carregarEquipePublica();
+  if (pagina === "feedbacks") carregarFeedbacksPublicos();
+
   window.scrollTo({ top: 0, behavior: prefereMovimentoReduzido() ? "auto" : "smooth" });
 }
 
@@ -103,6 +114,7 @@ async function voltarParaInicio() {
   const hero = document.getElementById("heroSection");
   const estadoInicial = document.getElementById("estadoInicial");
   const paginaInterna = document.getElementById("paginaInterna");
+  const painelAdmin = document.getElementById("painelAdmin");
   const barraVoltar = document.getElementById("barraVoltarResultados");
   const painelResumo = document.getElementById("painelResumo");
   const resultadosDiv = document.getElementById("resultados");
@@ -112,7 +124,8 @@ async function voltarParaInicio() {
   const jaNoInicio =
     hero && !hero.classList.contains("hidden") &&
     estadoInicial && !estadoInicial.classList.contains("hidden") &&
-    (!paginaInterna || paginaInterna.classList.contains("hidden"));
+    (!paginaInterna || paginaInterna.classList.contains("hidden")) &&
+    (!painelAdmin || painelAdmin.classList.contains("hidden"));
 
   if (jaNoInicio) {
     window.scrollTo({ top: 0, behavior: prefereMovimentoReduzido() ? "auto" : "smooth" });
@@ -121,6 +134,9 @@ async function voltarParaInicio() {
 
   SoundFX.play("back");
 
+  if (painelAdmin && !painelAdmin.classList.contains("hidden")) {
+    painelAdmin.classList.add("is-leaving");
+  }
   if (paginaInterna && !paginaInterna.classList.contains("hidden")) {
     paginaInterna.classList.add("is-leaving");
   }
@@ -142,6 +158,10 @@ async function voltarParaInicio() {
 
   await aguardar(220);
 
+  if (painelAdmin) {
+    painelAdmin.classList.add("hidden");
+    painelAdmin.classList.remove("is-leaving");
+  }
   if (paginaInterna) {
     paginaInterna.classList.add("hidden");
     paginaInterna.classList.remove("is-leaving");
@@ -298,6 +318,7 @@ async function buscarItens() {
   const textoUsuario = document.getElementById("textoUsuarioConsultado");
   const estadoInicial = document.getElementById("estadoInicial");
   const paginaInterna = document.getElementById("paginaInterna");
+  const painelAdmin = document.getElementById("painelAdmin");
   const paginacaoContainer = document.getElementById("paginacaoContainer");
   const btnBuscar = document.getElementById("btnBuscar");
 
@@ -311,6 +332,9 @@ async function buscarItens() {
 
   SoundFX.play("click");
 
+  if (painelAdmin && !painelAdmin.classList.contains("hidden")) {
+    painelAdmin.classList.add("hidden");
+  }
   if (paginaInterna && !paginaInterna.classList.contains("hidden")) {
     paginaInterna.classList.add("hidden");
   }
@@ -1310,4 +1334,60 @@ function abrirModalEnvio() {
 
 function fecharModalEnvio() {
   fecharModalSuave("modalEnvio");
+}
+
+/* ==========================================
+   CARREGAMENTO PÚBLICO: EQUIPE & FEEDBACKS
+   ========================================== */
+async function carregarEquipePublica() {
+  const container = document.getElementById("listaEquipePublica");
+  if (!container) return;
+  container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-semibold text-soft-muted">Carregando equipe...</div>`;
+  try {
+    const res = await fetch(`${API_URL_INTER}?action=equipe&t=${Date.now()}`);
+    const equipe = await res.json();
+    if (!Array.isArray(equipe) || equipe.length === 0) {
+      container.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-soft-border p-8 text-center text-xs font-semibold text-soft-muted">Nossa equipe está sendo atualizada no painel administrativo!</div>`;
+      return;
+    }
+    container.innerHTML = equipe.map((m, idx) => `
+      <div class="ceg-card-enter bg-white rounded-3xl border border-soft-border shadow-card p-6 text-center flex flex-col items-center" style="--delay: ${Math.min(idx * 70, 350)}ms;">
+        ${m.fotoUrl
+          ? `<img src="${m.fotoUrl}" alt="${m.nome}" class="w-24 h-24 rounded-full object-cover border-2 border-soft-pink-border mb-3.5 shadow-card">`
+          : `<div class="w-24 h-24 rounded-full bg-soft-pink-soft border-2 border-soft-pink-border flex items-center justify-center mb-3.5">${SOFT_ICONS.user}</div>`}
+        <h3 class="font-display text-base font-semibold text-soft-ink">${m.nome}</h3>
+        ${m.funcao ? `<span class="text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-3 py-0.5 rounded-full mt-1.5">${m.funcao}</span>` : ``}
+        ${m.descricao ? `<p class="text-xs text-soft-muted mt-3 leading-relaxed">${m.descricao}</p>` : ``}
+      </div>`).join("");
+  } catch (e) {
+    container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-bold text-soft-pink-deep">Não foi possível carregar a equipe agora.</div>`;
+  }
+}
+
+async function carregarFeedbacksPublicos() {
+  const container = document.getElementById("listaFeedbacksPublicos");
+  if (!container) return;
+  container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-semibold text-soft-muted">Carregando feedbacks...</div>`;
+  try {
+    const res = await fetch(`${API_URL_INTER}?action=feedbacks&t=${Date.now()}`);
+    const lista = await res.json();
+    if (!Array.isArray(lista) || lista.length === 0) {
+      container.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-soft-border p-8 text-center text-xs font-semibold text-soft-muted">Nenhum feedback publicado ainda.</div>`;
+      return;
+    }
+    feedbacksPublicosCache = lista.map(f => ({ url: f.url, nome: f.autor || f.legenda || "Feedback BigHug" }));
+    container.innerHTML = lista.map((fb, idx) => `
+      <div class="foto-card group bg-white p-3.5 rounded-3xl border border-soft-border shadow-card flex flex-col gap-2.5" style="--delay: ${Math.min(idx * 65, 360)}ms;">
+        <button type="button" onclick="abrirLightbox(feedbacksPublicosCache, ${idx}, this.querySelector('img'))" class="relative w-full overflow-hidden rounded-2xl bg-soft-bg cursor-zoom-in block">
+          <img src="${fb.url}" alt="${fb.autor || 'Feedback'}" class="w-full h-64 object-cover rounded-2xl" loading="lazy">
+        </button>
+        ${(fb.autor || fb.legenda) ? `
+          <div class="px-1 text-left">
+            ${fb.autor ? `<p class="text-xs font-bold text-soft-pink-deep">${fb.autor}</p>` : ``}
+            ${fb.legenda ? `<p class="text-xs text-soft-muted mt-0.5 leading-relaxed">${fb.legenda}</p>` : ``}
+          </div>` : ``}
+      </div>`).join("");
+  } catch (e) {
+    container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-bold text-soft-pink-deep">Não foi possível carregar os feedbacks agora.</div>`;
+  }
 }
