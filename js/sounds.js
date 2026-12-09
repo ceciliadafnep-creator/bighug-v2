@@ -64,6 +64,11 @@ const SoundFX = (() => {
       case "filter":
         tone({ freq: 620, endFreq: 760, duration: 0.065, type: "triangle", volume: 0.038 });
         break;
+      case "loaded":
+        tone({ freq: 659, duration: 0.08, delay: 0, type: "sine", volume: 0.036 });
+        tone({ freq: 880, duration: 0.09, delay: 0.06, type: "sine", volume: 0.038 });
+        tone({ freq: 1174, duration: 0.14, delay: 0.12, type: "triangle", volume: 0.032 });
+        break;
       case "expand":
         tone({ freq: 494, duration: 0.075, delay: 0, type: "sine", volume: 0.036 });
         tone({ freq: 659, duration: 0.09, delay: 0.045, type: "sine", volume: 0.04 });
