@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Big Hug CEGs | Consulta de claims</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path class="f" d="M12 21s-7.5-4.7-9.4-9.3A5.3 5.3 0 0 1 12 6.1a5.3 5.3 0 0 1 9.4 5.6C19.5 16.3 12 21 12 21z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path class="f" d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M3 10h18M7 15h3"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="4"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</defs></svg>
+
+<div class="estrelas" aria-hidden="true">
+  <span style="left:8%;top:12%">✦</span><span style="left:88%;top:9%;animation-delay:-2s">♡</span>
+  <span style="left:94%;top:48%;animation-delay:-4s">✧</span><span style="left:4%;top:62%;animation-delay:-1s">♡</span>
+  <span style="left:80%;top:86%;animation-delay:-3s">✦</span><span style="left:16%;top:90%;animation-delay:-5s">✧</span>
+</div>
+
+<header class="topo">
+  <a class="marca" href="./" aria-label="Big Hug, início"><span class="marca__logo" aria-hidden="true"><i></i><i></i></span>Big Hug</a>
+  <span class="demo">modo demonstração · dados fictícios</span>
+</header>
+
+<main class="pagina">
+  <section class="hero">
+    <h1 class="hero__titulo">Big Hug <span>CEGs</span></h1>
+    <p class="hero__texto">Digite seu <strong>@</strong> para ver seus itens, prazos e o andamento das suas CEGs. Toque nas CEGs para abrir os detalhes.</p>
+    <form id="busca" class="busca" role="search">
+      <label class="busca__campo"><span class="sr">Seu @</span>
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="entrada" type="text" placeholder="@seu_user" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <button class="btn btn--rosa" type="submit">Buscar <svg class="ic f" aria-hidden="true"><use href="#i-heart"/></svg></button>
+    </form>
+    <p class="dica">Para testar, use <button class="link" data-demo="mochi_demo">@mochi_demo</button> ou <button class="link" data-demo="luna_demo">@luna_demo</button></p>
+  </section>
+
+  <div id="carregando" class="carregando" role="status" hidden>
+    <div class="coracoes" aria-hidden="true"><svg class="ic f"><use href="#i-heart"/></svg><svg class="ic f"><use href="#i-heart"/></svg><svg class="ic f"><use href="#i-heart"/></svg></div>
+    <p>Procurando seus itens…</p>
+  </div>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+
+  <section id="painel" hidden>
+    <div class="resumo">
+      <div class="chip chip--rosa"><b id="nTotal">0</b><span>CEGs</span></div>
+      <div class="chip chip--azul"><b id="nQuitadas">0</b><span>quitadas</span></div>
+      <button class="chip chip--creme chip--btn" id="abrirPag"><b id="nPend">0</b><span>a pagar <svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></span></button>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar CEGs">
+      <div class="filtros__lista">
+        <button class="pilula" data-f="todos" aria-pressed="true">Todas</button>
+        <button class="pilula" data-f="nacionais" aria-pressed="false">Nacionais</button>
+        <button class="pilula" data-f="inters" aria-pressed="false">Internacionais</button>
+        <button class="pilula" data-f="pendentes" aria-pressed="false">A pagar</button>
+        <button class="pilula" data-f="nagom" aria-pressed="false">Na GOM</button>
+        <button class="pilula" data-f="recebidos" aria-pressed="false">Enviados</button>
+      </div>
+      <button id="expandir" class="link">Expandir todos</button>
+    </div>
+    <button id="bannerEnvio" class="faixa" hidden><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> Toque aqui para solicitar o envio dos seus itens</button>
+  </section>
+  <div id="resultados" class="resultados"></div>
+</main>
+
+<dialog id="dlgPag" class="modal" aria-labelledby="tPag">
+  <button class="modal__x" data-fechar aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+  <h2 id="tPag"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg> Como pagar</h2>
+  <p class="mudo">1. Marque o que você está pagando:</p>
+  <div id="listaPag" class="listaPag"></div>
+  <div class="duas">
+    <div class="caixa caixa--rosa"><b>Chave Pix</b>
+      <div class="copia"><span id="pix">chave-pix@exemplo.com</span><button class="btn btn--mini" data-copiar="pix" aria-label="Copiar chave Pix"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+      <small>Titular e banco aparecerão aqui.</small></div>
+    <div class="caixa caixa--azul"><b>Pagar com cartão?</b>
+      <div class="copia"><span id="zap">+55 00 00000-0000</span><button class="btn btn--mini" data-copiar="zap" aria-label="Copiar número"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+      <small>Chame no WhatsApp.</small></div>
+  </div>
+  <div class="caixa caixa--lilas"><b>2. Anexar comprovante (JPG, PNG ou PDF)</b>
+    <input id="arquivo" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf">
+    <p id="statusPag" class="status" hidden></p></div>
+  <div class="acoes"><button class="btn btn--suave" data-fechar>Cancelar</button><button id="enviarPag" class="btn btn--rosa">Confirmar pagamento</button></div>
+</dialog>
+
+<dialog id="dlgFoto" class="modal" aria-labelledby="tFoto">
+  <button class="modal__x" data-fechar aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+  <h2 id="tFoto"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg> <span id="tFotoNome">Fotos</span></h2>
+  <div id="fotos" class="fotos"></div>
+  <div class="acoes"><button class="btn btn--rosa" data-fechar>Fechar</button></div>
+</dialog>
+
+<dialog id="dlgEnvio" class="modal modal--p" aria-labelledby="tEnv">
+  <button class="modal__x" data-fechar aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+  <h2 id="tEnv"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> Solicitar envio</h2>
+  <p class="mudo">Com qual GOM você quer solicitar?</p>
+  <div class="duas">
+    <a class="gom gom--rosa" href="#" data-demo-link><b>Haney</b><span>SP</span></a>
+    <a class="gom gom--lilas" href="#" data-demo-link><b>Rena</b><span>RJ</span></a>
+  </div>
+  <p class="status" id="statusEnv" hidden>Os formulários reais serão ligados depois.</p>
+  <div class="acoes"><button class="btn btn--suave" data-fechar>Cancelar</button></div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
