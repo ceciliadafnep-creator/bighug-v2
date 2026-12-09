@@ -59,7 +59,6 @@ async function voltarParaInicio() {
   const estadoInicial = document.getElementById("estadoInicial");
   const inputEl = document.getElementById("userInput");
 
-  // Saída suave da tela de resultados
   if (barraVoltar && !barraVoltar.classList.contains("hidden")) {
     barraVoltar.classList.add("is-leaving");
   }
@@ -93,7 +92,6 @@ async function voltarParaInicio() {
   alternarBannerNaGom(false);
   resultadosDiv.innerHTML = "";
 
-  // Reexibe a tela inicial com entrada suave
   if (estadoInicial) {
     estadoInicial.classList.remove("hidden", "is-leaving");
     const cardsIniciais = estadoInicial.querySelectorAll(".welcome-card-anim");
@@ -357,6 +355,7 @@ async function buscarItens() {
       }
     });
 
+    SoundFX.play("loaded");
     painelResumo.classList.remove("hidden");
     atualizarContadoresFiltros();
     animarEntradaPainelResumo();
