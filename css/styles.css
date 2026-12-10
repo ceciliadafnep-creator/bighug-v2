@@ -707,46 +707,22 @@ body {
 /* ==========================================
    IDENTIDADE DA MARCA (HERO) & MODAL REGRAS
    ========================================== */
-.brand-lockup {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0.25rem 0.25rem 0.1rem;
-}
-
-.brand-row-top {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-}
-
-.brand-row-bottom {
-  display: inline-flex;
-  padding-left: clamp(2.4rem, 6.5vw, 3.6rem);
-  margin-top: -0.06em;
-}
-
-.brand-word {
-  font-family: 'Outfit', 'Nunito', sans-serif;
-  font-size: clamp(3rem, 7.5vw, 4.4rem);
+.brand-wordmark {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
   font-weight: 700;
-  color: #1F171C;
-  letter-spacing: -0.04em;
-  line-height: 0.96;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  background: linear-gradient(135deg, #C94A74 0%, #E86A95 52%, #F28AAD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  padding: 0.05em 0.12em 0.18em 0.04em;
 }
 
-.brand-cegs-badge {
-  font-family: 'Outfit', 'Nunito', sans-serif;
-  font-size: clamp(0.68rem, 1.5vw, 0.78rem);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #C94A74;
-  background-color: #FFE0EB;
-  border: 1px solid #F7C2D5;
-  padding: 0.24rem 0.68rem;
-  border-radius: 9999px;
-  line-height: 1;
-  margin-top: 0.35rem;
+.brand-cegs-tag {
+  box-shadow: 0 4px 12px -6px rgba(242, 123, 160, 0.35);
 }
 
 .regras-section {
