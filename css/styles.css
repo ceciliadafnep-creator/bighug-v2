@@ -869,6 +869,12 @@ body {
 /* ==========================================
    LOJINHA BIG HUG: ITENS À VENDA
    ========================================== */
+[data-ripple],
+.vendas-tab-btn {
+  position: relative;
+  overflow: hidden;
+}
+
 .vendas-tab-btn {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
               background-color 0.22s ease,
@@ -876,24 +882,6 @@ body {
               color 0.2s ease,
               box-shadow 0.24s ease;
   -webkit-tap-highlight-color: transparent;
-}
-
-.vendas-tab-btn:active {
-  transform: scale(0.96);
-}
-
-.vendas-card {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.22s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .vendas-card:hover {
-    transform: translateY(-4px);
-    border-color: #EBBFD0;
-    box-shadow: 0 12px 26px -10px rgba(155, 86, 118, 0.24);
-  }
 }
 
 .vendas-price-pill {
