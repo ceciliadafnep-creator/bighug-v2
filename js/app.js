@@ -45,6 +45,7 @@ document.addEventListener("keydown", (e) => {
     fecharModalPagamento();
     fecharModalFoto();
     fecharModalEnvio();
+    fecharModalRegras();
     fecharModalSuave("modalAdminLogin");
     fecharModalSuave("modalAdminConfirm");
     fecharModalSuave("modalVerComprovante");
@@ -1335,6 +1336,15 @@ function abrirModalEnvio() {
 
 function fecharModalEnvio() {
   fecharModalSuave("modalEnvio");
+}
+
+function abrirModalRegras() {
+  SoundFX.play("click");
+  abrirModalSuave("modalRegras");
+}
+
+function fecharModalRegras() {
+  fecharModalSuave("modalRegras");
 }
 
 /* ==========================================
