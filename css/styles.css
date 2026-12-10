@@ -643,6 +643,8 @@ body {
    CARDS DA EQUIPE (SOFT KAWAII + TOQUE/HOVER)
    ========================================== */
 .team-card {
+  position: relative;
+  overflow: hidden;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.25s ease,
@@ -672,10 +674,168 @@ body {
   }
 }
 
-/* Feedback tátil imediato no celular e no clique */
 .team-card-clickable:active {
   transform: scale(0.98);
   border-color: #F27BA0;
   background-color: #FFF2F6;
   transition-duration: 0.1s;
+}
+
+/* ==========================================
+   GRID DE CEGs NO FORMULÁRIO DE REPASSES
+   ========================================== */
+.rep-ceg-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease,
+              box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rep-ceg-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.rep-ceg-card:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   IDENTIDADE DA MARCA (HERO) & MODAL REGRAS
+   ========================================== */
+.brand-wordmark {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  background: linear-gradient(135deg, #C94A74 0%, #E86A95 52%, #F28AAD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.brand-cegs-tag {
+  box-shadow: 0 4px 12px -6px rgba(242, 123, 160, 0.35);
+}
+
+.regras-section {
+  background: #FFFFFF;
+  border: 1px solid #F1E2E8;
+  border-radius: 22px;
+  padding: 1.15rem 1.25rem;
+}
+
+.regras-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #432D3A;
+  margin-bottom: 0.65rem;
+}
+
+.regras-section-badge {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: #FFF2F6;
+  border: 1px solid #F7D2DF;
+  color: #C94A74;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.regras-list {
+  list-style: disc;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #7D6373;
+}
+
+/* Acordeão e destaques das Regras e Termos */
+.regras-accordion {
+  background: #FFFFFF;
+  border: 1px solid #F1E2E8;
+  border-radius: 22px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.regras-accordion[open] {
+  border-color: #F7D2DF;
+  box-shadow: 0 8px 22px -14px rgba(242, 123, 160, 0.35);
+}
+
+.regras-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.regras-summary::-webkit-details-marker {
+  display: none;
+}
+
+.regras-summary:hover {
+  background-color: #FFF6F9;
+}
+
+.regras-chevron {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.regras-accordion[open] .regras-chevron {
+  transform: rotate(180deg);
+}
+
+.regras-content {
+  padding: 0.25rem 1.15rem 1.15rem;
+  border-top: 1px solid #F7ECF0;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: #7D6373;
+}
+
+.regras-pill-pink {
+  display: inline-block;
+  font-weight: 800;
+  color: #C94A74;
+  background: #FFF2F6;
+  border: 1px solid #F7D2DF;
+  padding: 0.05rem 0.5rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.regras-pill-yellow {
+  display: inline-block;
+  font-weight: 800;
+  color: #A96F1A;
+  background: #FFFBF0;
+  border: 1px solid #F6E2AE;
+  padding: 0.05rem 0.5rem;
+  border-radius: 9999px;
+  white-space: nowrap;
 }
