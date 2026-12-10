@@ -1,5 +1,6 @@
-/* Módulo Público de Repasses (v1 — Registro de Repasse Combinado)
+/* Módulo Público de Repasses (v2 — Registro de Repasse Combinado)
  * - Grid visual com as CEGs cadastradas (Nacionais + Internacionais)
+ * - Seleção múltipla em chips dos itens da planilha na CEG escolhida
  * - Verificação obrigatória de pagamento na planilha antes de liberar para análise
  * - Validação de campos obrigatórios, WhatsApp e proteção contra duplicidade
  */
@@ -9,10 +10,13 @@ const RepassesPublico = (() => {
   let filtroTipoCeg = "todos";
   let buscaCeg = "";
   let cegSelecionada = null; // { nome, tipo }
+  let itensEncontrados = [];
+  let itensSelecionados = []; // [{ key, rowIndex, item }]
   let enviando = false;
   let currentRequestId = null;
 
   const ABAS_OCULTAS_FRONT = ["ctrl c", "ctrl + c", "ctrl+c", "importante !!", "inicio", "início", "menu"];
+  const KEY_CACHE_CEGS = "bh_repasses_cegs_cache_v1";
 
   function gerarRequestId() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") {
@@ -43,6 +47,32 @@ const RepassesPublico = (() => {
     const match = raw.match(/@([^\s,()]+)/);
     if (match && match[1]) return match[1].trim();
     return raw;
+  }
+
+  function extrairTokensItens(texto) {
+    const raw = String(texto || "").trim();
+    if (!raw) return [];
+    const temSeparador = /[,;\n]/.test(raw);
+    const partes = temSeparador ? raw.split(/[,;\n]+/) : [raw];
+    const tokens = [];
+
+    partes.forEach(parte => {
+      const p = String(parte || "").trim();
+      if (!p) return;
+
+      if (/\s+e\s+/i.test(p)) {
+        const sub = p.split(/\s+e\s+/i).map(s => s.trim()).filter(Boolean);
+        const todosCodigosCurtos = sub.length > 1 && sub.every(s => /^#?\d+[a-z]?$/i.test(s));
+        if (temSeparador || todosCodigosCurtos) {
+          sub.forEach(s => { if (!tokens.includes(s)) tokens.push(s); });
+          return;
+        }
+      }
+
+      if (!tokens.includes(p)) tokens.push(p);
+    });
+
+    return tokens.length > 0 ? tokens : [raw];
   }
 
   function formatarWhatsappInput(input) {
@@ -87,10 +117,27 @@ const RepassesPublico = (() => {
   async function inicializar() {
     if (!currentRequestId) currentRequestId = gerarRequestId();
     mostrarAlertaBloqueio("");
+    atualizarBotoesFiltroCeg();
+    atualizarBadgeCegSelecionada();
+    renderizarSeletorItensPlanilha();
+
     if (cegsCarregadas) {
       renderizarGridCegs();
       return;
     }
+
+    try {
+      const cachedRaw = sessionStorage.getItem(KEY_CACHE_CEGS);
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw);
+        if (parsed && Array.isArray(parsed.cegs) && (Date.now() - parsed.ts) < 5 * 60 * 1000) {
+          cegsLista = parsed.cegs;
+          cegsCarregadas = true;
+          renderizarGridCegs();
+          return;
+        }
+      }
+    } catch (e) {}
 
     const grid = document.getElementById("repCegGrid");
     if (grid) {
@@ -103,11 +150,11 @@ const RepassesPublico = (() => {
         .map(nome => ({ nome, tipo }));
 
       const reqs = [
-        fetch(`${API_URL_NACIONAL}?action=listarCegsPublicas&t=${Date.now()}`)
+        fetch(`${API_URL_NACIONAL}?action=listarCegsPublicas`)
           .then(r => r.json())
           .then(d => filtrarValidas(d.cegs, "nacional"))
           .catch(() => []),
-        fetch(`${API_URL_INTER}?action=listarCegsPublicas&t=${Date.now()}`)
+        fetch(`${API_URL_INTER}?action=listarCegsPublicas`)
           .then(r => r.json())
           .then(d => filtrarValidas(d.cegs, "inter"))
           .catch(() => [])
@@ -116,7 +163,9 @@ const RepassesPublico = (() => {
       const [nacionais, inters] = await Promise.all(reqs);
       cegsLista = [...nacionais, ...inters];
       cegsCarregadas = true;
-      atualizarBotoesFiltroCeg();
+      try {
+        sessionStorage.setItem(KEY_CACHE_CEGS, JSON.stringify({ ts: Date.now(), cegs: cegsLista }));
+      } catch (e) {}
       renderizarGridCegs();
     } catch (e) {
       if (grid) {
@@ -204,14 +253,24 @@ const RepassesPublico = (() => {
     }).join("");
   }
 
-  function selecionarCeg(idxGlobal) {
+  async function selecionarCeg(idxGlobal) {
     const item = cegsLista[idxGlobal];
     if (!item) return;
     SoundFX.play("click");
     cegSelecionada = { nome: item.nome, tipo: item.tipo };
+    itensEncontrados = [];
+    itensSelecionados = [];
+    sincronizarInputItens();
     mostrarAlertaBloqueio("");
     atualizarBadgeCegSelecionada();
     renderizarGridCegs();
+
+    const enviaNome = (document.getElementById("repEnviaNome")?.value || "").trim();
+    if (extrairUsuarioParaBusca(enviaNome).length >= 2) {
+      await carregarItensPlanilha();
+    } else {
+      renderizarSeletorItensPlanilha("Preencha o <strong>Nome + @ de quem está enviando</strong> e clique em <strong>Carregar itens</strong> (ou digite os itens manualmente se preferir).");
+    }
   }
 
   function atualizarBadgeCegSelecionada() {
@@ -228,6 +287,156 @@ const RepassesPublico = (() => {
         <strong class="text-soft-ink">${escaparHtml(cegSelecionada.nome)}</strong>
         <span class="text-[10px] px-2 py-0.5 rounded-full bg-white border border-soft-pink-border">${labelTipo}</span>
       </span>`;
+  }
+
+  function sincronizarInputItens() {
+    const inp = document.getElementById("repItens");
+    if (!inp || itensSelecionados.length === 0) return;
+    inp.value = itensSelecionados.map(x => x.item).join(", ");
+  }
+
+  async function carregarItensPlanilha() {
+    const enviaNome = (document.getElementById("repEnviaNome")?.value || "").trim();
+    const termoBusca = extrairUsuarioParaBusca(enviaNome);
+
+    if (!termoBusca || termoBusca.length < 2) {
+      SoundFX.play("error");
+      mostrarToast("Informe o @ de quem está enviando primeiro.", "aviso");
+      document.getElementById("repEnviaNome")?.focus();
+      return;
+    }
+
+    if (!cegSelecionada) {
+      SoundFX.play("error");
+      mostrarToast("Selecione uma CEG no grid antes de carregar os itens.", "aviso");
+      return;
+    }
+
+    SoundFX.play("click");
+    itensEncontrados = [];
+    itensSelecionados = [];
+    renderizarSeletorItensPlanilha(`Consultando seus itens em <strong>${escaparHtml(cegSelecionada.nome)}</strong>...`);
+
+    try {
+      const apiUrl = cegSelecionada.tipo === "inter" ? API_URL_INTER : API_URL_NACIONAL;
+      const url = `${apiUrl}?action=listarItensJoinerCeg&ceg=${encodeURIComponent(cegSelecionada.nome)}&user=${encodeURIComponent(termoBusca)}&t=${Date.now()}`;
+      const res = await fetch(url).then(r => r.json());
+
+      if (!res || !res.sucesso) {
+        renderizarSeletorItensPlanilha(escaparHtml(res?.erro || "Não foi possível carregar os itens desta CEG."));
+        return;
+      }
+
+      itensEncontrados = Array.isArray(res.itens) ? res.itens : [];
+      if (itensEncontrados.length === 0) {
+        renderizarSeletorItensPlanilha(`Nenhum item encontrado para <strong>${escaparHtml(termoBusca)}</strong> na CEG <strong>${escaparHtml(cegSelecionada.nome)}</strong>. Você também pode preencher o campo de itens abaixo.`);
+        return;
+      }
+
+      renderizarSeletorItensPlanilha();
+    } catch (e) {
+      renderizarSeletorItensPlanilha("Não foi possível consultar a planilha agora. Você pode preencher os itens manualmente abaixo.");
+    }
+  }
+
+  function alternarItemPlanilha(rowIndex, itemTexto) {
+    SoundFX.play("click");
+    const r = Number(rowIndex);
+    const it = String(itemTexto || "").trim();
+    const key = `${r}::${it}`;
+    const idx = itensSelecionados.findIndex(x => x.key === key);
+
+    if (idx !== -1) {
+      itensSelecionados.splice(idx, 1);
+    } else {
+      itensSelecionados.push({ key, rowIndex: r, item: it });
+    }
+
+    sincronizarInputItens();
+    renderizarSeletorItensPlanilha();
+  }
+
+  function limparItensPlanilha() {
+    SoundFX.play("click");
+    itensSelecionados = [];
+    const inp = document.getElementById("repItens");
+    if (inp) inp.value = "";
+    renderizarSeletorItensPlanilha();
+  }
+
+  function renderizarSeletorItensPlanilha(mensagemStatus = "") {
+    const box = document.getElementById("repChipsItensBox");
+    if (!box) return;
+
+    if (mensagemStatus) {
+      box.innerHTML = `<p class="text-[11px] text-soft-muted leading-relaxed">${mensagemStatus}</p>`;
+      return;
+    }
+
+    if (itensEncontrados.length === 0) {
+      box.innerHTML = `<p class="text-[11px] text-soft-faint">Clique em <strong>Carregar itens</strong> após informar o @ e selecionar a CEG para escolher em pílulas.</p>`;
+      return;
+    }
+
+    const selecionadosKeys = new Set(itensSelecionados.map(x => x.key));
+
+    const resumoHtml = itensSelecionados.length > 0 ? `
+      <div class="mb-2 bg-soft-pink-soft/80 border border-soft-pink-border rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+        <p class="text-[11px] text-soft-ink leading-snug">
+          <strong class="text-soft-pink-deep">Selecionados (${itensSelecionados.length}):</strong>
+          ${escaparHtml(itensSelecionados.map(x => x.item).join(", "))}
+        </p>
+        <button type="button" onclick="RepassesPublico.limparItensPlanilha()" class="text-[10px] font-bold text-soft-pink-deep underline shrink-0 cursor-pointer">Limpar</button>
+      </div>` : ``;
+
+    const gruposHtml = itensEncontrados.map(linha => {
+      const tokens = extrairTokensItens(linha.item);
+      if (tokens.length > 1) {
+        return `
+          <div class="bg-soft-bg/80 border border-soft-border rounded-2xl p-2.5 space-y-1.5">
+            <p class="text-[10px] font-bold text-soft-faint">Linha #${Number(linha.rowIndex)} • toque nos itens que deseja repassar</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${tokens.map(tok => {
+                const key = `${Number(linha.rowIndex)}::${tok}`;
+                const ativo = selecionadosKeys.has(key);
+                const tokEsc = tok.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                return `
+                  <button
+                    type="button"
+                    onclick="RepassesPublico.alternarItemPlanilha(${Number(linha.rowIndex)}, '${tokEsc}')"
+                    class="px-3 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer inline-flex items-center gap-1 ${
+                      ativo
+                        ? "bg-soft-pink text-white border-soft-pink shadow-soft-btn"
+                        : "bg-white hover:bg-soft-pink-soft text-soft-ink border-soft-border hover:border-soft-pink-border"
+                    }">
+                    <span>${escaparHtml(tok)}</span>
+                    ${ativo ? `<span class="text-[10px]">✓</span>` : ``}
+                  </button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }
+
+      const tokUnico = tokens[0] || linha.item;
+      const key = `${Number(linha.rowIndex)}::${tokUnico}`;
+      const ativo = selecionadosKeys.has(key);
+      const tokEsc = String(tokUnico).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+      return `
+        <button
+          type="button"
+          onclick="RepassesPublico.alternarItemPlanilha(${Number(linha.rowIndex)}, '${tokEsc}')"
+          class="w-full text-left px-3 py-2 rounded-2xl border text-xs font-bold transition-all cursor-pointer flex items-center justify-between gap-2 ${
+            ativo
+              ? "bg-soft-pink-soft border-soft-pink text-soft-pink-deep"
+              : "bg-soft-bg hover:bg-white border-soft-border text-soft-ink"
+          }">
+          <span class="truncate">${escaparHtml(tokUnico)}</span>
+          <span class="text-[10px] font-semibold text-soft-faint shrink-0">Linha #${Number(linha.rowIndex)} ${ativo ? "• ✓" : ""}</span>
+        </button>`;
+    }).join("");
+
+    box.innerHTML = `${resumoHtml}<div class="space-y-1.5 max-h-44 overflow-y-auto custom-scroll">${gruposHtml}</div>`;
   }
 
   async function verificarPagamentoNaPlanilha(enviaNome, cegObj) {
@@ -312,7 +521,7 @@ const RepassesPublico = (() => {
     if (!itens) {
       SoundFX.play("error");
       acionarShake(itensEl);
-      mostrarToast("Descreva os itens exatamente como estão na planilha.", "aviso");
+      mostrarToast("Selecione ou descreva os itens exatamente como estão na planilha.", "aviso");
       itensEl?.focus();
       return;
     }
@@ -416,6 +625,8 @@ const RepassesPublico = (() => {
       if (el) el.value = "";
     });
     cegSelecionada = null;
+    itensEncontrados = [];
+    itensSelecionados = [];
     buscaCeg = "";
     filtroTipoCeg = "todos";
     currentRequestId = gerarRequestId();
@@ -423,6 +634,7 @@ const RepassesPublico = (() => {
     atualizarBotoesFiltroCeg();
     atualizarBadgeCegSelecionada();
     renderizarGridCegs();
+    renderizarSeletorItensPlanilha();
 
     document.getElementById("repSucessoContainer")?.classList.add("hidden");
     document.getElementById("repFormContainer")?.classList.remove("hidden");
@@ -434,6 +646,9 @@ const RepassesPublico = (() => {
     filtrarTipo,
     atualizarBusca,
     selecionarCeg,
+    carregarItensPlanilha,
+    alternarItemPlanilha,
+    limparItensPlanilha,
     formatarWhatsappInput,
     enviarFormulario,
     novoRegistro
