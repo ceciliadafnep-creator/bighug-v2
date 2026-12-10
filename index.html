@@ -1330,44 +1330,230 @@
       </div>
 
       <!-- Estrutura pronta para receber títulos, seções e tópicos -->
-      <div id="conteudoRegrasComunidade" class="modal-stagger regras-body p-5 md:p-6 overflow-y-auto custom-scroll flex-1 bg-soft-bg/60 space-y-4" style="--m-idx: 1;">
-        <div class="bg-white rounded-3xl border border-soft-border p-7 text-center space-y-2.5">
-          <div class="w-12 h-12 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center mx-auto">
-            <svg class="w-6 h-6 text-soft-pink-deep" viewBox="0 0 24 24" fill="none">
-              <path d="M12 19.5C12 19.5 5 15 5 9.8C5 7.3 6.9 5.5 9.1 5.5C10.5 5.5 11.5 6.2 12 7.2C12.5 6.2 13.5 5.5 14.9 5.5C17.1 5.5 19 7.3 19 9.8C19 15 12 19.5 12 19.5Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/>
+      <div id="conteudoRegrasComunidade" class="modal-stagger regras-body p-4 sm:p-6 overflow-y-auto custom-scroll flex-1 bg-soft-bg/60 space-y-3" style="--m-idx: 1;">
+
+        <!-- SEÇÃO 1 -->
+        <details class="regras-accordion" open>
+          <summary class="regras-summary" onclick="SoundFX.play('click')">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="regras-section-badge">1</span>
+              <span class="font-display text-[15px] font-semibold text-soft-ink">1. Prazos e pagamentos</span>
+            </div>
+            <svg class="regras-chevron w-4 h-4 text-soft-pink-deep shrink-0" viewBox="0 0 20 20" fill="none">
+              <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
+          </summary>
+
+          <div class="regras-content space-y-3.5">
+            <p>Os prazos para pagamento sempre estarão bem claros no anúncio, também sempre relembramos nos grupos. É super importante respeitá-los para o bom andamento da compra coletiva!</p>
+
+            <div class="bg-soft-blush/80 border border-soft-pink-border rounded-2xl p-3.5 space-y-2">
+              <p class="font-display text-sm font-semibold text-soft-pink-deep">"— E se eu atrasar?"</p>
+              <p>Atraso rola multinha de <span class="regras-pill-pink">R$ 5,00</span> por dia durante uma semana.</p>
+              <p>Se passar de uma semana após o prazo e não houver pagamento do valor total, o item vai ser repassado, sem direito a reembolso. Você receberá feedback negativo e entrará em uma ''lista de caloteiros''.</p>
+            </div>
+
+            <div class="bg-soft-blue-soft/75 border border-soft-blue-border rounded-2xl px-3.5 py-2.5 text-xs text-soft-ink">
+              <strong class="text-soft-blue-deep">Formas de pagamento:</strong> PIX (sem taxa) ou Cartão (com acréscimo da operadora).
+            </div>
+
+            <div class="bg-soft-yellow-soft/85 border border-soft-yellow-border rounded-2xl p-3.5 space-y-2.5">
+              <p class="text-xs font-extrabold text-soft-yellow-deep">ATENÇÃO: Compensação de débitos (Débito cruzado).</p>
+              <ul class="regras-list">
+                <li>Quando uma pessoa deixa uma CEG em aberto, o valor que ela já pagou em outra CEG pode ser utilizado para quitar totalmente essa pendência. Dessa forma, o pagamento já realizado é direcionado para a dívida em aberto, evitando que o débito permaneça sem pagamento.</li>
+                <li>Ao utilizar o valor de uma CEG já paga para quitar uma pendência, o item referente à CEG paga deixa de ser destinado à pessoa e poderá ser repassado para outra pessoa. Nesse caso, não haverá reembolso, pois o valor pago foi utilizado para quitar a dívida pendente.</li>
+              </ul>
+              <p class="pt-2 border-t border-soft-yellow-border/70 text-xs text-soft-ink">
+                <strong class="text-soft-yellow-deep">Resumo:</strong> Manter pendências atrasadas coloca em risco os itens que você já quitou. Para evitar isso, mantenha todos os seus pagamentos em dia ou comunique-se com as ADMs antes dos prazos vencerem.
+              </p>
+            </div>
           </div>
-          <p class="font-display text-base font-semibold text-soft-ink">Espaço reservado para as regras</p>
-          <p class="text-xs text-soft-muted max-w-sm mx-auto leading-relaxed">
-            As seções e tópicos oficiais da comunidade BigHug serão adicionados aqui em breve.
-          </p>
-        </div>
+        </details>
 
-        <!--
-        ESTRUTURA PRONTA PARA QUANDO ADICIONAR AS SEÇÕES:
-        <section class="regras-section">
-          <h4 class="regras-section-title">
-            <span class="regras-section-badge">1</span>
-            <span>Título da seção</span>
-          </h4>
-          <ul class="regras-list">
-            <li>Tópico da regra...</li>
-          </ul>
-        </section>
-        -->
-      </div>
+        <!-- SEÇÃO 2 -->
+        <details class="regras-accordion">
+          <summary class="regras-summary" onclick="SoundFX.play('click')">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="regras-section-badge">2</span>
+              <span class="font-display text-[15px] font-semibold text-soft-ink">2. Envios</span>
+            </div>
+            <svg class="regras-chevron w-4 h-4 text-soft-pink-deep shrink-0" viewBox="0 0 20 20" fill="none">
+              <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </summary>
 
-      <div class="modal-stagger px-5 py-4 md:px-6 bg-white border-t border-soft-divider shrink-0" style="--m-idx: 2;">
-        <button
-          type="button"
-          data-ripple
-          onclick="fecharModalRegras()"
-          class="btn-interactive btn-sheen w-full bg-soft-pink hover:bg-soft-pink-hover text-white font-display font-medium py-3 rounded-2xl shadow-soft-btn cursor-pointer text-sm">
-          Fechar
-        </button>
+          <div class="regras-content space-y-3.5">
+            <p>Os envios são realizados por remessa, com valor do frete calculado através dos nossos <strong>formulários</strong> disponível na descrição do grupo de envios.</p>
+
+            <ul class="regras-list">
+              <li>A BigHug conta atualmente com duas GOMs, localizadas em SP e RJ.</li>
+              <li>A revisão dos formulários será realizada aos finais de semana.</li>
+              <li>Também aos finais de semana, será enviada no grupo de envios uma lista com as remessas realizadas durante a semana anterior e as pessoas que serão chamadas para receber suas cotações.</li>
+              <li>Durante a semana, as cotações serão realizadas e a planilha atualizada conforme os pedidos forem enviados, permitindo que todos acompanhem o andamento de suas remessas.</li>
+              <li>Após receber a cotação, o participante terá <strong>7 dias</strong> para responder e realizar o pagamento do frete. Caso não haja retorno ou pagamento dentro desse período, será considerado que o envio não foi solicitado.</li>
+            </ul>
+
+            <div class="bg-soft-bg border border-soft-divider rounded-2xl p-3.5 space-y-3">
+              <div class="space-y-1.5">
+                <p class="font-bold text-soft-ink">• Além do valor do frete, também será cobrada uma taxa de embalagem, que funciona da seguinte forma:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                  <div class="bg-white border border-soft-pink-border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-soft-ink">Caixa pequena (16 × 11 × 5 cm):</span>
+                    <span class="regras-pill-pink shrink-0">R$ 8,00</span>
+                  </div>
+                  <div class="bg-white border border-soft-pink-border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-soft-ink">Caixa grande (30 × 24 × 8 cm):</span>
+                    <span class="regras-pill-pink shrink-0">R$ 11,00</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-2 border-t border-soft-divider">
+                <p class="font-bold text-soft-ink">• Toploaders (opcional):</p>
+                <div class="space-y-1 pl-2 text-xs">
+                  <p>Sem toploader: <strong class="text-soft-mint-deep">Grátis</strong></p>
+                  <p>1 toploader a cada 2 photocards: <strong class="text-soft-pink-deep">R$1,00</strong></p>
+                  <p>1 toploader por photocard: <strong class="text-soft-pink-deep">R$2,00</strong></p>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-2 border-t border-soft-divider">
+                <p class="font-bold text-soft-ink">• Proteção adicional:</p>
+                <p>Plástico-bolha para álbuns, digipacks, accordions e outros itens que precisem de proteção extra na caixa grande: <span class="regras-pill-pink">+ R$3,00</span>.</p>
+                <p class="text-soft-muted">O adicional de plástico-bolha será aplicado somente quando necessário.</p>
+              </div>
+            </div>
+
+            <div class="bg-soft-blue-soft/75 border border-soft-blue-border rounded-2xl p-3.5 text-xs text-soft-ink">
+              <strong class="text-soft-blue-deep">➡️ OBSERVAÇÃO:</strong> O valor da embalagem pode variar conforme o tamanho da caixa e a necessidade de materiais de proteção adicionais. Caso seu pedido tenha itens de tamanhos ou tipos diferentes, será avaliada a melhor forma de acomodá-los e calculado o valor correspondente.
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <p class="font-display text-sm font-semibold text-soft-ink">Sobre a responsabilidade:</p>
+              <ul class="regras-list">
+                <li>Depois que o pacote é enviado e o código de rastreio é liberado, a responsabilidade passa a ser do meio de envio escolhido. Ou seja, não conseguimos nos responsabilizar por atrasos, extravios ou possíveis danos durante o transporte.</li>
+                <li>Por favor preste atenção na hora de preencher seu endereço, nós não nos responsabilizamos por endereços escritos errados.</li>
+                <li>Formulários incompletos ou multiplicados, não serão cotados.</li>
+              </ul>
+              <div class="bg-soft-pink-soft border border-soft-pink text-soft-pink-deep rounded-2xl px-3.5 py-2.5 text-xs font-extrabold text-center">
+                ⚠️ NÃO ENVIEM VÁRIOS FORMULÁRIOS!!
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <p class="font-display text-sm font-semibold text-soft-ink">Sobre a taxa de armazenamento:</p>
+              <ul class="regras-list">
+                <li>Quando os itens chegam na casa da GOM, você tem <span class="regras-pill-yellow">60 dias (2 meses)</span> para solicitar o envio.</li>
+                <li>Após os 60 dias, caso o envio não tenha sido solicitado, será aplicada uma multa de <span class="regras-pill-pink">R$ 5,00</span> por dia, durante o período máximo de 7 dias.</li>
+                <li>Durante esse período, você ainda poderá solicitar o envio, desde que quite a multa acumulada e o valor do frete.</li>
+                <li>Caso os 7 dias sejam ultrapassados sem a solicitação do envio, os itens serão considerados abandonados e encaminhados ao feirão de repasses, sem direito a reembolso.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <p class="font-display text-sm font-semibold text-soft-ink">Sobre solicitações de envio e cotações:</p>
+              <ul class="regras-list">
+                <li>Caso você solicite o envio antes do vencimento dos 60 dias, mas não responda à cotação ou não realize o pagamento dentro dos 7 dias concedidos, a solicitação será considerada inválida. O item continuará sujeito ao prazo de armazenamento original.</li>
+                <li>Caso a solicitação seja realizada no limite dos 60 dias ou durante o período de multa, mas você não respondeu à cotação ou não pagou o frete dentro dos 7 dias, a multa de armazenamento continuará sendo aplicada.</li>
+                <li>Se, ao final do período de 7 dias após o vencimento dos 60 dias, não houver retorno ou pagamento, os itens serão considerados abandonados e encaminhados ao feirão de repasses, sem direito a reembolso.</li>
+              </ul>
+              <div class="bg-soft-yellow-soft border border-soft-yellow-border text-soft-yellow-deep rounded-2xl px-3.5 py-2.5 text-xs font-bold leading-relaxed">
+                ⚠️ ATENÇÃO: Solicitar o envio não interrompe automaticamente a contagem do prazo de armazenamento. É necessário responder à cotação e realizar o pagamento dentro do período estabelecido.
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- SEÇÃO 3 -->
+        <details class="regras-accordion">
+          <summary class="regras-summary" onclick="SoundFX.play('click')">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="regras-section-badge">3</span>
+              <span class="font-display text-[15px] font-semibold text-soft-ink">3. Convivência e respeito na comunidade</span>
+            </div>
+            <svg class="regras-chevron w-4 h-4 text-soft-pink-deep shrink-0" viewBox="0 0 20 20" fill="none">
+              <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </summary>
+
+          <div class="regras-content space-y-3.5">
+            <p>Queremos um ambiente leve e agradável para todos! Por isso:</p>
+
+            <ul class="regras-list">
+              <li><strong class="text-soft-ink">Desrespeito não entra aqui:</strong> Xingamentos, grosseria ou falta de educação com qualquer membro da staff ou outro joiner resultam em banimento imediato, sem direito a reembolso dos itens.</li>
+              <li><strong class="text-soft-ink">Problemas com outro joiner?</strong> Nada de briga pública! Se algo te incomodar, nos chame no privado imediatamente. Nós resolvemos.</li>
+            </ul>
+
+            <div class="bg-soft-lilac-soft/65 border border-soft-lilac-border rounded-2xl p-3.5 space-y-2.5">
+              <p class="font-display text-sm font-semibold text-soft-lilac-deep">Sobre os games:</p>
+              <p>Queremos que os jogos sejam divertidos para todo mundo, então algumas atitudes podem resultar em advertência e/ou banimento temporário dos jogos:</p>
+              <ul class="regras-list">
+                <li>Envolver-se em fanwars ou criar discussões desnecessárias entre fandoms.</li>
+                <li>Desrespeitar as adms.</li>
+                <li>Desrespeitar outros jogadores.</li>
+                <li>Fazer arruaça no chat, como spam de figurinhas, emojis, mensagens repetidas ou qualquer coisa que atrapalhe o andamento dos jogos.</li>
+                <li>Desrespeitar idols e/ou grupos incluindo apelidos e comentários pejorativos (ex.: usar termos como “nugu” “kim nugu do grupo who”).</li>
+                <li>Ser pego trapaceando, burlando regras ou tentando obter vantagens injustas durante os jogos.</li>
+              </ul>
+              <p class="pt-1 text-xs font-semibold text-soft-ink">
+                Lembrem-se: estamos aqui para nos divertir! Respeito, bom senso e fair play fazem com que o grupo seja um lugar legal para todo mundo.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <!-- SEÇÃO 4 -->
+        <details class="regras-accordion">
+          <summary class="regras-summary" onclick="SoundFX.play('click')">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="regras-section-badge">4</span>
+              <span class="font-display text-[15px] font-semibold text-soft-ink">4. Responsabilidade</span>
+            </div>
+            <svg class="regras-chevron w-4 h-4 text-soft-pink-deep shrink-0" viewBox="0 0 20 20" fill="none">
+              <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </summary>
+
+          <div class="regras-content space-y-3">
+            <p>Ao dar claim em um item, você está demonstrando interesse e assumindo o compromisso de realizar a compra conforme os termos estabelecidos na CEG. Por isso, antes de dar claim, é importante ler atentamente todas as informações, incluindo valores, prazos, taxas e os termos.</p>
+            <p>Após a claim, a pessoa deve cumprir os termos e prazos da CEG, realizando os pagamentos e demais etapas necessárias para concluir a compra. Dar claim e posteriormente desistir ou deixar de cumprir com o combinado pode gerar consequências previstas nas regras da comunidade.</p>
+            <p>Por isso, só dê claim se tiver certeza de que poderá cumprir com a compra até o final.</p>
+            <div class="bg-soft-pink-soft border border-soft-pink-border text-soft-pink-deep rounded-2xl px-3.5 py-2.5 text-xs font-bold text-center">
+              Ao participar, você confirma que leu, entendeu e aceitou todos estes termos!
+            </div>
+          </div>
+        </details>
+
+        <!-- SEÇÃO 5 -->
+        <details class="regras-accordion">
+          <summary class="regras-summary" onclick="SoundFX.play('click')">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="regras-section-badge">5</span>
+              <span class="font-display text-[15px] font-semibold text-soft-ink">5. Outros</span>
+            </div>
+            <svg class="regras-chevron w-4 h-4 text-soft-pink-deep shrink-0" viewBox="0 0 20 20" fill="none">
+              <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </summary>
+
+          <div class="regras-content space-y-3.5">
+            <div class="bg-soft-bg border border-soft-divider rounded-2xl p-3.5 space-y-1.5">
+              <p class="font-display text-sm font-semibold text-soft-ink">Sobre calotes de sellers:</p>
+              <p>Infelizmente existem situações que fogem do nosso controle. Em casos de calote da seller, não conseguimos garantir reembolso.</p>
+            </div>
+
+            <div class="bg-soft-bg border border-soft-divider rounded-2xl p-3.5 space-y-2.5">
+              <p class="font-display text-sm font-semibold text-soft-ink">Sobre deixar de fazer feedback:</p>
+              <p>O feedback é uma parte importante da nossa comunidade. Após finalizar uma compra, pedimos que todos deixem seu feedback, pois contribui para a transparência e a credibilidade da comunidade.</p>
+              <p>Além disso, os feedbacks ajudam novos participantes a conhecerem melhor a nossa organização e dão mais segurança para quem deseja participar de futuras CEGs.</p>
+              <ul class="regras-list">
+                <li>Por isso, quem não deixar o feedback após receber o pacote poderá perder o direito de participar das próximas atividades da comunidade. Essa regra existe para manter a organização da comunidade e garantir que todos contribuam para um histórico confiável de negociações.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
       </div>
-    </div>
-  </div>
 
   <!-- ========================================================= -->
   <!-- MODAIS DO PAINEL ADMINISTRATIVO                           -->
