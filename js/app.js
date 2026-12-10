@@ -49,6 +49,8 @@ document.addEventListener("keydown", (e) => {
     fecharModalSuave("modalAdminLogin");
     fecharModalSuave("modalAdminConfirm");
     fecharModalSuave("modalVerComprovante");
+    fecharModalSuave("modalAnunciarRepasse");
+    fecharModalSuave("modalAdminAprovarRepasse");
   }
 });
 
@@ -102,6 +104,7 @@ async function abrirPaginaInterna(pagina) {
     });
   }
 
+  if (pagina === "vendas" && typeof VendasPublico !== "undefined") VendasPublico.inicializar();
   if (pagina === "repasses" && typeof RepassesPublico !== "undefined") RepassesPublico.inicializar();
   if (pagina === "equipe") carregarEquipePublica();
   if (pagina === "feedbacks") carregarFeedbacksPublicos();
