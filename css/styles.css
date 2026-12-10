@@ -710,70 +710,43 @@ body {
 .brand-lockup {
   display: inline-flex;
   flex-direction: column;
-  align-items: center;
-  line-height: 1;
-  padding: 0.15rem 0.5rem;
+  align-items: flex-start;
+  padding: 0.25rem 0.25rem 0.1rem;
 }
 
 .brand-row-top {
   display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  transform: translateX(-0.7rem);
+  align-items: flex-start;
+  gap: 0.55rem;
 }
 
 .brand-row-bottom {
   display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: -0.35rem;
-  transform: translateX(0.95rem);
+  padding-left: clamp(2.4rem, 6.5vw, 3.6rem);
+  margin-top: -0.06em;
 }
 
-.brand-big,
-.brand-hug {
-  font-family: 'Caprasimo', 'Fredoka', serif;
-  font-size: clamp(2.85rem, 7vw, 4.1rem);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.08;
-}
-
-.brand-big {
-  color: #F27BA0;
-  text-shadow: 0 3px 0 #FFE3EC, 0 8px 18px rgba(242, 123, 160, 0.22);
-}
-
-.brand-hug {
-  color: #C94A74;
-  text-shadow: 0 3px 0 #FFD8E6, 0 8px 18px rgba(201, 74, 116, 0.18);
+.brand-word {
+  font-family: 'Outfit', 'Nunito', sans-serif;
+  font-size: clamp(3rem, 7.5vw, 4.4rem);
+  font-weight: 700;
+  color: #1F171C;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
 }
 
 .brand-cegs-badge {
-  font-family: 'Fredoka', 'Nunito', sans-serif;
-  font-size: clamp(0.8rem, 2vw, 0.95rem);
-  font-weight: 600;
+  font-family: 'Outfit', 'Nunito', sans-serif;
+  font-size: clamp(0.68rem, 1.5vw, 0.78rem);
+  font-weight: 700;
   letter-spacing: 0.14em;
   color: #C94A74;
-  background: #FFF2F6;
-  border: 1.5px solid #F7D2DF;
-  padding: 0.24rem 0.78rem;
+  background-color: #FFE0EB;
+  border: 1px solid #F7C2D5;
+  padding: 0.24rem 0.68rem;
   border-radius: 9999px;
-  box-shadow: 0 4px 12px -6px rgba(242, 123, 160, 0.38);
-  transform: translateY(0.18rem);
-}
-
-.brand-bow {
-  width: 1.8rem;
-  height: 1.45rem;
-  transform: rotate(12deg) translateY(-0.3rem);
-  flex-shrink: 0;
-}
-
-.brand-sparkle {
-  color: #F3B84F;
-  font-size: 0.95rem;
-  transform: translateY(-0.75rem);
+  line-height: 1;
+  margin-top: 0.35rem;
 }
 
 .regras-section {
