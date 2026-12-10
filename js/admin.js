@@ -10,11 +10,25 @@ const AdminPanel = (() => {
   let abaAtual = "comprovantes";
   let statusComprovanteAtual = "Pendentes";
   let filtroStatusRepasse = "Todos";
+  let filtroStatusSobras = "Ativo";
+  let filtroStatusRepassesJoiners = "Pendente";
+
   let comprovantesCache = [];
   let cegsCache = { nacional: [], inter: [] };
   let equipeCache = [];
   let repassesCache = [];
+  let sobrasCache = [];
+  let repassesJoinersCache = [];
   let confirmCallback = null;
+
+  /* Estado do seletor visual de CEGs no cadastro de Sobras */
+  let sobraCegTipoFiltro = "todos";
+  let sobraCegBusca = "";
+  let sobraCegSelecionada = null; // { tipo: 'nacional'|'inter', nome: '...' }
+
+  /* Estado do modal de aprovação/edição de Repasse de Joiner */
+  let rjModalModo = "aprovar"; // 'aprovar' | 'editar'
+  let rjModalAnuncioId = "";
 
   function getTokenInter() { return sessionStorage.getItem(KEY_TOK_INTER) || ""; }
   function getTokenNac() { return sessionStorage.getItem(KEY_TOK_NAC) || ""; }
@@ -36,11 +50,27 @@ const AdminPanel = (() => {
       .replace(/'/g, "&#39;");
   }
 
+  function normalizarBusca(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
   function gerarLinkWpp(numero) {
     let dig = String(numero || "").replace(/\D/g, "");
     if (!dig) return "";
     if (dig.length <= 11 && !dig.startsWith("55")) dig = "55" + dig;
     return `https://wa.me/${dig}`;
+  }
+
+  function formatarWhatsappInput(input) {
+    if (!input) return;
+    let d = String(input.value || "").replace(/\D/g, "").slice(0, 11);
+    if (d.length > 6) input.value = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+    else if (d.length > 2) input.value = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    else if (d.length > 0) input.value = `(${d}`;
+    else input.value = "";
   }
 
   async function postApi(url, payload) {
@@ -69,6 +99,25 @@ const AdminPanel = (() => {
       reader.onerror = () => reject(new Error("Erro ao ler arquivo."));
       reader.readAsDataURL(file);
     });
+  }
+
+  async function garantirCegsCarregadas() {
+    const promessas = [];
+    if (cegsCache.nacional.length === 0) {
+      promessas.push(
+        postApi(API_URL_NACIONAL, { action: "adminListarCegs", token: getTokenNac() })
+          .then(r => { cegsCache.nacional = r.cegs || []; })
+          .catch(() => { cegsCache.nacional = []; })
+      );
+    }
+    if (cegsCache.inter.length === 0) {
+      promessas.push(
+        postApi(API_URL_INTER, { action: "adminListarCegs", token: getTokenInter() })
+          .then(r => { cegsCache.inter = r.cegs || []; })
+          .catch(() => { cegsCache.inter = []; })
+      );
+    }
+    if (promessas.length > 0) await Promise.all(promessas);
   }
 
   /* ==========================================
@@ -109,10 +158,7 @@ const AdminPanel = (() => {
 
     try {
       const resInter = await postApi(API_URL_INTER, { action: "adminLogin", usuario, password });
-
-      if (!resInter.sucesso) {
-        throw new Error(resInter.erro || "Usuário ou senha incorretos.");
-      }
+      if (!resInter.sucesso) throw new Error(resInter.erro || "Usuário ou senha incorretos.");
 
       sessionStorage.setItem(KEY_TOK_INTER, resInter.token);
       sessionStorage.setItem(KEY_TOK_NAC, resInter.token);
@@ -193,10 +239,9 @@ const AdminPanel = (() => {
      ========================================== */
   function trocarAba(aba, silencioso = false) {
     if (!silencioso) SoundFX.play("filter");
-    abaAtual = aba;
-
-    const abas = ["comprovantes", "fotos", "repasses", "equipe", "logs", "acessos"];
+    const abas = ["comprovantes", "fotos", "sobras", "repasses-joiners", "repasses", "equipe", "logs", "acessos"];
     if (!abas.includes(aba)) aba = "comprovantes";
+    abaAtual = aba;
 
     abas.forEach(a => {
       const btn = document.getElementById(`adm-tab-${a}`);
@@ -212,6 +257,8 @@ const AdminPanel = (() => {
 
     if (aba === "comprovantes") carregarComprovantes(statusComprovanteAtual);
     else if (aba === "fotos") inicializarAbaFotos();
+    else if (aba === "sobras") inicializarAbaSobras();
+    else if (aba === "repasses-joiners") carregarRepassesJoinersAdmin();
     else if (aba === "repasses") carregarRepassesAdmin();
     else if (aba === "equipe") carregarEquipeAdmin();
     else if (aba === "logs") carregarLogsAdmin();
@@ -548,7 +595,610 @@ const AdminPanel = (() => {
   }
 
   /* ==========================================
-     3. REPASSES (ACOMPANHAMENTO MANUAL)
+     3. GERENCIAR SOBRAS DE CEGs
+     ========================================== */
+  async function inicializarAbaSobras() {
+    atualizarFiltrosCegSobraUI();
+    await Promise.all([garantirCegsCarregadas(), carregarSobrasAdmin()]);
+    renderizarGridCegsSobra();
+  }
+
+  function filtrarCegSobra(tipo) {
+    SoundFX.play("filter");
+    sobraCegTipoFiltro = tipo;
+    atualizarFiltrosCegSobraUI();
+    renderizarGridCegsSobra();
+  }
+
+  function buscarCegSobra(valor) {
+    sobraCegBusca = String(valor || "");
+    renderizarGridCegsSobra();
+  }
+
+  function atualizarFiltrosCegSobraUI() {
+    ["todos", "nacional", "inter"].forEach(t => {
+      const b = document.getElementById(`admSobraCegFiltro-${t}`);
+      if (!b) return;
+      const ativo = sobraCegTipoFiltro === t;
+      b.className = ativo
+        ? "text-[11px] font-bold px-3 py-1 rounded-full bg-soft-lilac text-white cursor-pointer"
+        : "text-[11px] font-bold px-3 py-1 rounded-full bg-soft-bg text-soft-muted hover:bg-soft-lilac-soft border border-soft-border cursor-pointer";
+    });
+  }
+
+  function renderizarGridCegsSobra() {
+    const grid = document.getElementById("admSobraCegGrid");
+    if (!grid) return;
+
+    const todas = [
+      ...cegsCache.nacional.map(nome => ({ tipo: "nacional", nome })),
+      ...cegsCache.inter.map(nome => ({ tipo: "inter", nome }))
+    ].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+
+    const termo = normalizarBusca(sobraCegBusca.trim());
+    const filtradas = todas.filter(c => {
+      if (sobraCegTipoFiltro !== "todos" && c.tipo !== sobraCegTipoFiltro) return false;
+      if (termo && !normalizarBusca(c.nome).includes(termo)) return false;
+      return true;
+    });
+
+    if (filtradas.length === 0) {
+      grid.innerHTML = `<div class="col-span-full py-5 text-center text-xs text-soft-muted">Nenhuma CEG encontrada.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtradas.map(c => {
+      const sel = sobraCegSelecionada && sobraCegSelecionada.tipo === c.tipo && sobraCegSelecionada.nome === c.nome;
+      const ehInter = c.tipo === "inter";
+      const badge = ehInter
+        ? `<span class="text-[9px] font-bold text-soft-lilac-deep bg-soft-lilac-soft px-1.5 py-0.5 rounded-full">Inter</span>`
+        : `<span class="text-[9px] font-bold text-soft-blue-deep bg-soft-blue-soft px-1.5 py-0.5 rounded-full">Nacional</span>`;
+      const nomeEsc = c.nome.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+      return `
+        <button
+          type="button"
+          onclick="AdminPanel.selecionarCegSobra('${c.tipo}', '${nomeEsc}')"
+          class="rep-ceg-card text-left p-2.5 rounded-2xl border cursor-pointer flex flex-col gap-1 ${
+            sel
+              ? "bg-soft-lilac-soft border-soft-lilac ring-2 ring-soft-lilac-pastel/70 shadow-card"
+              : "bg-soft-bg/70 hover:bg-white border-soft-border hover:border-soft-lilac-border"
+          }">
+          <div class="flex items-center justify-between gap-1">
+            ${badge}
+            ${sel ? `<span class="text-[10px] font-bold text-soft-lilac-deep">✓</span>` : ``}
+          </div>
+          <span class="text-[11px] font-bold text-soft-ink leading-snug line-clamp-2" title="${escaparHtml(c.nome)}">${escaparHtml(c.nome)}</span>
+        </button>`;
+    }).join("");
+  }
+
+  function selecionarCegSobra(tipo, nome) {
+    SoundFX.play("click");
+    sobraCegSelecionada = { tipo, nome };
+    const badge = document.getElementById("admSobraCegBadge");
+    if (badge) {
+      badge.innerHTML = `<span class="text-soft-muted">CEG selecionada:</span> <strong class="text-soft-lilac-deep">${escaparHtml(nome)}</strong> <span class="text-[10px] font-bold text-soft-muted">(${tipo === "inter" ? "Internacional" : "Nacional"})</span>`;
+    }
+    renderizarGridCegsSobra();
+  }
+
+  function limparFormSobra() {
+    document.getElementById("admSobraId").value = "";
+    document.getElementById("admSobraDescricao").value = "";
+    document.getElementById("admSobraValor").value = "";
+    document.getElementById("admSobraWhatsapp").value = "";
+    document.getElementById("admSobraObs").value = "";
+    document.getElementById("admSobraFoto").value = "";
+    sobraCegSelecionada = null;
+    const badge = document.getElementById("admSobraCegBadge");
+    if (badge) badge.innerHTML = `<span class="text-soft-faint">Nenhuma CEG selecionada ainda</span>`;
+    const avisoFoto = document.getElementById("admSobraFotoHint");
+    if (avisoFoto) avisoFoto.textContent = "Obrigatória ao criar um novo anúncio.";
+    const btn = document.getElementById("btnAdmSalvarSobra");
+    if (btn) btn.textContent = "Publicar Sobra";
+    renderizarGridCegsSobra();
+  }
+
+  function prepararEdicaoSobra(id) {
+    const s = sobrasCache.find(x => x.id === id);
+    if (!s) return;
+    SoundFX.play("click");
+    document.getElementById("admSobraId").value = s.id;
+    document.getElementById("admSobraDescricao").value = s.descricao || "";
+    document.getElementById("admSobraValor").value = s.valor || "";
+    document.getElementById("admSobraWhatsapp").value = s.whatsapp || "";
+    document.getElementById("admSobraObs").value = s.observacoes || "";
+    document.getElementById("admSobraFoto").value = "";
+    selecionarCegSobra(s.cegTipo || "nacional", s.cegNome || "");
+    const avisoFoto = document.getElementById("admSobraFotoHint");
+    if (avisoFoto) avisoFoto.textContent = "Opcional na edição (envie apenas se quiser trocar a foto atual).";
+    const btn = document.getElementById("btnAdmSalvarSobra");
+    if (btn) btn.textContent = "Salvar Alterações";
+    document.getElementById("admSobraFormCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function salvarSobraAdmin() {
+    const id = document.getElementById("admSobraId").value;
+    const descricao = (document.getElementById("admSobraDescricao").value || "").trim();
+    const valor = (document.getElementById("admSobraValor").value || "").trim();
+    const whatsapp = (document.getElementById("admSobraWhatsapp").value || "").trim();
+    const observacoes = (document.getElementById("admSobraObs").value || "").trim();
+    const fotoInput = document.getElementById("admSobraFoto");
+    const btn = document.getElementById("btnAdmSalvarSobra");
+
+    if (!sobraCegSelecionada) {
+      SoundFX.play("error");
+      mostrarToast("Selecione a CEG vinculada no grid.", "aviso");
+      return;
+    }
+    if (!valor || !whatsapp) {
+      SoundFX.play("error");
+      mostrarToast("Preencha o valor de venda e o WhatsApp de contato.", "aviso");
+      return;
+    }
+    if (!id && (!fotoInput.files || fotoInput.files.length === 0)) {
+      SoundFX.play("error");
+      mostrarToast("Envie a foto do item para cadastrar a sobra.", "aviso");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Salvando...";
+    try {
+      const payload = {
+        action: "adminSalvarSobra",
+        token: getTokenInter(),
+        id,
+        cegTipo: sobraCegSelecionada.tipo,
+        cegNome: sobraCegSelecionada.nome,
+        descricao,
+        valor,
+        whatsapp,
+        observacoes
+      };
+
+      if (fotoInput.files && fotoInput.files.length > 0) {
+        const f = fotoInput.files[0];
+        payload.base64 = await lerArquivoBase64(f);
+        payload.fileName = f.name;
+        payload.mimeType = f.type || "image/jpeg";
+      }
+
+      const res = await postApi(API_URL_INTER, payload);
+      if (!res.sucesso) throw new Error(res.erro || "Erro ao salvar sobra.");
+
+      sobrasCache = res.sobras || [];
+      limparFormSobra();
+      SoundFX.play("success");
+      mostrarToast(id ? "Sobra atualizada com sucesso!" : "Sobra publicada na lojinha!", "sucesso");
+      atualizarBotoesFiltroSobras();
+      renderizarSobrasAdmin();
+    } catch (err) {
+      SoundFX.play("error");
+      mostrarToast("Erro: " + err.message, "erro");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = document.getElementById("admSobraId").value ? "Salvar Alterações" : "Publicar Sobra";
+    }
+  }
+
+  async function carregarSobrasAdmin() {
+    const listaEl = document.getElementById("admListaSobras");
+    if (!listaEl) return;
+    listaEl.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-semibold text-soft-muted">Carregando sobras de CEGs...</div>`;
+
+    try {
+      const res = await postApi(API_URL_INTER, { action: "adminListarSobras", token: getTokenInter() });
+      sobrasCache = res.sobras || [];
+      atualizarBotoesFiltroSobras();
+      renderizarSobrasAdmin();
+    } catch (err) {
+      if (err.message !== "Sessão expirada") {
+        listaEl.innerHTML = `<div class="col-span-full p-6 text-center text-xs font-bold text-soft-pink-deep">Erro: ${err.message}</div>`;
+      }
+    }
+  }
+
+  function filtrarSobrasAdmin(status) {
+    SoundFX.play("filter");
+    filtroStatusSobras = status;
+    atualizarBotoesFiltroSobras();
+    renderizarSobrasAdmin();
+  }
+
+  function atualizarBotoesFiltroSobras() {
+    const mapa = {
+      "Todos": "adm-sob-st-todos",
+      "Ativo": "adm-sob-st-ativo",
+      "Vendido": "adm-sob-st-vendido",
+      "Arquivado": "adm-sob-st-arquivado"
+    };
+    Object.keys(mapa).forEach(st => {
+      const btn = document.getElementById(mapa[st]);
+      if (!btn) return;
+      const qtd = st === "Todos" ? sobrasCache.length : sobrasCache.filter(x => x.status === st).length;
+      const ativo = filtroStatusSobras === st;
+      btn.className = ativo
+        ? "text-xs font-bold px-3.5 py-1.5 rounded-full bg-soft-lilac text-white cursor-pointer inline-flex items-center gap-1.5"
+        : "text-xs font-bold px-3.5 py-1.5 rounded-full bg-soft-bg text-soft-muted hover:bg-soft-lilac-soft border border-soft-border cursor-pointer inline-flex items-center gap-1.5";
+      btn.innerHTML = `<span>${st}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${ativo ? "bg-white/25 text-white" : "bg-white text-soft-muted border border-soft-border"}">${qtd}</span>`;
+    });
+  }
+
+  function alterarStatusSobra(id, novoStatus) {
+    const s = sobrasCache.find(x => x.id === id);
+    if (!s) return;
+    const acaoTxt = novoStatus === "Vendido" ? "marcar como vendido" : (novoStatus === "Arquivado" ? "arquivar" : "reativar na vitrine");
+    pedirConfirmacao({
+      titulo: `${novoStatus === "Ativo" ? "Reativar" : "Remover da vitrine"}?`,
+      mensagem: `Deseja ${acaoTxt} o anúncio "${s.cegNome}" (${s.valor})? O registro permanecerá salvo no histórico.`,
+      textoBotao: novoStatus === "Ativo" ? "Sim, reativar" : `Marcar como ${novoStatus}`,
+      perigoso: novoStatus !== "Ativo",
+      onConfirm: async () => {
+        try {
+          const res = await postApi(API_URL_INTER, {
+            action: "adminAlterarStatusSobra",
+            token: getTokenInter(),
+            id,
+            status: novoStatus
+          });
+          if (!res.sucesso) throw new Error(res.erro);
+          sobrasCache = res.sobras || [];
+          SoundFX.play("success");
+          mostrarToast(`Status alterado para ${novoStatus}.`, "sucesso");
+          atualizarBotoesFiltroSobras();
+          renderizarSobrasAdmin();
+        } catch (err) {
+          SoundFX.play("error");
+          mostrarToast("Erro: " + err.message, "erro");
+        }
+      }
+    });
+  }
+
+  function renderizarSobrasAdmin() {
+    const listaEl = document.getElementById("admListaSobras");
+    if (!listaEl) return;
+
+    const filtradas = filtroStatusSobras === "Todos"
+      ? sobrasCache
+      : sobrasCache.filter(x => x.status === filtroStatusSobras);
+
+    if (filtradas.length === 0) {
+      listaEl.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-semibold text-soft-muted bg-soft-bg rounded-2xl border border-soft-divider">Nenhuma sobra em <strong>${escaparHtml(filtroStatusSobras)}</strong>.</div>`;
+      return;
+    }
+
+    const badgeSt = (st) => {
+      const m = {
+        "Ativo": "bg-soft-mint-soft text-soft-mint-deep border-soft-mint-border",
+        "Vendido": "bg-soft-pink-soft text-soft-pink-deep border-soft-pink-border",
+        "Arquivado": "bg-soft-bg text-soft-muted border-soft-border"
+      };
+      return `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${m[st] || m["Arquivado"]}">${escaparHtml(st)}</span>`;
+    };
+
+    listaEl.innerHTML = filtradas.map(s => `
+      <div class="bg-white rounded-3xl border border-soft-border p-4 shadow-card flex flex-col gap-3">
+        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-soft-bg border border-soft-divider">
+          <img src="${escaparHtml(s.fotoUrl)}" alt="${escaparHtml(s.cegNome)}" class="w-full h-full object-cover">
+          <div class="absolute top-2 left-2 flex gap-1.5">
+            ${badgeSt(s.status)}
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-soft-ink border border-soft-border">${s.cegTipo === "inter" ? "Inter" : "Nacional"}</span>
+          </div>
+        </div>
+        <div class="space-y-1 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-soft-faint">${escaparHtml(s.id)}</span>
+            <span class="font-display text-base font-semibold text-soft-pink-deep">${escaparHtml(s.valor)}</span>
+          </div>
+          <p class="font-display text-sm font-semibold text-soft-ink leading-snug">${escaparHtml(s.cegNome)}</p>
+          ${s.descricao ? `<p class="text-xs text-soft-muted">${escaparHtml(s.descricao)}</p>` : ``}
+          <p class="text-[11px] text-soft-muted">WhatsApp: <strong class="text-soft-ink">${escaparHtml(s.whatsapp)}</strong></p>
+          ${s.observacoes ? `<p class="text-[11px] text-soft-faint italic">${escaparHtml(s.observacoes)}</p>` : ``}
+        </div>
+        <div class="pt-2.5 border-t border-soft-divider flex flex-wrap gap-1.5">
+          <button type="button" onclick="AdminPanel.prepararEdicaoSobra('${s.id}')" class="flex-1 text-[11px] font-bold bg-soft-blue-soft text-soft-blue-deep py-1.5 px-2.5 rounded-xl cursor-pointer">Editar</button>
+          ${s.status === "Ativo" ? `
+            <button type="button" onclick="AdminPanel.alterarStatusSobra('${s.id}', 'Vendido')" class="flex-1 text-[11px] font-bold bg-soft-pink-soft text-soft-pink-deep py-1.5 px-2.5 rounded-xl cursor-pointer">Vendido</button>
+            <button type="button" onclick="AdminPanel.alterarStatusSobra('${s.id}', 'Arquivado')" class="text-[11px] font-bold bg-soft-bg text-soft-muted border border-soft-border py-1.5 px-2.5 rounded-xl cursor-pointer">Arquivar</button>
+          ` : `
+            <button type="button" onclick="AdminPanel.alterarStatusSobra('${s.id}', 'Ativo')" class="flex-1 text-[11px] font-bold bg-soft-mint-soft text-soft-mint-deep py-1.5 px-2.5 rounded-xl cursor-pointer">Reativar</button>
+          `}
+        </div>
+      </div>`).join("");
+  }
+
+  /* ==========================================
+     4. REPASSES DE JOINERS (VITRINE + APROVAÇÃO)
+     ========================================== */
+  async function carregarRepassesJoinersAdmin() {
+    const listaEl = document.getElementById("admListaRepassesJoiners");
+    if (!listaEl) return;
+    listaEl.innerHTML = `<div class="p-8 text-center text-xs font-semibold text-soft-muted">Carregando anúncios de Repasses de Joiners...</div>`;
+
+    try {
+      const res = await postApi(API_URL_INTER, { action: "adminListarRepassesJoiners", token: getTokenInter() });
+      repassesJoinersCache = res.anuncios || [];
+      atualizarBotoesFiltroRepassesJoiners();
+      renderizarRepassesJoinersAdmin();
+    } catch (err) {
+      if (err.message !== "Sessão expirada") {
+        listaEl.innerHTML = `<div class="p-6 text-center text-xs font-bold text-soft-pink-deep">Erro: ${err.message}</div>`;
+      }
+    }
+  }
+
+  function filtrarRepassesJoinersAdmin(status) {
+    SoundFX.play("filter");
+    filtroStatusRepassesJoiners = status;
+    atualizarBotoesFiltroRepassesJoiners();
+    renderizarRepassesJoinersAdmin();
+  }
+
+  function atualizarBotoesFiltroRepassesJoiners() {
+    const mapa = {
+      "Todos": "adm-rj-st-todos",
+      "Pendente": "adm-rj-st-pendente",
+      "Aprovado": "adm-rj-st-aprovado",
+      "Rejeitado": "adm-rj-st-rejeitado",
+      "Vendido": "adm-rj-st-vendido",
+      "Arquivado": "adm-rj-st-arquivado"
+    };
+    Object.keys(mapa).forEach(st => {
+      const btn = document.getElementById(mapa[st]);
+      if (!btn) return;
+      const qtd = st === "Todos" ? repassesJoinersCache.length : repassesJoinersCache.filter(x => x.status === st).length;
+      const ativo = filtroStatusRepassesJoiners === st;
+      btn.className = ativo
+        ? "text-xs font-bold px-3.5 py-1.5 rounded-full bg-soft-pink text-white shadow-soft-btn cursor-pointer inline-flex items-center gap-1.5"
+        : "text-xs font-bold px-3.5 py-1.5 rounded-full bg-soft-bg text-soft-muted hover:bg-soft-pink-soft border border-soft-border cursor-pointer inline-flex items-center gap-1.5";
+      btn.innerHTML = `<span>${st}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${ativo ? "bg-white/25 text-white" : "bg-white text-soft-muted border border-soft-border"}">${qtd}</span>`;
+    });
+  }
+
+  function abrirModalAprovarRepasseJoiner(id, modo = "aprovar") {
+    const an = repassesJoinersCache.find(x => x.id === id);
+    if (!an) return;
+    SoundFX.play("click");
+
+    rjModalModo = modo;
+    rjModalAnuncioId = id;
+
+    document.getElementById("admRjModalTitulo").textContent = modo === "editar" ? "Editar Anúncio Publicado" : "Aprovar e Publicar Repasse";
+    document.getElementById("admRjModalSubtitulo").textContent = modo === "editar"
+      ? "Atualize a foto, o valor ou o WhatsApp de contato deste anúncio."
+      : "Ao aprovar, o sistema revalidará o pagamento na planilha antes de publicar.";
+
+    document.getElementById("admRjModalResumo").innerHTML = `
+      <p><strong class="text-soft-ink">Anunciante:</strong> ${escaparHtml(an.joinerNome)}</p>
+      <p><strong class="text-soft-ink">CEG:</strong> ${escaparHtml(an.cegNome)} (${an.cegTipo === "inter" ? "Internacional" : "Nacional"})</p>
+      <p><strong class="text-soft-ink">Item:</strong> ${escaparHtml(an.item)}</p>
+      <p><strong class="text-soft-mint-deep">Pagamento na planilha:</strong> ${escaparHtml(an.pagamentoDetalhes || an.pagamentoStatus || "Quitado")}</p>`;
+
+    document.getElementById("admRjValor").value = an.valor || "";
+    document.getElementById("admRjWhatsapp").value = an.whatsappPublico || an.joinerWhatsapp || "";
+    document.getElementById("admRjObs").value = an.observacoesAdmin || "";
+    document.getElementById("admRjFoto").value = "";
+    document.getElementById("admRjFotoHint").textContent = an.fotoUrl
+      ? "Este anúncio já tem foto salva. Envie uma nova apenas se desejar substituí-la."
+      : "Obrigatória para publicar o anúncio na vitrine.";
+
+    const errEl = document.getElementById("admRjModalErro");
+    if (errEl) errEl.classList.add("hidden");
+
+    const btn = document.getElementById("btnAdmRjConfirmar");
+    if (btn) btn.textContent = modo === "editar" ? "Salvar Alterações" : "Aprovar e Publicar";
+
+    abrirModalSuave("modalAdminAprovarRepasse");
+  }
+
+  async function salvarModalRepasseJoiner(evt) {
+    if (evt) evt.preventDefault();
+    const valor = (document.getElementById("admRjValor")?.value || "").trim();
+    const whatsappPublico = (document.getElementById("admRjWhatsapp")?.value || "").trim();
+    const observacoesAdmin = (document.getElementById("admRjObs")?.value || "").trim();
+    const fotoInput = document.getElementById("admRjFoto");
+    const errEl = document.getElementById("admRjModalErro");
+    const btn = document.getElementById("btnAdmRjConfirmar");
+
+    if (errEl) errEl.classList.add("hidden");
+    const an = repassesJoinersCache.find(x => x.id === rjModalAnuncioId);
+
+    if (!valor || !whatsappPublico) {
+      if (errEl) {
+        errEl.textContent = "Informe o valor de venda e o WhatsApp de contato.";
+        errEl.classList.remove("hidden");
+      }
+      return;
+    }
+
+    if (rjModalModo === "aprovar" && !(an && an.fotoUrl) && (!fotoInput.files || fotoInput.files.length === 0)) {
+      if (errEl) {
+        errEl.textContent = "Envie a foto do item para aprovar e publicar.";
+        errEl.classList.remove("hidden");
+      }
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = rjModalModo === "aprovar" ? "Revalidando e publicando..." : "Salvando...";
+
+    try {
+      const payload = {
+        action: rjModalModo === "editar" ? "adminEditarRepasseJoiner" : "adminAprovarRepasseJoiner",
+        token: getTokenInter(),
+        id: rjModalAnuncioId,
+        valor,
+        whatsappPublico,
+        observacoesAdmin
+      };
+
+      if (fotoInput.files && fotoInput.files.length > 0) {
+        const f = fotoInput.files[0];
+        payload.base64 = await lerArquivoBase64(f);
+        payload.fileName = f.name;
+        payload.mimeType = f.type || "image/jpeg";
+      }
+
+      const res = await postApi(API_URL_INTER, payload);
+      if (Array.isArray(res.anuncios)) {
+        repassesJoinersCache = res.anuncios;
+        atualizarBotoesFiltroRepassesJoiners();
+        renderizarRepassesJoinersAdmin();
+      }
+
+      if (!res.sucesso) {
+        SoundFX.play("error");
+        if (errEl) {
+          errEl.textContent = res.erro || "Não foi possível concluir a ação.";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      SoundFX.play("success");
+      fecharModalSuave("modalAdminAprovarRepasse");
+      mostrarToast(rjModalModo === "editar" ? "Anúncio atualizado!" : "Anúncio aprovado e publicado na lojinha!", "sucesso");
+    } catch (err) {
+      SoundFX.play("error");
+      if (errEl) {
+        errEl.textContent = "Erro: " + err.message;
+        errEl.classList.remove("hidden");
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = rjModalModo === "editar" ? "Salvar Alterações" : "Aprovar e Publicar";
+    }
+  }
+
+  function alterarStatusRepasseJoiner(id, novoStatus) {
+    const an = repassesJoinersCache.find(x => x.id === id);
+    if (!an) return;
+    pedirConfirmacao({
+      titulo: `Alterar status para ${novoStatus}?`,
+      mensagem: `O anúncio "${an.item}" (${an.cegNome}) de ${an.joinerNome} será marcado como ${novoStatus} e não aparecerá na vitrine pública (o histórico será mantido).`,
+      textoBotao: `Confirmar (${novoStatus})`,
+      perigoso: true,
+      onConfirm: async () => {
+        try {
+          const res = await postApi(API_URL_INTER, {
+            action: "adminAlterarStatusRepasseJoiner",
+            token: getTokenInter(),
+            id,
+            status: novoStatus
+          });
+          if (!res.sucesso) throw new Error(res.erro);
+          repassesJoinersCache = res.anuncios || [];
+          SoundFX.play("click");
+          mostrarToast(`Anúncio marcado como ${novoStatus}.`, "aviso");
+          atualizarBotoesFiltroRepassesJoiners();
+          renderizarRepassesJoinersAdmin();
+        } catch (err) {
+          SoundFX.play("error");
+          mostrarToast("Erro: " + err.message, "erro");
+        }
+      }
+    });
+  }
+
+  function renderizarRepassesJoinersAdmin() {
+    const listaEl = document.getElementById("admListaRepassesJoiners");
+    if (!listaEl) return;
+
+    const filtrados = filtroStatusRepassesJoiners === "Todos"
+      ? repassesJoinersCache
+      : repassesJoinersCache.filter(x => x.status === filtroStatusRepassesJoiners);
+
+    if (filtrados.length === 0) {
+      listaEl.innerHTML = `<div class="p-8 text-center text-xs font-semibold text-soft-muted bg-soft-bg rounded-2xl border border-soft-divider">Nenhuma solicitação em <strong>${escaparHtml(filtroStatusRepassesJoiners)}</strong>.</div>`;
+      return;
+    }
+
+    const badgeSt = (st) => {
+      const m = {
+        "Pendente": "bg-soft-yellow-soft text-soft-yellow-deep border-soft-yellow-border",
+        "Aprovado": "bg-soft-mint-soft text-soft-mint-deep border-soft-mint-border",
+        "Rejeitado": "bg-soft-pink-soft text-soft-pink-deep border-soft-pink-border",
+        "Vendido": "bg-soft-lilac-soft text-soft-lilac-deep border-soft-lilac-border",
+        "Arquivado": "bg-soft-bg text-soft-muted border-soft-border"
+      };
+      return `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${m[st] || m["Arquivado"]}">${escaparHtml(st)}</span>`;
+    };
+
+    listaEl.innerHTML = filtrados.map(an => {
+      const linkWpp = gerarLinkWpp(an.whatsappPublico || an.joinerWhatsapp);
+      const pagQuitado = String(an.pagamentoStatus || "").toLowerCase() === "quitado";
+
+      return `
+        <div class="bg-white rounded-3xl border border-soft-border p-5 shadow-card space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-soft-divider">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-display text-sm font-semibold text-soft-ink">${escaparHtml(an.id)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${an.cegTipo === "inter" ? "text-soft-lilac-deep bg-soft-lilac-soft border-soft-lilac-border" : "text-soft-blue-deep bg-soft-blue-soft border-soft-blue-border"}">${an.cegTipo === "inter" ? "Inter" : "Nacional"}</span>
+                ${badgeSt(an.status)}
+              </div>
+              <p class="text-[11px] text-soft-faint font-semibold">Solicitado em ${escaparHtml(an.dataHora)}${an.analisadoPor ? ` • Analisado por ${escaparHtml(an.analisadoPor)} (${escaparHtml(an.analisadoEm)})` : ""}</p>
+            </div>
+            ${an.valor ? `<span class="font-display text-lg font-semibold text-soft-pink-deep">${escaparHtml(an.valor)}</span>` : ``}
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            ${an.fotoUrl ? `<img src="${escaparHtml(an.fotoUrl)}" alt="${escaparHtml(an.item)}" class="w-full sm:w-28 h-28 rounded-2xl object-cover border border-soft-border shrink-0">` : ``}
+            <div class="flex-1 space-y-2 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="bg-soft-bg border border-soft-divider rounded-2xl p-3">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-soft-faint">Anunciante</p>
+                  <p class="font-bold text-soft-ink mt-0.5">${escaparHtml(an.joinerNome)}</p>
+                  <div class="flex items-center justify-between gap-2 mt-1">
+                    <span class="text-soft-muted font-semibold">${escaparHtml(an.whatsappPublico || an.joinerWhatsapp)}</span>
+                    ${linkWpp ? `<a href="${linkWpp}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-soft-mint-deep bg-soft-mint-soft border border-soft-mint-border px-2 py-0.5 rounded-full">WhatsApp</a>` : ``}
+                  </div>
+                </div>
+                <div class="bg-soft-blush/65 border border-soft-pink-border/70 rounded-2xl p-3">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-soft-pink-deep">CEG &amp; Item (Linha #${Number(an.rowIndex) || "?"})</p>
+                  <p class="font-bold text-soft-ink mt-0.5">${escaparHtml(an.cegNome)}</p>
+                  <p class="text-soft-muted font-semibold mt-0.5">${escaparHtml(an.item)}</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl px-3.5 py-2 border text-[11px] font-semibold ${pagQuitado ? "bg-soft-mint-soft/75 border-soft-mint-border text-soft-mint-deep" : "bg-soft-pink-soft border-soft-pink text-soft-pink-deep"}">
+                <strong>Situação de pagamento (planilha):</strong> ${escaparHtml(an.pagamentoDetalhes || an.pagamentoStatus || "Verificar")}
+              </div>
+
+              ${an.observacoesAdmin ? `<p class="text-[11px] text-soft-muted"><strong>Obs. Admin:</strong> ${escaparHtml(an.observacoesAdmin)}</p>` : ``}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-soft-divider flex flex-wrap gap-2">
+            ${an.status === "Pendente" ? `
+              <button type="button" data-ripple onclick="AdminPanel.abrirModalAprovarRepasseJoiner('${an.id}', 'aprovar')" class="btn-interactive btn-sheen bg-soft-mint hover:bg-soft-mint-deep text-white text-xs font-bold px-4 py-2 rounded-full cursor-pointer">
+                Aprovar e Publicar
+              </button>
+              <button type="button" data-ripple onclick="AdminPanel.alterarStatusRepasseJoiner('${an.id}', 'Rejeitado')" class="btn-interactive bg-soft-pink-soft hover:bg-soft-pink text-soft-pink-deep hover:text-white border border-soft-pink-border text-xs font-bold px-4 py-2 rounded-full cursor-pointer">
+                Rejeitar
+              </button>
+            ` : ``}
+            ${an.status === "Aprovado" ? `
+              <button type="button" data-ripple onclick="AdminPanel.abrirModalAprovarRepasseJoiner('${an.id}', 'editar')" class="btn-interactive bg-soft-blue-soft text-soft-blue-deep border border-soft-blue-border text-xs font-bold px-4 py-2 rounded-full cursor-pointer">
+                Editar Anúncio
+              </button>
+              <button type="button" data-ripple onclick="AdminPanel.alterarStatusRepasseJoiner('${an.id}', 'Vendido')" class="btn-interactive bg-soft-pink text-white text-xs font-bold px-4 py-2 rounded-full cursor-pointer">
+                Marcar como Vendido
+              </button>
+              <button type="button" data-ripple onclick="AdminPanel.alterarStatusRepasseJoiner('${an.id}', 'Arquivado')" class="btn-interactive bg-soft-bg text-soft-muted border border-soft-border text-xs font-bold px-4 py-2 rounded-full cursor-pointer">
+                Arquivar
+              </button>
+            ` : ``}
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  /* ==========================================
+     5. REPASSES COMBINADOS (ACOMPANHAMENTO MANUAL)
      ========================================== */
   function badgeStatusRepasse(status) {
     const mapa = {
@@ -737,7 +1387,7 @@ const AdminPanel = (() => {
   }
 
   /* ==========================================
-     4. NOSSA EQUIPE
+     6. NOSSA EQUIPE
      ========================================== */
   function normalizarLinkX(valor) {
     const raw = String(valor || "").trim();
@@ -891,7 +1541,7 @@ const AdminPanel = (() => {
   }
 
   /* ==========================================
-     5. LOGS ADMINISTRATIVOS
+     7. LOGS ADMINISTRATIVOS
      ========================================== */
   async function carregarLogsAdmin() {
     const box = document.getElementById("admListaLogs");
@@ -917,7 +1567,7 @@ const AdminPanel = (() => {
   }
 
   /* ==========================================
-     6. ACESSOS / STAFF
+     8. ACESSOS / STAFF
      ========================================== */
   async function carregarUsuariosAdmin() {
     const box = document.getElementById("admListaUsuarios");
@@ -994,9 +1644,13 @@ const AdminPanel = (() => {
   }
 
   return {
-    abrir, fazerLogin, sair, trocarAba, executarConfirmacao,
+    abrir, fazerLogin, sair, trocarAba, executarConfirmacao, formatarWhatsappInput,
     carregarComprovantes, visualizarComprovante, aprovarComprovante, rejeitarComprovante,
     inicializarAbaFotos, carregarFotosCegAdmin, enviarFotoCeg, renomearFotoCeg, excluirFotoCeg,
+    inicializarAbaSobras, filtrarCegSobra, buscarCegSobra, selecionarCegSobra, limparFormSobra,
+    prepararEdicaoSobra, salvarSobraAdmin, carregarSobrasAdmin, filtrarSobrasAdmin, alterarStatusSobra,
+    carregarRepassesJoinersAdmin, filtrarRepassesJoinersAdmin, abrirModalAprovarRepasseJoiner,
+    salvarModalRepasseJoiner, alterarStatusRepasseJoiner,
     carregarRepassesAdmin, filtrarRepassesAdmin, salvarRepasseAdmin,
     carregarEquipeAdmin, prepararEdicaoMembro, limparFormMembro, salvarMembroEquipe, moverMembro, excluirMembro,
     carregarLogsAdmin,
