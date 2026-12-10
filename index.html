@@ -64,7 +64,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@1,9..144,100,600;1,9..144,100,700&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body class="min-h-screen flex flex-col relative selection:bg-soft-pink-pastel/60 selection:text-soft-ink">
@@ -120,28 +120,64 @@
   <!-- ========================================================= -->
   <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-10">
 
-    <!-- CABEÇALHO CENTRALIZADO (MARCA PROTAGONISTA + BUSCA) -->
+    <!-- CABEÇALHO CENTRALIZADO (MARCA EM DESTAQUE -> REGRAS -> CONSULTA DE CLAIMS) -->
     <header id="heroSection" class="section-fade anim-hero-frame mb-7 md:mb-8">
       <div class="bg-white rounded-[30px] border border-soft-border shadow-card px-6 py-8 md:px-10 md:py-10 relative overflow-hidden text-center">
         <div class="anim-ribbon absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-soft-pink-pastel via-soft-yellow-pastel to-soft-blue-pastel"></div>
 
         <div class="max-w-xl mx-auto flex flex-col items-center">
-          <div class="hero-stagger inline-flex items-center gap-1.5 text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-3.5 py-1 rounded-full mb-3.5" style="--delay: 120ms;">
+
+          <!-- 1. MARCA BIG HUG CEGS EM DESTAQUE -->
+          <div class="hero-stagger flex flex-col items-center" style="--delay: 100ms;">
+            <div class="inline-flex items-baseline justify-center gap-2 sm:gap-2.5 flex-wrap">
+              <h1 class="brand-wordmark text-5xl sm:text-6xl md:text-[64px] leading-none tracking-tight select-none">
+                BigHug
+              </h1>
+              <span class="brand-cegs-tag font-display text-sm sm:text-base font-semibold uppercase tracking-[0.22em] text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-3 py-1 rounded-full -translate-y-1 sm:-translate-y-1.5">
+                CEGs
+              </span>
+            </div>
+            <div class="mt-2.5 flex items-center justify-center gap-2 text-soft-pink-pastel" aria-hidden="true">
+              <span class="w-8 h-[1.5px] rounded-full bg-soft-pink-border"></span>
+              <svg class="w-3.5 h-3.5 text-soft-pink" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 17.2C10 17.2 3.5 13.1 3.5 8.4C3.5 6.1 5.2 4.5 7.3 4.5C8.5 4.5 9.5 5.1 10 6C10.5 5.1 11.5 4.5 12.7 4.5C14.8 4.5 16.5 6.1 16.5 8.4C16.5 13.1 10 17.2 10 17.2Z"/>
+              </svg>
+              <span class="w-8 h-[1.5px] rounded-full bg-soft-pink-border"></span>
+            </div>
+          </div>
+
+          <!-- 2. BOTÃO REGRAS E TERMOS DA COMUNIDADE -->
+          <div class="hero-stagger mt-5" style="--delay: 170ms;">
+            <button
+              type="button"
+              data-ripple
+              onclick="abrirModalRegras()"
+              class="btn-interactive group inline-flex items-center justify-center gap-2 bg-soft-pink-soft/85 hover:bg-soft-pink-soft text-soft-pink-deep border border-soft-pink-border hover:border-soft-pink font-display font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-2xs cursor-pointer">
+              <svg class="w-4 h-4 icon-nudge shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M6.5 4.5H15.5L19 8V19.5C19 20.3 18.3 21 17.5 21H6.5C5.7 21 5 20.3 5 19.5V6C5 5.2 5.7 4.5 6.5 4.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M15 4.5V8.5H19" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M8.5 12.2H15.5M8.5 15.8H13.5" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Regras e Termos da Comunidade ♡</span>
+            </button>
+          </div>
+
+          <!-- DIVISOR DELICADO -->
+          <div class="hero-stagger w-full max-w-md h-px bg-gradient-to-r from-transparent via-soft-border to-transparent my-6" style="--delay: 220ms;"></div>
+
+          <!-- 3. ÁREA DE CONSULTA DE CLAIMS -->
+          <div class="hero-stagger inline-flex items-center gap-1.5 text-[11px] font-bold text-soft-pink-deep bg-soft-pink-soft border border-soft-pink-border px-3.5 py-1 rounded-full" style="--delay: 260ms;">
             <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none">
               <path d="M10 2.5L11.9 7.6L17.3 8.2L13.1 11.8L14.3 17.2L10 14.4L5.7 17.2L6.9 11.8L2.7 8.2L8.1 7.6L10 2.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.4" stroke-linejoin="round"/>
             </svg>
             <span>Consulta de Claims</span>
           </div>
 
-          <h1 class="hero-stagger font-display text-3xl sm:text-4xl md:text-[44px] font-semibold text-soft-pink-deep tracking-tight leading-[1.15]" style="--delay: 190ms;">
-            ⠀︵⠀𝓑ighug cegs ⠀◌Ⳋ𝅄
-          </h1>
-
-          <p class="hero-stagger text-sm md:text-[15px] text-soft-muted leading-relaxed max-w-md mt-2.5" style="--delay: 260ms;">
+          <p class="hero-stagger text-sm md:text-[15px] text-soft-muted leading-relaxed max-w-md mt-2.5" style="--delay: 310ms;">
             Digite seu <strong class="text-soft-pink-deep font-bold">@</strong> para acompanhar seus itens, prazos, pagamentos e envios em um só lugar.
           </p>
 
-          <div id="searchBoxWrapper" class="hero-stagger w-full max-w-lg mt-6 bg-soft-blush/75 p-2 rounded-[22px] border border-soft-pink-border/90 transition-all duration-200 focus-within:bg-white focus-within:border-soft-pink focus-within:ring-4 focus-within:ring-soft-pink-pastel/35" style="--delay: 320ms;">
+          <div id="searchBoxWrapper" class="hero-stagger w-full max-w-lg mt-5 bg-soft-blush/75 p-2 rounded-[22px] border border-soft-pink-border/90 transition-all duration-200 focus-within:bg-white focus-within:border-soft-pink focus-within:ring-4 focus-within:ring-soft-pink-pastel/35" style="--delay: 360ms;">
             <div class="flex flex-col sm:flex-row gap-2">
               <div class="relative flex-1 flex items-center group">
                 <span class="absolute left-3.5 pointer-events-none flex items-center transition-transform duration-200 group-focus-within:scale-110">
@@ -175,7 +211,7 @@
             </div>
           </div>
 
-          <p class="hero-stagger text-[11px] text-soft-faint font-medium mt-3" style="--delay: 380ms;">
+          <p class="hero-stagger text-[11px] text-soft-faint font-medium mt-3" style="--delay: 410ms;">
             Use o mesmo <strong class="text-soft-muted font-bold">@</strong> cadastrado nas planilhas da BigHug.
           </p>
         </div>
@@ -1259,6 +1295,75 @@
           style="--m-idx: 3;"
           class="modal-stagger btn-interactive w-full bg-white hover:bg-soft-pink-soft text-soft-ink border border-soft-border font-display font-medium py-3 rounded-2xl cursor-pointer text-sm">
           Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: REGRAS E TERMOS DA COMUNIDADE                    -->
+  <!-- ========================================================= -->
+  <div id="modalRegras" onclick="if(event.target === this) fecharModalRegras()" class="modal-backdrop hidden fixed inset-0 bg-[#432D3A]/40 z-50 flex items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel bg-white rounded-[28px] max-w-2xl w-full border border-soft-border shadow-modal relative max-h-[88vh] flex flex-col overflow-hidden">
+
+      <div class="modal-stagger px-5 py-4 md:px-6 md:py-5 bg-gradient-to-r from-soft-pink-soft/85 via-soft-bg to-soft-yellow-soft/65 border-b border-soft-divider flex items-center justify-between gap-3 shrink-0" style="--m-idx: 0;">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-10 h-10 rounded-2xl bg-white border border-soft-pink-border flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M6.5 4.5H15.5L19 8V19.5C19 20.3 18.3 21 17.5 21H6.5C5.7 21 5 20.3 5 19.5V6C5 5.2 5.7 4.5 6.5 4.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M15 4.5V8.5H19" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8.5 12.2H15.5M8.5 15.8H13.5" stroke="#7A4E63" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <h3 class="font-display text-lg font-semibold text-soft-ink leading-tight truncate">Regras e Termos da Comunidade</h3>
+            <p class="text-xs text-soft-muted mt-0.5">BigHug CEGs</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="fecharModalRegras()"
+          aria-label="Fechar regras e termos"
+          class="btn-interactive w-9 h-9 rounded-2xl bg-white hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep border border-soft-border flex items-center justify-center hover:rotate-90 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Estrutura pronta para receber títulos, seções e tópicos -->
+      <div id="conteudoRegrasComunidade" class="modal-stagger regras-body p-5 md:p-6 overflow-y-auto custom-scroll flex-1 bg-soft-bg/60 space-y-4" style="--m-idx: 1;">
+        <div class="bg-white rounded-3xl border border-soft-border p-7 text-center space-y-2.5">
+          <div class="w-12 h-12 rounded-2xl bg-soft-pink-soft border border-soft-pink-border flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6 text-soft-pink-deep" viewBox="0 0 24 24" fill="none">
+              <path d="M12 19.5C12 19.5 5 15 5 9.8C5 7.3 6.9 5.5 9.1 5.5C10.5 5.5 11.5 6.2 12 7.2C12.5 6.2 13.5 5.5 14.9 5.5C17.1 5.5 19 7.3 19 9.8C19 15 12 19.5 12 19.5Z" fill="#FFC4CF" stroke="#7A4E63" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <p class="font-display text-base font-semibold text-soft-ink">Espaço reservado para as regras</p>
+          <p class="text-xs text-soft-muted max-w-sm mx-auto leading-relaxed">
+            As seções e tópicos oficiais da comunidade BigHug serão adicionados aqui em breve.
+          </p>
+        </div>
+
+        <!--
+        ESTRUTURA PRONTA PARA QUANDO ADICIONAR AS SEÇÕES:
+        <section class="regras-section">
+          <h4 class="regras-section-title">
+            <span class="regras-section-badge">1</span>
+            <span>Título da seção</span>
+          </h4>
+          <ul class="regras-list">
+            <li>Tópico da regra...</li>
+          </ul>
+        </section>
+        -->
+      </div>
+
+      <div class="modal-stagger px-5 py-4 md:px-6 bg-white border-t border-soft-divider shrink-0" style="--m-idx: 2;">
+        <button
+          type="button"
+          data-ripple
+          onclick="fecharModalRegras()"
+          class="btn-interactive btn-sheen w-full bg-soft-pink hover:bg-soft-pink-hover text-white font-display font-medium py-3 rounded-2xl shadow-soft-btn cursor-pointer text-sm">
+          Fechar
         </button>
       </div>
     </div>
