@@ -347,37 +347,83 @@
         </button>
       </div>
 
-      <!-- VIEW 0: ITENS À VENDA (ESTRUTURA VISUAL INICIAL) -->
+      <!-- VIEW 0: ITENS À VENDA (SOBRAS DE CEGs + REPASSES DE JOINERS) -->
       <div id="view-vendas" class="hidden space-y-5">
-        <div class="ceg-card-enter bg-white rounded-[28px] border border-soft-border shadow-card p-6 md:p-8 relative overflow-hidden" style="--delay: 0ms;">
+        <div class="ceg-card-enter bg-white rounded-[28px] border border-soft-border shadow-card p-6 md:p-8 relative overflow-hidden space-y-5" style="--delay: 0ms;">
           <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-soft-lilac-pastel via-soft-pink-pastel to-soft-blue-pastel"></div>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-soft-lilac-soft border border-soft-lilac-border flex items-center justify-center shrink-0">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
-                <path d="M7.5 12H24.5L25.8 24.5C25.9 25.9 24.8 27 23.4 27H8.6C7.2 27 6.1 25.9 6.2 24.5L7.5 12Z" fill="#E6D8FF" stroke="#7A4E63" stroke-width="1.6" stroke-linejoin="round"/>
-                <path d="M12 12V9.5C12 7.3 13.8 5.5 16 5.5C18.2 5.5 20 7.3 20 9.5V12" stroke="#7A4E63" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M16 17.2L17.1 19.6L19.8 19.9L17.8 21.7L18.3 24.3L16 23L13.7 24.3L14.2 21.7L12.2 19.9L14.9 19.6L16 17.2Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.2" stroke-linejoin="round"/>
-              </svg>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-soft-lilac-soft border border-soft-lilac-border flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                  <path d="M7.5 12H24.5L25.8 24.5C25.9 25.9 24.8 27 23.4 27H8.6C7.2 27 6.1 25.9 6.2 24.5L7.5 12Z" fill="#E6D8FF" stroke="#7A4E63" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M12 12V9.5C12 7.3 13.8 5.5 16 5.5C18.2 5.5 20 7.3 20 9.5V12" stroke="#7A4E63" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M16 17.2L17.1 19.6L19.8 19.9L17.8 21.7L18.3 24.3L16 23L13.7 24.3L14.2 21.7L12.2 19.9L14.9 19.6L16 17.2Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="inline-block text-[11px] font-bold text-soft-lilac-deep bg-soft-lilac-soft border border-soft-lilac-border px-3 py-0.5 rounded-full mb-1">Lojinha BigHug</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-soft-ink">Itens à Venda 🛍️</h2>
+                <p class="text-sm text-soft-muted mt-0.5">Sobras oficiais da BigHug e repasses verificados de joiners da comunidade.</p>
+              </div>
             </div>
-            <div>
-              <span class="inline-block text-[11px] font-bold text-soft-lilac-deep bg-soft-lilac-soft border border-soft-lilac-border px-3 py-0.5 rounded-full mb-1.5">Lojinha BigHug</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-semibold text-soft-ink">Itens à Venda 🛍️</h2>
-              <p class="text-sm text-soft-muted mt-1">Espaço dedicado aos itens disponíveis na comunidade BigHug.</p>
-            </div>
+
+            <button
+              type="button"
+              data-ripple
+              onclick="VendasPublico.carregarVitrine()"
+              class="btn-interactive self-start sm:self-center text-xs font-bold text-soft-blue-deep bg-soft-blue-soft hover:bg-soft-blue-pastel/60 border border-soft-blue-border px-3.5 py-2 rounded-full cursor-pointer shrink-0">
+              Atualizar vitrine
+            </button>
+          </div>
+
+          <!-- ABAS: SOBRAS DE CEGs & REPASSES DE JOINERS -->
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button type="button" data-ripple id="vendas-tab-sobras" onclick="VendasPublico.trocarAba('sobras')">
+              <span>Sobras de CEGs</span>
+              <span id="vendasCountSobras" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/25 tabular-nums">0</span>
+            </button>
+
+            <button type="button" data-ripple id="vendas-tab-repasses" onclick="VendasPublico.trocarAba('repasses')">
+              <span>Repasses de Joiners</span>
+              <span id="vendasCountRepasses" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 text-soft-pink-deep tabular-nums">0</span>
+            </button>
           </div>
         </div>
 
-        <div id="listaItensVenda" class="ceg-card-enter bg-white rounded-[28px] border border-soft-border shadow-card p-10 text-center space-y-3" style="--delay: 80ms;">
-          <div class="w-14 h-14 rounded-2xl bg-soft-lilac-soft border border-soft-lilac-border flex items-center justify-center mx-auto">
-            <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none">
-              <path d="M14 4.5L16.7 11L23.6 11.7L18.4 16.3L19.9 23.1L14 19.5L8.1 23.1L9.6 16.3L4.4 11.7L11.3 11L14 4.5Z" fill="#FFF2CC" stroke="#7A4E63" stroke-width="1.5" stroke-linejoin="round"/>
-            </svg>
+        <!-- BANNER PARA ANUNCIAR (EXIBIDO APENAS NA ABA REPASSES DE JOINERS) -->
+        <div id="vendasBannerAnunciarRepasse" class="hidden bg-gradient-to-r from-soft-pink-soft via-white to-soft-lilac-soft/70 border border-soft-pink-border rounded-[26px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-card">
+          <div class="space-y-0.5">
+            <p class="font-display text-base font-semibold text-soft-ink">Quer anunciar um item seu para repasse?</p>
+            <p class="text-xs text-soft-muted leading-relaxed">
+              Válido apenas para itens <strong>totalmente quitados</strong> nas planilhas da BigHug. Após validação, a Staff aprova e publica seu anúncio.
+            </p>
           </div>
-          <h3 class="font-display text-lg font-semibold text-soft-ink">Em breve por aqui</h3>
-          <p class="text-xs text-soft-muted max-w-md mx-auto leading-relaxed">
-            Estamos preparando a vitrine de itens à venda da BigHug com todo carinho.
-          </p>
+          <button
+            type="button"
+            data-ripple
+            onclick="VendasPublico.abrirModalAnunciar()"
+            class="btn-interactive btn-sheen bg-soft-pink hover:bg-soft-pink-hover text-white font-display font-medium text-sm px-5 py-2.5 rounded-full shadow-soft-btn cursor-pointer shrink-0">
+            Anunciar meu item
+          </button>
         </div>
+
+        <!-- BARRA DE FILTROS DA VITRINE -->
+        <div class="bg-white rounded-3xl border border-soft-border shadow-card p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" id="vendasFiltro-todos" onclick="VendasPublico.filtrarTipo('todos')">Todas as CEGs</button>
+            <button type="button" id="vendasFiltro-nacional" onclick="VendasPublico.filtrarTipo('nacional')">Nacionais</button>
+            <button type="button" id="vendasFiltro-inter" onclick="VendasPublico.filtrarTipo('inter')">Internacionais</button>
+          </div>
+          <input
+            type="text"
+            oninput="VendasPublico.atualizarBusca(this.value)"
+            placeholder="Buscar por CEG, item ou valor..."
+            class="w-full sm:w-64 rounded-full border border-soft-border bg-soft-bg focus:bg-white focus:border-soft-pink focus:outline-none px-4 py-1.5 text-xs font-semibold text-soft-ink">
+        </div>
+
+        <!-- GRADE DE ANÚNCIOS -->
+        <div id="listaItensVenda" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
       <!-- VIEW 1: REPASSES (REGISTRO DE REPASSE COMBINADO) -->
@@ -630,6 +676,8 @@
       <div class="bg-white rounded-3xl border border-soft-border shadow-card p-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button type="button" data-ripple id="adm-tab-comprovantes" onclick="AdminPanel.trocarAba('comprovantes')">Comprovantes</button>
         <button type="button" data-ripple id="adm-tab-fotos" onclick="AdminPanel.trocarAba('fotos')">Fotos CEGs</button>
+        <button type="button" data-ripple id="adm-tab-sobras" onclick="AdminPanel.trocarAba('sobras')">Gerenciar sobras de CEGs</button>
+        <button type="button" data-ripple id="adm-tab-repasses-joiners" onclick="AdminPanel.trocarAba('repasses-joiners')">Repasses de Joiners</button>
         <button type="button" data-ripple id="adm-tab-repasses" onclick="AdminPanel.trocarAba('repasses')">Repasses</button>
         <button type="button" data-ripple id="adm-tab-equipe" onclick="AdminPanel.trocarAba('equipe')">Nossa equipe</button>
         <button type="button" data-ripple id="adm-tab-logs" onclick="AdminPanel.trocarAba('logs')">Histórico</button>
@@ -663,6 +711,112 @@
           </div>
         </div>
         <div id="admListaFotosCeg" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- ABA GERENCIAR SOBRAS DE CEGs -->
+      <div id="adm-sec-sobras" class="hidden space-y-5">
+        <div id="admSobraFormCard" class="bg-white rounded-3xl border border-soft-border p-5 shadow-card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-base font-semibold text-soft-ink">Gerenciar sobras de CEGs</h3>
+              <p class="text-xs text-soft-muted">Cadastre ou edite sobras oficiais da BigHug. As fotos vão automaticamente para o Google Drive.</p>
+            </div>
+            <button type="button" onclick="AdminPanel.limparFormSobra()" class="text-xs font-bold text-soft-muted hover:text-soft-pink-deep px-3 py-1.5 rounded-full bg-soft-bg border border-soft-border cursor-pointer">
+              Novo anúncio
+            </button>
+          </div>
+
+          <input type="hidden" id="admSobraId">
+
+          <!-- Seleção visual da CEG -->
+          <div class="space-y-2.5 bg-soft-bg/60 border border-soft-divider rounded-2xl p-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="admSobraCegFiltro-todos" onclick="AdminPanel.filtrarCegSobra('todos')">Todas</button>
+                <button type="button" id="admSobraCegFiltro-nacional" onclick="AdminPanel.filtrarCegSobra('nacional')">Nacionais</button>
+                <button type="button" id="admSobraCegFiltro-inter" onclick="AdminPanel.filtrarCegSobra('inter')">Internacionais</button>
+              </div>
+              <input
+                type="text"
+                oninput="AdminPanel.buscarCegSobra(this.value)"
+                placeholder="Filtrar CEG pelo nome..."
+                class="w-full sm:w-56 rounded-full border border-soft-border bg-white px-3.5 py-1.5 text-xs font-semibold text-soft-ink focus:outline-none focus:border-soft-lilac">
+            </div>
+
+            <div id="admSobraCegBadge" class="bg-white border border-soft-lilac-border rounded-xl px-3 py-2 text-xs">
+              <span class="text-soft-faint">Nenhuma CEG selecionada ainda</span>
+            </div>
+
+            <div id="admSobraCegGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-56 overflow-y-auto custom-scroll p-0.5"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="admSobraDescricao" class="block text-[11px] font-bold text-soft-ink mb-1">Nome / Descrição do item (opcional)</label>
+              <input type="text" id="admSobraDescricao" placeholder="Ex: Photocard Han POB" class="w-full rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold text-soft-ink">
+            </div>
+            <div>
+              <label for="admSobraValor" class="block text-[11px] font-bold text-soft-ink mb-1">Valor de venda *</label>
+              <input type="text" id="admSobraValor" placeholder="Ex: R$ 45,00" class="w-full rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold text-soft-ink">
+            </div>
+            <div>
+              <label for="admSobraWhatsapp" class="block text-[11px] font-bold text-soft-ink mb-1">WhatsApp de contato *</label>
+              <input type="tel" id="admSobraWhatsapp" inputmode="numeric" oninput="AdminPanel.formatarWhatsappInput(this)" placeholder="(11) 99999-9999" class="w-full rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold text-soft-ink">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+            <div>
+              <label for="admSobraFoto" class="block text-[11px] font-bold text-soft-ink mb-1">Foto do item *</label>
+              <input type="file" id="admSobraFoto" accept="image/*" class="w-full text-xs text-soft-muted">
+              <p id="admSobraFotoHint" class="text-[11px] text-soft-faint mt-1">Obrigatória ao criar um novo anúncio.</p>
+            </div>
+            <div>
+              <label for="admSobraObs" class="block text-[11px] font-bold text-soft-ink mb-1">Observações internas (opcional — não aparece no site)</label>
+              <input type="text" id="admSobraObs" placeholder="Anotações da Staff..." class="w-full rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold text-soft-ink">
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="AdminPanel.limparFormSobra()" class="text-xs font-bold text-soft-muted px-4 py-2 cursor-pointer">Limpar</button>
+            <button type="button" data-ripple id="btnAdmSalvarSobra" onclick="AdminPanel.salvarSobraAdmin()" class="btn-interactive btn-sheen bg-soft-lilac hover:bg-soft-lilac-deep text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-card cursor-pointer">
+              Publicar Sobra
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-ripple id="adm-sob-st-todos" onclick="AdminPanel.filtrarSobrasAdmin('Todos')">Todos</button>
+            <button type="button" data-ripple id="adm-sob-st-ativo" onclick="AdminPanel.filtrarSobrasAdmin('Ativo')">Ativo</button>
+            <button type="button" data-ripple id="adm-sob-st-vendido" onclick="AdminPanel.filtrarSobrasAdmin('Vendido')">Vendido</button>
+            <button type="button" data-ripple id="adm-sob-st-arquivado" onclick="AdminPanel.filtrarSobrasAdmin('Arquivado')">Arquivado</button>
+          </div>
+          <button type="button" data-ripple onclick="AdminPanel.carregarSobrasAdmin()" class="btn-interactive text-xs font-bold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-3 py-1.5 rounded-full cursor-pointer">
+            Atualizar
+          </button>
+        </div>
+
+        <div id="admListaSobras" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- ABA REPASSES DE JOINERS -->
+      <div id="adm-sec-repasses-joiners" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-ripple id="adm-rj-st-todos" onclick="AdminPanel.filtrarRepassesJoinersAdmin('Todos')">Todos</button>
+            <button type="button" data-ripple id="adm-rj-st-pendente" onclick="AdminPanel.filtrarRepassesJoinersAdmin('Pendente')">Pendente</button>
+            <button type="button" data-ripple id="adm-rj-st-aprovado" onclick="AdminPanel.filtrarRepassesJoinersAdmin('Aprovado')">Aprovado</button>
+            <button type="button" data-ripple id="adm-rj-st-rejeitado" onclick="AdminPanel.filtrarRepassesJoinersAdmin('Rejeitado')">Rejeitado</button>
+            <button type="button" data-ripple id="adm-rj-st-vendido" onclick="AdminPanel.filtrarRepassesJoinersAdmin('Vendido')">Vendido</button>
+            <button type="button" data-ripple id="adm-rj-st-arquivado" onclick="AdminPanel.filtrarRepassesJoinersAdmin('Arquivado')">Arquivado</button>
+          </div>
+          <button type="button" data-ripple onclick="AdminPanel.carregarRepassesJoinersAdmin()" class="btn-interactive text-xs font-bold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-3 py-1.5 rounded-full cursor-pointer">
+            Atualizar
+          </button>
+        </div>
+
+        <div id="admListaRepassesJoiners" class="space-y-3.5"></div>
       </div>
 
       <!-- ABA REPASSES -->
@@ -1633,6 +1787,173 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- MODAL 5: ANUNCIAR REPASSE DE JOINER (PÚBLICO)             -->
+  <!-- ========================================================= -->
+  <div id="modalAnunciarRepasse" onclick="if(event.target === this) VendasPublico.fecharModalAnunciar()" class="modal-backdrop hidden fixed inset-0 bg-[#432D3A]/45 z-50 flex items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel bg-white rounded-[28px] max-w-2xl w-full border border-soft-border shadow-modal relative max-h-[92vh] flex flex-col overflow-hidden">
+
+      <div class="px-5 py-4 md:px-6 bg-gradient-to-r from-soft-pink-soft/85 via-soft-bg to-soft-lilac-soft/65 border-b border-soft-divider flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="font-display text-lg font-semibold text-soft-ink">Anunciar Repasse de Joiner</h3>
+          <p class="text-xs text-soft-muted mt-0.5">Selecione um item real da planilha que esteja 100% quitado.</p>
+        </div>
+        <button
+          type="button"
+          onclick="VendasPublico.fecharModalAnunciar()"
+          aria-label="Fechar janela"
+          class="btn-interactive w-9 h-9 rounded-2xl bg-white hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep border border-soft-border flex items-center justify-center hover:rotate-90 cursor-pointer shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 md:p-6 overflow-y-auto custom-scroll flex-1 bg-soft-bg/60">
+        <form id="rjFormAnuncio" onsubmit="VendasPublico.enviarFormularioAnuncio(event)" class="space-y-4">
+          <!-- 1. Dados de quem anuncia -->
+          <div class="bg-white rounded-2xl border border-soft-border p-4 space-y-3">
+            <p class="text-xs font-bold text-soft-ink">1. Dados de quem está anunciando</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="rjJoinerNome" class="block text-[11px] font-bold text-soft-muted mb-1">Nome + @ *</label>
+                <input type="text" id="rjJoinerNome" required placeholder="Ex: Nome @seuuser" class="w-full rounded-2xl border border-soft-border bg-soft-bg focus:bg-white focus:border-soft-pink focus:outline-none px-3.5 py-2.5 text-xs font-semibold text-soft-ink">
+              </div>
+              <div>
+                <label for="rjJoinerWhatsapp" class="block text-[11px] font-bold text-soft-muted mb-1">WhatsApp para contato *</label>
+                <input type="tel" id="rjJoinerWhatsapp" required inputmode="numeric" oninput="VendasPublico.formatarWhatsappInput(this)" placeholder="(11) 99999-9999" class="w-full rounded-2xl border border-soft-border bg-soft-bg focus:bg-white focus:border-soft-pink focus:outline-none px-3.5 py-2.5 text-xs font-semibold text-soft-ink">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Seleção da CEG -->
+          <div class="bg-white rounded-2xl border border-soft-border p-4 space-y-3">
+            <p class="text-xs font-bold text-soft-ink">2. Selecione a CEG</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="rjCegFiltro-todos" onclick="VendasPublico.filtrarTipoCegModal('todos')">Todas</button>
+                <button type="button" id="rjCegFiltro-nacional" onclick="VendasPublico.filtrarTipoCegModal('nacional')">Nacionais</button>
+                <button type="button" id="rjCegFiltro-inter" onclick="VendasPublico.filtrarTipoCegModal('inter')">Internacionais</button>
+              </div>
+              <input type="text" id="rjCegBusca" oninput="VendasPublico.atualizarBuscaCegModal(this.value)" placeholder="Filtrar CEG..." class="w-full sm:w-48 rounded-full border border-soft-border bg-soft-bg px-3.5 py-1.5 text-xs font-semibold text-soft-ink focus:outline-none focus:border-soft-pink">
+            </div>
+
+            <div id="rjCegSelecionadaBadge" class="bg-soft-blush/70 border border-soft-pink-border/70 rounded-xl px-3 py-2 text-xs">
+              <span class="text-soft-faint">Nenhuma CEG selecionada ainda</span>
+            </div>
+
+            <div id="rjCegGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-48 overflow-y-auto custom-scroll p-0.5"></div>
+          </div>
+
+          <!-- 3. Seleção do item real da planilha -->
+          <div class="bg-white rounded-2xl border border-soft-border p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs font-bold text-soft-ink">3. Selecione o item cadastrado na planilha</p>
+              <button
+                type="button"
+                data-ripple
+                onclick="VendasPublico.buscarItensNaPlanilha()"
+                class="btn-interactive text-[11px] font-bold text-soft-blue-deep bg-soft-blue-soft hover:bg-soft-blue-pastel/60 border border-soft-blue-border px-3 py-1.5 rounded-full cursor-pointer">
+                Carregar meus itens
+              </button>
+            </div>
+
+            <div id="rjListaItensPlanilha" class="max-h-48 overflow-y-auto custom-scroll"></div>
+
+            <p class="text-[11px] text-soft-faint leading-relaxed">
+              Ao enviar, o servidor verifica automaticamente se todas as parcelas e taxas do item estão quitadas. O anúncio só vai ao ar após aprovação e preenchimento da foto e valor pela Staff.
+            </p>
+          </div>
+
+          <div id="rjAlertaErro" class="hidden bg-soft-pink-soft border border-soft-pink text-soft-pink-deep rounded-2xl px-4 py-3 text-xs leading-relaxed"></div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="VendasPublico.fecharModalAnunciar()" class="btn-interactive bg-white text-soft-ink border border-soft-border font-display text-sm py-3 rounded-2xl cursor-pointer">
+              Cancelar
+            </button>
+            <button type="submit" id="btnRjEnviar" data-ripple class="btn-interactive btn-sheen bg-soft-pink hover:bg-soft-pink-hover text-white font-display text-sm py-3 rounded-2xl shadow-soft-btn cursor-pointer disabled:opacity-70 disabled:cursor-wait">
+              Enviar para Aprovação
+            </button>
+          </div>
+        </form>
+
+        <!-- Sucesso -->
+        <div id="rjSucessoBox" class="hidden bg-white rounded-3xl border border-soft-mint-border p-6 text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-soft-mint-soft border border-soft-mint-border flex items-center justify-center mx-auto success-pop">
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="9.5" fill="#CAF2E0" stroke="#21825F" stroke-width="1.6"/>
+              <path d="M9.8 14.3L12.7 17.2L18.4 11.2" stroke="#21825F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span id="rjSucessoProtocolo" class="inline-block text-[11px] font-bold text-soft-mint-deep bg-soft-mint-soft border border-soft-mint-border px-3 py-0.5 rounded-full mb-2"></span>
+            <h4 class="font-display text-lg font-semibold text-soft-ink">Solicitação enviada com sucesso!</h4>
+            <p class="text-xs text-soft-muted mt-1">Seu anúncio foi recebido e ficará visível na lojinha assim que a Staff aprovar e adicionar a foto e o valor.</p>
+          </div>
+          <div id="rjSucessoResumo" class="bg-soft-bg border border-soft-divider rounded-2xl p-3.5 text-xs text-soft-muted text-left space-y-1"></div>
+          <div class="flex flex-col sm:flex-row justify-center gap-2">
+            <button type="button" onclick="VendasPublico.resetarFormularioAnuncio()" class="btn-interactive bg-soft-pink text-white font-display text-xs font-medium px-5 py-2.5 rounded-full cursor-pointer">
+              Anunciar outro item
+            </button>
+            <button type="button" onclick="VendasPublico.fecharModalAnunciar()" class="btn-interactive bg-soft-bg text-soft-ink border border-soft-border font-display text-xs font-medium px-5 py-2.5 rounded-full cursor-pointer">
+              Fechar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 6: APROVAR / EDITAR REPASSE DE JOINER (ADMIN)       -->
+  <!-- ========================================================= -->
+  <div id="modalAdminAprovarRepasse" onclick="if(event.target === this) fecharModalSuave('modalAdminAprovarRepasse')" class="modal-backdrop hidden fixed inset-0 bg-[#432D3A]/50 z-[60] flex items-center justify-center p-3 sm:p-5">
+    <form onsubmit="AdminPanel.salvarModalRepasseJoiner(event)" class="modal-panel bg-white rounded-[28px] max-w-lg w-full border border-soft-border shadow-modal overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 bg-soft-bg border-b border-soft-divider flex items-center justify-between gap-3">
+        <div>
+          <h3 id="admRjModalTitulo" class="font-display text-base font-semibold text-soft-ink">Aprovar e Publicar Repasse</h3>
+          <p id="admRjModalSubtitulo" class="text-[11px] text-soft-muted mt-0.5"></p>
+        </div>
+        <button type="button" onclick="fecharModalSuave('modalAdminAprovarRepasse')" class="w-8 h-8 rounded-xl bg-white border border-soft-border text-soft-muted cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto custom-scroll space-y-3.5">
+        <div id="admRjModalResumo" class="bg-soft-blush/65 border border-soft-pink-border rounded-2xl p-3.5 text-xs text-soft-muted space-y-1"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="admRjValor" class="block text-[11px] font-bold text-soft-ink mb-1">Valor de venda *</label>
+            <input type="text" id="admRjValor" required placeholder="Ex: R$ 50,00" class="w-full rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold text-soft-ink">
+          </div>
+          <div>
+            <label for="admRjWhatsapp" class="block text-[11px] font-bold text-soft-ink mb-1">WhatsApp de contato *</label>
+            <input type="tel" id="admRjWhatsapp" required inputmode="numeric" oninput="AdminPanel.formatarWhatsappInput(this)" placeholder="(11) 99999-9999" class="w-full rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2.5 text-xs font-semibold text-soft-ink">
+          </div>
+        </div>
+
+        <div>
+          <label for="admRjFoto" class="block text-[11px] font-bold text-soft-ink mb-1">Foto do item *</label>
+          <input type="file" id="admRjFoto" accept="image/*" class="w-full text-xs text-soft-muted">
+          <p id="admRjFotoHint" class="text-[11px] text-soft-faint mt-1"></p>
+        </div>
+
+        <div>
+          <label for="admRjObs" class="block text-[11px] font-bold text-soft-ink mb-1">Observações internas (opcional)</label>
+          <textarea id="admRjObs" rows="2" placeholder="Anotações da Staff..." class="w-full rounded-2xl border border-soft-border bg-soft-bg px-3.5 py-2 text-xs font-semibold text-soft-ink"></textarea>
+        </div>
+
+        <div id="admRjModalErro" class="hidden bg-soft-pink-soft border border-soft-pink text-soft-pink-deep rounded-2xl px-3.5 py-2.5 text-xs font-semibold"></div>
+      </div>
+
+      <div class="px-5 py-4 bg-white border-t border-soft-divider grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="fecharModalSuave('modalAdminAprovarRepasse')" class="btn-interactive bg-soft-bg text-soft-ink border border-soft-border font-display text-sm py-2.5 rounded-2xl cursor-pointer">
+          Cancelar
+        </button>
+        <button type="submit" id="btnAdmRjConfirmar" class="btn-interactive btn-sheen bg-soft-mint hover:bg-soft-mint-deep text-white font-display text-sm py-2.5 rounded-2xl cursor-pointer disabled:opacity-70 disabled:cursor-wait">
+          Aprovar e Publicar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- LIGHTBOX ANIMADO DE VISUALIZAÇÃO DE IMAGENS               -->
   <!-- ========================================================= -->
   <div
@@ -1742,3 +2063,13 @@
   <script src="./js/admin.js" defer></script>
 </body>
 </html>
+
+<!-- Scripts Modulares -->
+  <script src="./js/config.js" defer></script>
+  <script src="./js/sounds.js" defer></script>
+  <script src="./js/ui.js" defer></script>
+  <script src="./js/lightbox.js" defer></script>
+  <script src="./js/repasses.js" defer></script>
+  <script src="./js/vendas.js" defer></script>
+  <script src="./js/app.js" defer></script>
+  <script src="./js/admin.js" defer></script>
