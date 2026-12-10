@@ -62,7 +62,7 @@ async function abrirPaginaInterna(pagina) {
   const estadoInicial = document.getElementById("estadoInicial");
   const paginaInterna = document.getElementById("paginaInterna");
   const painelAdmin = document.getElementById("painelAdmin");
-  const views = ["repasses", "equipe", "feedbacks"];
+  const views = ["vendas", "repasses", "equipe", "feedbacks"];
 
   if (painelAdmin && !painelAdmin.classList.contains("hidden")) {
     painelAdmin.classList.add("hidden");
