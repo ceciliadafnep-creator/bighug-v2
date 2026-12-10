@@ -14,9 +14,11 @@ const VendasPublico = (() => {
   let buscaCegModal = "";
   let cegSelecionada = null; // { tipo: 'nacional'|'inter', nome: '...' }
   let itensEncontrados = [];
-  let itemSelecionado = null; // { rowIndex, item }
+  let itensSelecionados = []; // [{ key, rowIndex, item }]
   let requestIdAtual = "";
   let enviando = false;
+
+  const KEY_CACHE_CEGS = "bh_vendas_cegs_cache_v1";
 
   function escaparHtml(str) {
     return String(str || "")
@@ -39,6 +41,32 @@ const VendasPublico = (() => {
     const m = raw.match(/@([A-Za-z0-9._-]+)/);
     if (m && m[1]) return m[1].toLowerCase();
     return raw.toLowerCase().replace(/^@/, "");
+  }
+
+  function extrairTokensItens(texto) {
+    const raw = String(texto || "").trim();
+    if (!raw) return [];
+    const temSeparador = /[,;\n]/.test(raw);
+    const partes = temSeparador ? raw.split(/[,;\n]+/) : [raw];
+    const tokens = [];
+
+    partes.forEach(parte => {
+      const p = String(parte || "").trim();
+      if (!p) return;
+
+      if (/\s+e\s+/i.test(p)) {
+        const sub = p.split(/\s+e\s+/i).map(s => s.trim()).filter(Boolean);
+        const todosCodigosCurtos = sub.length > 1 && sub.every(s => /^#?\d+[a-z]?$/i.test(s));
+        if (temSeparador || todosCodigosCurtos) {
+          sub.forEach(s => { if (!tokens.includes(s)) tokens.push(s); });
+          return;
+        }
+      }
+
+      if (!tokens.includes(p)) tokens.push(p);
+    });
+
+    return tokens.length > 0 ? tokens : [raw];
   }
 
   function gerarLinkWhatsapp(numero, mensagem) {
@@ -348,7 +376,7 @@ const VendasPublico = (() => {
     requestIdAtual = gerarUuidSimples();
     cegSelecionada = null;
     itensEncontrados = [];
-    itemSelecionado = null;
+    itensSelecionados = [];
     filtroTipoCegModal = "todos";
     buscaCegModal = "";
 
@@ -372,16 +400,30 @@ const VendasPublico = (() => {
 
   async function carregarCegsParaModal() {
     const grid = document.getElementById("rjCegGrid");
+
+    try {
+      const cachedRaw = sessionStorage.getItem(KEY_CACHE_CEGS);
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw);
+        if (parsed && Array.isArray(parsed.cegs) && (Date.now() - parsed.ts) < 5 * 60 * 1000) {
+          cegsPublicas = parsed.cegs;
+          cegsCarregadas = true;
+          renderizarGridCegsModal();
+          return;
+        }
+      }
+    } catch (e) {}
+
     if (grid) {
       grid.innerHTML = `<div class="col-span-full py-6 text-center text-xs font-semibold text-soft-muted">Carregando CEGs das planilhas...</div>`;
     }
 
     try {
       const [resNac, resInter] = await Promise.all([
-        fetch(`${API_URL_NACIONAL}?action=listarCegsPublicas&t=${Date.now()}`)
+        fetch(`${API_URL_NACIONAL}?action=listarCegsPublicas`)
           .then(r => r.json())
           .catch(() => ({ cegs: [] })),
-        fetch(`${API_URL_INTER}?action=listarCegsPublicas&t=${Date.now()}`)
+        fetch(`${API_URL_INTER}?action=listarCegsPublicas`)
           .then(r => r.json())
           .catch(() => ({ cegs: [] }))
       ]);
@@ -390,6 +432,9 @@ const VendasPublico = (() => {
       const listaInter = (resInter.cegs || []).map(nome => ({ tipo: "inter", nome }));
       cegsPublicas = [...listaNac, ...listaInter].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
       cegsCarregadas = true;
+      try {
+        sessionStorage.setItem(KEY_CACHE_CEGS, JSON.stringify({ ts: Date.now(), cegs: cegsPublicas }));
+      } catch (e) {}
       renderizarGridCegsModal();
     } catch (err) {
       if (grid) {
@@ -480,7 +525,7 @@ const VendasPublico = (() => {
   async function selecionarCegModal(tipo, nome) {
     SoundFX.play("click");
     cegSelecionada = { tipo, nome };
-    itemSelecionado = null;
+    itensSelecionados = [];
     itensEncontrados = [];
     atualizarBadgeCegModal();
     renderizarGridCegsModal();
@@ -514,7 +559,7 @@ const VendasPublico = (() => {
     }
 
     SoundFX.play("click");
-    itemSelecionado = null;
+    itensSelecionados = [];
     itensEncontrados = [];
     if (box) {
       box.innerHTML = `<div class="py-5 text-center text-xs font-semibold text-soft-muted">Consultando seus itens em <strong>${escaparHtml(cegSelecionada.nome)}</strong>...</div>`;
@@ -542,12 +587,25 @@ const VendasPublico = (() => {
     }
   }
 
-  function selecionarItemModal(rowIndex) {
-    const encontrado = itensEncontrados.find(x => Number(x.rowIndex) === Number(rowIndex));
-    if (!encontrado) return;
+  function alternarItemModal(rowIndex, itemTexto) {
     SoundFX.play("click");
-    itemSelecionado = encontrado;
     esconderAlertaErro();
+    const r = Number(rowIndex);
+    const it = String(itemTexto || "").trim();
+    const key = `${r}::${it}`;
+    const idx = itensSelecionados.findIndex(x => x.key === key);
+
+    if (idx !== -1) {
+      itensSelecionados.splice(idx, 1);
+    } else {
+      itensSelecionados.push({ key, rowIndex: r, item: it });
+    }
+    renderizarListaItensModal();
+  }
+
+  function limparItensSelecionadosModal() {
+    SoundFX.play("click");
+    itensSelecionados = [];
     renderizarListaItensModal();
   }
 
@@ -561,33 +619,79 @@ const VendasPublico = (() => {
     }
 
     if (itensEncontrados.length === 0) {
-      box.innerHTML = `<div class="py-4 px-3 text-center text-xs text-soft-faint">Selecione a CEG e clique em <strong>Carregar meus itens</strong> para escolher o item real da planilha.</div>`;
+      box.innerHTML = `<div class="py-4 px-3 text-center text-xs text-soft-faint">Selecione a CEG e clique em <strong>Carregar meus itens</strong> para escolher um ou mais itens desta CEG.</div>`;
       return;
     }
 
-    box.innerHTML = `
-      <div class="space-y-2">
-        ${itensEncontrados.map(it => {
-          const ativo = itemSelecionado && Number(itemSelecionado.rowIndex) === Number(it.rowIndex);
-          return `
-            <button
-              type="button"
-              onclick="VendasPublico.selecionarItemModal(${Number(it.rowIndex)})"
-              class="w-full text-left px-3.5 py-2.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${
-                ativo
-                  ? "bg-soft-pink-soft border-soft-pink ring-2 ring-soft-pink-pastel/60"
-                  : "bg-soft-bg hover:bg-white border-soft-border hover:border-soft-pink-border"
-              }">
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-soft-ink break-words">${escaparHtml(it.item)}</p>
-                <p class="text-[10px] text-soft-faint font-semibold mt-0.5">Registro na linha #${Number(it.rowIndex)} da planilha</p>
-              </div>
-              <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] font-bold shrink-0 ${
-                ativo ? "bg-soft-pink text-white border-soft-pink" : "bg-white border-soft-border text-transparent"
-              }">✓</span>
-            </button>`;
-        }).join("")}
-      </div>`;
+    const selecionadosKeys = new Set(itensSelecionados.map(x => x.key));
+
+    const resumoHtml = itensSelecionados.length > 0 ? `
+      <div class="mb-2.5 bg-soft-pink-soft/80 border border-soft-pink-border rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2">
+        <p class="text-[11px] text-soft-ink leading-snug">
+          <strong class="text-soft-pink-deep">${itensSelecionados.length} ${itensSelecionados.length === 1 ? "item selecionado" : "itens selecionados"}:</strong>
+          ${escaparHtml(itensSelecionados.map(x => x.item).join(", "))}
+        </p>
+        <button type="button" onclick="VendasPublico.limparItensSelecionadosModal()" class="text-[10px] font-bold text-soft-pink-deep underline shrink-0 cursor-pointer">Limpar</button>
+      </div>` : ``;
+
+    const gruposHtml = itensEncontrados.map(linha => {
+      const tokens = extrairTokensItens(linha.item);
+      const ehListaMultipla = tokens.length > 1;
+
+      if (ehListaMultipla) {
+        return `
+          <div class="bg-soft-bg/75 border border-soft-border rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-soft-faint">Linha #${Number(linha.rowIndex)} da planilha • toque para selecionar</p>
+              <span class="text-[10px] font-semibold text-soft-muted">${tokens.length} itens</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${tokens.map(tok => {
+                const key = `${Number(linha.rowIndex)}::${tok}`;
+                const ativo = selecionadosKeys.has(key);
+                const tokEsc = tok.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                return `
+                  <button
+                    type="button"
+                    onclick="VendasPublico.alternarItemModal(${Number(linha.rowIndex)}, '${tokEsc}')"
+                    class="px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer inline-flex items-center gap-1 ${
+                      ativo
+                        ? "bg-soft-pink text-white border-soft-pink shadow-soft-btn"
+                        : "bg-white hover:bg-soft-pink-soft text-soft-ink border-soft-border hover:border-soft-pink-border"
+                    }">
+                    <span>${escaparHtml(tok)}</span>
+                    ${ativo ? `<span class="text-[10px]">✓</span>` : ``}
+                  </button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }
+
+      const tokUnico = tokens[0] || linha.item;
+      const key = `${Number(linha.rowIndex)}::${tokUnico}`;
+      const ativo = selecionadosKeys.has(key);
+      const tokEsc = String(tokUnico).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+      return `
+        <button
+          type="button"
+          onclick="VendasPublico.alternarItemModal(${Number(linha.rowIndex)}, '${tokEsc}')"
+          class="w-full text-left px-3.5 py-2.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${
+            ativo
+              ? "bg-soft-pink-soft border-soft-pink ring-2 ring-soft-pink-pastel/60"
+              : "bg-soft-bg hover:bg-white border-soft-border hover:border-soft-pink-border"
+          }">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-soft-ink break-words">${escaparHtml(tokUnico)}</p>
+            <p class="text-[10px] text-soft-faint font-semibold mt-0.5">Registro na linha #${Number(linha.rowIndex)} da planilha</p>
+          </div>
+          <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] font-bold shrink-0 ${
+            ativo ? "bg-soft-pink text-white border-soft-pink" : "bg-white border-soft-border text-transparent"
+          }">✓</span>
+        </button>`;
+    }).join("");
+
+    box.innerHTML = `${resumoHtml}<div class="space-y-2">${gruposHtml}</div>`;
   }
 
   function mostrarAlertaErro(msg, requerAdmin = false) {
@@ -624,13 +728,13 @@ const VendasPublico = (() => {
 
     if (!cegSelecionada) {
       SoundFX.play("error");
-      mostrarAlertaErro("Selecione a CEG correspondente ao item.");
+      mostrarAlertaErro("Selecione a CEG correspondente aos itens.");
       return;
     }
 
-    if (!itemSelecionado) {
+    if (itensSelecionados.length === 0) {
       SoundFX.play("error");
-      mostrarAlertaErro("Carregue e selecione um item real da planilha antes de enviar.");
+      mostrarAlertaErro("Carregue e selecione pelo menos um item real da planilha antes de enviar.");
       return;
     }
 
@@ -641,6 +745,7 @@ const VendasPublico = (() => {
     }
 
     try {
+      const payloadItens = itensSelecionados.map(x => ({ rowIndex: x.rowIndex, item: x.item }));
       const resp = await fetch(API_URL_INTER, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -650,8 +755,9 @@ const VendasPublico = (() => {
           joinerWhatsapp,
           cegTipo: cegSelecionada.tipo,
           cegNome: cegSelecionada.nome,
-          rowIndex: itemSelecionado.rowIndex,
-          item: itemSelecionado.item,
+          itens: payloadItens,
+          rowIndex: payloadItens[0].rowIndex,
+          item: payloadItens.map(x => x.item).join(", "),
           requestId: requestIdAtual
         })
       });
@@ -681,8 +787,8 @@ const VendasPublico = (() => {
         resu.innerHTML = `
           <p><strong class="text-soft-ink">Anunciante:</strong> ${escaparHtml(joinerNome)}</p>
           <p><strong class="text-soft-ink">CEG:</strong> ${escaparHtml(res.cegNome || cegSelecionada.nome)}</p>
-          <p><strong class="text-soft-ink">Item:</strong> ${escaparHtml(res.item || itemSelecionado.item)}</p>
-          <p><strong class="text-soft-mint-deep">Pagamento:</strong> Confirmado como quitado na planilha</p>`;
+          <p><strong class="text-soft-ink">Itens do lote:</strong> ${escaparHtml(res.item || payloadItens.map(x => x.item).join(", "))}</p>
+          <p><strong class="text-soft-mint-deep">Pagamento:</strong> Todos os itens confirmados como quitados na planilha</p>`;
       }
       if (boxSuc) boxSuc.classList.remove("hidden");
       mostrarToast("Solicitação enviada para aprovação da Staff!", "sucesso");
@@ -713,7 +819,8 @@ const VendasPublico = (() => {
     atualizarBuscaCegModal,
     selecionarCegModal,
     buscarItensNaPlanilha,
-    selecionarItemModal,
+    alternarItemModal,
+    limparItensSelecionadosModal,
     formatarWhatsappInput,
     enviarFormularioAnuncio
   };
