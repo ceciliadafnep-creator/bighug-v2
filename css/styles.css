@@ -839,3 +839,27 @@ body {
   border-radius: 9999px;
   white-space: nowrap;
 }
+
+/* ==========================================
+   CARD EM DESTAQUE: ITENS À VENDA
+   ========================================== */
+.featured-vendas-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .featured-vendas-card:hover {
+    transform: translateY(-4px) scale(1.008);
+    box-shadow: 0 12px 26px -10px rgba(158, 122, 232, 0.32);
+  }
+}
+
+.featured-vendas-card:active {
+  transform: scale(0.985);
+  transition-duration: 0.1s;
+}
