@@ -887,3 +887,31 @@ body {
 .vendas-price-pill {
   backdrop-filter: blur(6px);
 }
+
+/* Etapa 3: Blocos de acompanhamento de envio */
+.envio-track-box {
+  border-width: 1px;
+  border-style: solid;
+}
+.envio-track-solicitado {
+  background-color: #fff8e1;
+  border-color: #f3c259;
+}
+.envio-track-aguardando {
+  background-color: #eef6fc;
+  border-color: #cfe2f3;
+}
+.envio-track-enviado {
+  background-color: #eef7f1;
+  border-color: #79a88d;
+}
+.envio-copy-btn {
+  background-color: #ffffff;
+  color: #2f6f4e;
+  border: 1px solid #79a88d;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.envio-copy-btn:hover {
+  background-color: #79a88d;
+  color: #ffffff;
+}
