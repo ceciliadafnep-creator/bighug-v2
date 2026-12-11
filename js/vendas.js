@@ -288,17 +288,17 @@ const VendasPublico = (() => {
 
       return `
         <article class="vendas-card ceg-card-enter bg-white rounded-[26px] border border-soft-border shadow-card overflow-hidden flex flex-col" style="--delay: ${atraso}ms;">
-          <div class="relative aspect-[4/3] w-full bg-soft-bg overflow-hidden group">
+         <div class="relative aspect-[2/3] w-full bg-soft-bg/80 p-2.5 overflow-hidden group flex items-center justify-center">
             <button
               type="button"
               onclick="VendasPublico.abrirFotoCard('${abaAtual}', ${idx}, this.querySelector('img'))"
               aria-label="Ampliar foto do item"
-              class="w-full h-full block cursor-zoom-in">
+              class="w-full h-full flex items-center justify-center cursor-zoom-in">
               <img
                 src="${escaparHtml(anuncio.fotoUrl)}"
                 alt="${escaparHtml(subtitulo || anuncio.cegNome)}"
                 loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-xs transition-transform duration-500 group-hover:scale-[1.03]">
             </button>
             <div class="absolute top-3 left-3 flex items-center gap-1.5 pointer-events-none">
               ${badgeCategoria}
