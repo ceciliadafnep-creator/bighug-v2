@@ -75,7 +75,7 @@
   <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-6 z-[95] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
   <!-- ========================================================= -->
-  <!-- BARRA SUPERIOR: MARCA + CONTROLE DE SOM                   -->
+  <!-- BARRA SUPERIOR: MARCA + ASSINATURA OFICIAL (X)            -->
   <!-- ========================================================= -->
   <nav class="anim-nav sticky top-0 z-30 bg-soft-bg/85 backdrop-blur-md border-b border-soft-border/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2.5">
@@ -100,17 +100,19 @@
       </button>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          id="btnToggleSom"
+        <a
+          href="https://x.com/fbcrisimhere"
+          target="_blank"
+          rel="noopener noreferrer"
           data-ripple
-          onclick="SoundFX.toggle()"
-          aria-label="Ativar ou desativar sons de interação"
-          title="Sons de interação"
-          class="btn-interactive inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border border-soft-border bg-white hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep cursor-pointer">
-          <span id="iconToggleSom" class="inline-flex"></span>
-          <span id="labelToggleSom" class="hidden sm:inline">Sons</span>
-        </button>
+          onclick="SoundFX.play('click')"
+          class="btn-interactive group inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs bg-soft-pink-soft/80 hover:bg-soft-pink-soft border border-soft-pink-border hover:border-soft-pink px-2.5 sm:px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-soft-pink-deep icon-nudge shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span class="hidden min-[400px]:inline font-semibold text-soft-muted">Criado por</span>
+          <strong class="font-extrabold text-soft-pink-deep">@fbcrisimhere</strong>
+        </a>
       </div>
     </div>
   </nav>
@@ -1115,8 +1117,8 @@
     </main>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- RODAPÉ COM ASSINATURA OFICIAL (X) + ACESSO ADMIN DISCRETO -->
+ <!-- ========================================================= -->
+  <!-- RODAPÉ COM ACESSO ADMIN DISCRETO + CONTROLE DE SOM        -->
   <!-- ========================================================= -->
   <footer class="mt-auto border-t border-soft-border/70 bg-white/60 backdrop-blur-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-soft-muted">
@@ -1130,22 +1132,20 @@
         </button>
       </div>
 
-      <a
-        href="https://x.com/fbcrisimhere"
-        target="_blank"
-        rel="noopener noreferrer"
+      <button
+        type="button"
+        id="btnToggleSom"
         data-ripple
-        onclick="SoundFX.play('click')"
-        class="btn-interactive group inline-flex items-center gap-2 bg-soft-pink-soft/80 hover:bg-soft-pink-soft border border-soft-pink-border hover:border-soft-pink px-3.5 py-1.5 rounded-full transition-colors">
-        <svg class="w-3.5 h-3.5 text-soft-pink-deep icon-nudge shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-        </svg>
-        <span class="font-semibold text-soft-muted">Criado por</span>
-        <strong class="font-extrabold text-soft-pink-deep">@fbcrisimhere</strong>
-      </a>
+        onclick="SoundFX.toggle()"
+        aria-label="Ativar ou desativar sons de interação"
+        title="Sons de interação"
+        class="btn-interactive inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border border-soft-border bg-white hover:bg-soft-pink-soft text-soft-muted hover:text-soft-pink-deep cursor-pointer shrink-0">
+        <span id="iconToggleSom" class="inline-flex"></span>
+        <span id="labelToggleSom">Sons</span>
+      </button>
     </div>
   </footer>
-
+  
   <!-- ========================================================= -->
   <!-- MODAL 1: INFORMAÇÕES DE PAGAMENTO & COMPROVANTE           -->
   <!-- ========================================================= -->
