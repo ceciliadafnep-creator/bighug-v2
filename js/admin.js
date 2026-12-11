@@ -881,8 +881,8 @@ const AdminPanel = (() => {
 
     listaEl.innerHTML = filtradas.map(s => `
       <div class="bg-white rounded-3xl border border-soft-border p-4 shadow-card flex flex-col gap-3">
-        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-soft-bg border border-soft-divider">
-          <img src="${escaparHtml(s.fotoUrl)}" alt="${escaparHtml(s.cegNome)}" class="w-full h-full object-cover">
+        <<div class="relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-soft-bg border border-soft-divider p-2 flex items-center justify-center">
+          <img src="${escaparHtml(s.fotoUrl)}" alt="${escaparHtml(s.cegNome)}" class="max-w-full max-h-full object-contain rounded-xl">
           <div class="absolute top-2 left-2 flex gap-1.5">
             ${badgeSt(s.status)}
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-soft-ink border border-soft-border">${s.cegTipo === "inter" ? "Inter" : "Nacional"}</span>
