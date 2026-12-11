@@ -10,6 +10,220 @@ let previewComprovanteDataUrl = null;
 let paginaInternaAtual = null;
 let feedbacksPublicosCache = [];
 
+/* ==========================================
+   ETAPA 3: ACOMPANHAMENTO DE ENVIOS (SOMENTE LEITURA)
+   - Timeout independente para nunca travar a consulta principal
+   - Correspondência estrita (bloqueia duplicidade ou divergência)
+   ========================================== */
+const TIMEOUT_ACOMPANHAMENTO_MS = 4500;
+
+function escaparHtmlEnvio(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function normalizarChaveEnvio(str) {
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+async function buscarAcompanhamentoEnvios(handleInput) {
+  if (!API_URL_INTER || !API_URL_INTER.startsWith("https://")) return [];
+  const handleLimpo = String(handleInput || "").trim();
+  if (!handleLimpo) return [];
+
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timerId = controller ? setTimeout(() => controller.abort(), TIMEOUT_ACOMPANHAMENTO_MS) : null;
+
+  try {
+    const res = await fetch(
+      `${API_URL_INTER}?action=acompanhamentoEnvios&user=${encodeURIComponent(handleLimpo)}&t=${Date.now()}`,
+      {
+        method: "GET",
+        redirect: "follow",
+        signal: controller ? controller.signal : undefined
+      }
+    );
+    if (!res.ok) return [];
+    const json = await res.json();
+    return (json && json.sucesso && Array.isArray(json.itens)) ? json.itens : [];
+  } catch (err) {
+    /* Timeout ou falha silenciosa: consulta principal segue normalmente */
+    return [];
+  } finally {
+    if (timerId) clearTimeout(timerId);
+  }
+}
+
+function vincularAcompanhamentoAoItem(cegTipo, cegNome, itemNome, listaAcompanhamento) {
+  if (!Array.isArray(listaAcompanhamento) || listaAcompanhamento.length === 0) return null;
+
+  const tipoAlvo = String(cegTipo || "").toLowerCase() === "inter" ? "inter" : "nacional";
+  const cegAlvo = normalizarChaveEnvio(cegNome);
+  const itemAlvo = normalizarChaveEnvio(itemNome);
+  if (!cegAlvo || !itemAlvo) return null;
+
+  const statusValidos = ["Envio solicitado", "Aguardando envio", "Enviado"];
+
+  const matches = listaAcompanhamento.filter(a => {
+    if (!a || statusValidos.indexOf(String(a.status || "").trim()) === -1) return false;
+    const tipoItem = String(a.cegTipo || "").toLowerCase() === "inter" ? "inter" : "nacional";
+    if (tipoItem !== tipoAlvo) return false;
+    if (normalizarChaveEnvio(a.ceg) !== cegAlvo) return false;
+    if (normalizarChaveEnvio(a.item) !== itemAlvo) return false;
+    return true;
+  });
+
+  /* Correspondência estrita: só exibe se houver exatamente 1 match inequívoco */
+  if (matches.length !== 1) return null;
+  return matches[0];
+}
+
+function aplicarAcompanhamentoNaLista(dadosAgrupados, listaAcompanhamento) {
+  if (!Array.isArray(dadosAgrupados)) return;
+
+  dadosAgrupados.forEach(item => {
+    item.acompanhamentoEnvio = null;
+
+    if (item.tipo === "inter" && Array.isArray(item.subItens) && item.subItens.length > 0) {
+      item.subItens.forEach(sub => {
+        sub.acompanhamentoEnvio = vincularAcompanhamentoAoItem("inter", item.ceg, sub.nomeItem, listaAcompanhamento);
+      });
+      if (item.subItens.length === 1) {
+        item.acompanhamentoEnvio = item.subItens[0].acompanhamentoEnvio;
+      }
+    } else {
+      item.acompanhamentoEnvio = vincularAcompanhamentoAoItem("nacional", item.ceg, item.item, listaAcompanhamento);
+    }
+  });
+}
+
+function copiarCodigoRastreio(codigo, botaoEl) {
+  const texto = String(codigo || "").trim();
+  if (!texto) return;
+
+  const finalizarFeedback = () => {
+    if (typeof SoundFX !== "undefined") SoundFX.play("click");
+    if (typeof mostrarToast === "function") mostrarToast("Código de rastreio copiado!", "sucesso");
+    if (botaoEl) {
+      const original = botaoEl.textContent;
+      botaoEl.textContent = "Copiado!";
+      setTimeout(() => { botaoEl.textContent = original; }, 1600);
+    }
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(finalizarFeedback).catch(() => {});
+  } else {
+    const temp = document.createElement("textarea");
+    temp.value = texto;
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+    try { document.execCommand("copy"); finalizarFeedback(); } catch (e) {}
+    document.body.removeChild(temp);
+  }
+}
+
+function renderizarBlocoAcompanhamentoEnvio(acomp, compacto = false) {
+  if (!acomp || !acomp.status) return "";
+
+  const status = String(acomp.status).trim();
+  const espaco = compacto ? "mt-2 mb-2.5" : "mt-2.5";
+
+  /* ESTADO 1 — Envio solicitado */
+  if (status === "Envio solicitado") {
+    const pos = parseInt(acomp.posicaoFila, 10);
+    const gom = String(acomp.gom || "").trim();
+    const temFila = !isNaN(pos) && pos > 0 && (gom === "Haney" || gom === "Rena");
+
+    return `
+      <div onclick="event.stopPropagation()" class="envio-track-box envio-track-solicitado ${espaco} rounded-2xl px-3.5 py-2.5 text-xs">
+        <div class="flex items-start gap-2">
+          <span class="mt-0.5 shrink-0">${SOFT_ICONS.letter}</span>
+          <div class="min-w-0 space-y-0.5">
+            <p class="font-bold text-soft-yellow-deep leading-snug">Envio solicitado</p>
+            <p class="text-[11px] font-semibold text-soft-ink/85">Aguarde a cotação.</p>
+            ${temFila ? `<p class="text-[11px] font-bold text-soft-yellow-deep">Seu lugar no formulário (${escaparHtmlEnvio(gom)}): ${pos}</p>` : ``}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* ESTADO 2 — Aguardando envio (sem posição na fila) */
+  if (status === "Aguardando envio") {
+    return `
+      <div onclick="event.stopPropagation()" class="envio-track-box envio-track-aguardando ${espaco} rounded-2xl px-3.5 py-2.5 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="shrink-0">${SOFT_ICONS.parcel}</span>
+          <p class="font-bold text-soft-blue-deep leading-snug">Aguardando envio</p>
+        </div>
+      </div>`;
+  }
+
+  /* ESTADO 3 — Enviado */
+  if (status === "Enviado") {
+    const codRaw = String(acomp.codigoRastreio || "").trim();
+    const codLower = codRaw.toLowerCase();
+    const codigoValido = (codRaw && codRaw !== "-" && codLower !== "x" && codLower !== "n/a" && codLower.indexOf("shopee") === -1)
+      ? codRaw
+      : "";
+    const ehShopee = !codigoValido && String(acomp.metodoEnvio || "").toLowerCase().indexOf("shopee") !== -1;
+
+    if (codigoValido) {
+      const codJs = codigoValido.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return `
+        <div onclick="event.stopPropagation()" class="envio-track-box envio-track-enviado ${espaco} rounded-2xl px-3.5 py-2.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2 min-w-0">
+              <span class="mt-0.5 shrink-0">${SOFT_ICONS.truck}</span>
+              <div class="min-w-0 space-y-0.5">
+                <p class="font-bold text-soft-mint-deep leading-snug">Enviado</p>
+                <p class="text-[11px] font-semibold text-soft-ink break-all">
+                  Código de rastreio: <strong class="font-bold text-soft-mint-deep">${escaparHtmlEnvio(codigoValido)}</strong>
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); copiarCodigoRastreio('${codJs}', this)"
+              class="envio-copy-btn shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full cursor-pointer">
+              Copiar
+            </button>
+          </div>
+        </div>`;
+    }
+
+    if (ehShopee) {
+      return `
+        <div onclick="event.stopPropagation()" class="envio-track-box envio-track-enviado ${espaco} rounded-2xl px-3.5 py-2.5 text-xs">
+          <div class="flex items-start gap-2">
+            <span class="mt-0.5 shrink-0">${SOFT_ICONS.truck}</span>
+            <p class="font-bold text-soft-mint-deep leading-snug">Enviado · Método: Shopee (rastreio disponível no aplicativo)</p>
+          </div>
+        </div>`;
+    }
+
+    return `
+      <div onclick="event.stopPropagation()" class="envio-track-box envio-track-enviado ${espaco} rounded-2xl px-3.5 py-2.5 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="shrink-0">${SOFT_ICONS.truck}</span>
+          <p class="font-bold text-soft-mint-deep leading-snug">Enviado</p>
+        </div>
+      </div>`;
+  }
+
+  return "";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const mapaFiltroIcones = {
     todos: SOFT_ICONS.bag,
@@ -397,9 +611,15 @@ async function buscarItens() {
       );
     }
 
-    const resultados = await Promise.all(requisicoes);
+    const promessaAcompanhamento = buscarAcompanhamentoEnvios(input);
+
+    const [resultados, listaAcompanhamento] = await Promise.all([
+      Promise.all(requisicoes),
+      promessaAcompanhamento
+    ]);
     const dadosBrutos = resultados.flat();
     const dados = agruparInternacionais(dadosBrutos);
+    aplicarAcompanhamentoNaLista(dados, listaAcompanhamento);
 
     dados.sort((a, b) => {
       const getPrioridade = (item) => {
@@ -923,16 +1143,20 @@ function renderizarCards(lista, atrasoBase = 0) {
         </span>`;
     }
 
+    const blocoAcompanhamentoCard = (!ehInter || !item.subItens || item.subItens.length <= 1)
+      ? renderizarBlocoAcompanhamentoEnvio(item.acompanhamentoEnvio, false)
+      : "";
+
     let temBannerEnvio = false;
     let bannerEnvioHTML = "";
-    if (item.statusEnvio === "recebido") {
+    if (!blocoAcompanhamentoCard && item.statusEnvio === "recebido") {
       temBannerEnvio = true;
       bannerEnvioHTML = `
         <div class="expand-stagger mb-3 bg-soft-mint-soft/80 border border-soft-mint-border text-soft-mint-deep px-3.5 py-2.5 rounded-2xl text-[11px] font-semibold flex items-start gap-2" style="--stagger-i: 1;">
           <span class="mt-0.5">${SOFT_ICONS.truck}</span>
           <span><strong class="font-bold">Itens enviados!</strong> Confira o código de rastreio na planilha da GOM.</span>
         </div>`;
-    } else if (item.statusEnvio === "solicitado") {
+    } else if (!blocoAcompanhamentoCard && item.statusEnvio === "solicitado") {
       temBannerEnvio = true;
       bannerEnvioHTML = `
         <div class="expand-stagger mb-3 bg-soft-yellow-soft/85 border border-soft-yellow-border text-soft-yellow-deep px-3.5 py-2.5 rounded-2xl text-[11px] font-semibold flex items-start gap-2" style="--stagger-i: 1;">
@@ -957,6 +1181,9 @@ function renderizarCards(lista, atrasoBase = 0) {
       conteudoInternoHTML = `<div class="space-y-2.5">`;
       item.subItens.forEach((sub, idx) => {
         const subIdx = Math.min(offsetParcelas + idx, 6);
+        const blocoSubAcomp = item.subItens.length > 1
+          ? renderizarBlocoAcompanhamentoEnvio(sub.acompanhamentoEnvio, true)
+          : "";
         conteudoInternoHTML += `
           <div class="expand-stagger bg-white border border-soft-border rounded-2xl p-3" style="--stagger-i: ${subIdx};">
             <div class="flex items-center gap-2 mb-2.5">
@@ -964,6 +1191,7 @@ function renderizarCards(lista, atrasoBase = 0) {
               ${SOFT_ICONS.tag}
               <span class="text-xs font-bold text-soft-ink truncate">${sub.nomeItem}</span>
             </div>
+            ${blocoSubAcomp}
             ${montarParcelasGrid(sub.parcelas, subIdx)}
           </div>
         `;
@@ -1010,6 +1238,8 @@ function renderizarCards(lista, atrasoBase = 0) {
               <span class="text-soft-border">•</span>
               <span class="truncate text-soft-ink font-semibold" title="${resumoQtd.descricao}">${resumoQtd.descricao}</span>
             </div>
+
+            ${blocoAcompanhamentoCard}
           </div>
 
           <div class="pt-3 border-t border-soft-divider flex items-center justify-between gap-2">
@@ -1426,3 +1656,72 @@ async function carregarFeedbacksPublicos() {
     container.innerHTML = `<div class="col-span-full p-8 text-center text-xs font-bold text-soft-pink-deep">Não foi possível carregar os feedbacks agora.</div>`;
   }
 }
+
+/* ==========================================
+   TESTES EM MEMÓRIA DA ETAPA 3 (NÃO SÃO DADOS REAIS)
+   ========================================== */
+window.BigHugEnviosPreview = (() => {
+  let backupCache = null;
+
+  function testarMatching() {
+    const mockLista = [
+      { cegTipo: "nacional", ceg: "Bochechinhas do Hannie", item: "46", status: "Envio solicitado", gom: "Haney", posicaoFila: 2, metodoEnvio: "", codigoRastreio: "" },
+      { cegTipo: "nacional", ceg: "Vila sésamo", item: "9", status: "Envio solicitado", gom: "Haney", posicaoFila: 3, metodoEnvio: "", codigoRastreio: "" },
+      { cegTipo: "nacional", ceg: "Vila sésamo", item: "9", status: "Envio solicitado", gom: "Rena", posicaoFila: 1, metodoEnvio: "", codigoRastreio: "" }, // duplicado proposital
+      { cegTipo: "inter", ceg: "This & That POBs", item: "Changbin", status: "Enviado", gom: "Haney", posicaoFila: null, metodoEnvio: "Shopee", codigoRastreio: "" }
+    ];
+
+    const testes = [
+      { nome: "Match único exato", ok: vincularAcompanhamentoAoItem("nacional", "Bochechinhas do Hannie", "46", mockLista)?.posicaoFila === 2 },
+      { nome: "Bloqueio de duplicidade", ok: vincularAcompanhamentoAoItem("nacional", "Vila sésamo", "9", mockLista) === null },
+      { nome: "Bloqueio de tipo divergente (nacional vs inter)", ok: vincularAcompanhamentoAoItem("nacional", "This & That POBs", "Changbin", mockLista) === null },
+      { nome: "Bloqueio de item divergente", ok: vincularAcompanhamentoAoItem("nacional", "Bochechinhas do Hannie", "99", mockLista) === null },
+      { nome: "Estado 2 sem posição na fila", ok: !renderizarBlocoAcompanhamentoEnvio({ status: "Aguardando envio", posicaoFila: 5, gom: "Haney" }).includes("lugar no formulário") },
+      { nome: "Estado 3 Shopee sem código fictício", ok: renderizarBlocoAcompanhamentoEnvio({ status: "Enviado", metodoEnvio: "Shopee", codigoRastreio: "-" }).includes("Método: Shopee (rastreio disponível no aplicativo)") }
+    ];
+
+    console.table(testes);
+    return testes.every(t => t.ok);
+  }
+
+  function simularEstados() {
+    if (!Array.isArray(cacheDados) || cacheDados.length === 0) {
+      console.warn("[SIMULAÇÃO EM MEMÓRIA] Pesquise um @ qualquer primeiro para visualizar os estados nos cards.");
+      return;
+    }
+    if (!backupCache) {
+      backupCache = JSON.parse(JSON.stringify(cacheDados));
+    }
+
+    const demos = [
+      { status: "Envio solicitado", gom: "Haney", posicaoFila: 7, metodoEnvio: "", codigoRastreio: "" },
+      { status: "Envio solicitado", gom: "Rena", posicaoFila: 3, metodoEnvio: "", codigoRastreio: "" },
+      { status: "Aguardando envio", gom: "Haney", posicaoFila: null, metodoEnvio: "", codigoRastreio: "" },
+      { status: "Enviado", gom: "Haney", posicaoFila: null, metodoEnvio: "Correios", codigoRastreio: "AV093454341BR" },
+      { status: "Enviado", gom: "Haney", posicaoFila: null, metodoEnvio: "Shopee", codigoRastreio: "" }
+    ];
+
+    cacheDados.forEach((card, idx) => {
+      const demo = demos[idx % demos.length];
+      if (card.tipo === "inter" && Array.isArray(card.subItens) && card.subItens.length > 0) {
+        card.subItens[0].acompanhamentoEnvio = demo;
+        card.acompanhamentoEnvio = card.subItens.length === 1 ? demo : null;
+      } else {
+        card.acompanhamentoEnvio = demo;
+      }
+    });
+
+    console.warn("[SIMULAÇÃO EM MEMÓRIA] Exibindo estados simulados apenas no navegador (não são dados reais). Use BigHugEnviosPreview.restaurar() para voltar ao normal.");
+    filtrarResultados(filtroAtual, true, 0, true);
+  }
+
+  function restaurar() {
+    if (!backupCache) return;
+    cacheDados = backupCache;
+    backupCache = null;
+    filtrarResultados(filtroAtual, true, 0, true);
+    console.info("Estado original restaurado.");
+  }
+
+  return { testarMatching, simularEstados, restaurar };
+})();
