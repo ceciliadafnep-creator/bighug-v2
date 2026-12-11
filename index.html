@@ -516,19 +516,26 @@
               <div id="repCegGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-72 overflow-y-auto custom-scroll p-1"></div>
             </div>
 
-            <div class="pt-1 space-y-2">
-              <label for="repItens" class="block text-xs font-bold text-soft-ink">Itens que serão repassados *</label>
-              <div class="bg-soft-yellow-soft border border-soft-yellow-border text-soft-yellow-deep rounded-2xl px-3.5 py-2 text-[11px] font-semibold leading-relaxed">
-                <strong>Importante:</strong> escreva o nome ou número dos itens <strong>exatamente como aparece na planilha</strong> (você pode conferir consultando seu @ na tela inicial).
+            <div class="pt-2 border-t border-soft-divider space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="repItens" class="block text-xs font-bold text-soft-ink">Itens que serão repassados *</label>
+                <button
+                  type="button"
+                  onclick="RepassesPublico.carregarItensPlanilha()"
+                  class="text-[11px] font-bold text-soft-blue-deep bg-soft-blue-soft hover:bg-soft-blue-pastel/60 border border-soft-blue-border px-3 py-1 rounded-full cursor-pointer">
+                  Carregar itens da planilha
+                </button>
               </div>
+
+              <div id="repChipsItensBox"></div>
+
               <textarea
                 id="repItens"
                 rows="3"
                 required
-                placeholder="Digite os itens exatamente como estão registrados na planilha..."
+                placeholder="Selecione os itens carregados acima ou digite aqui caso necessário..."
                 class="w-full rounded-2xl border border-soft-border bg-soft-bg focus:bg-white focus:border-soft-pink focus:outline-none px-4 py-2.5 text-sm font-semibold text-soft-ink transition-colors"></textarea>
             </div>
-          </div>
 
           <!-- ETAPA 3: QUEM VAI RECEBER + OBSERVAÇÃO -->
           <div class="ceg-card-enter bg-white rounded-[28px] border border-soft-border shadow-card p-5 sm:p-6 space-y-4" style="--delay: 190ms;">
