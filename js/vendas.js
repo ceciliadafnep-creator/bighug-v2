@@ -271,12 +271,12 @@ const VendasPublico = (() => {
     container.innerHTML = filtrados.map((anuncio, idx) => {
       const ehInter = anuncio.cegTipo === "inter";
       const badgeTipo = ehInter
-        ? `<span class="text-[10px] font-bold text-soft-lilac-deep bg-soft-lilac-soft border border-soft-lilac-border px-2.5 py-0.5 rounded-full">Inter</span>`
-        : `<span class="text-[10px] font-bold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-2.5 py-0.5 rounded-full">Nacional</span>`;
+        ? `<span class="text-[9px] sm:text-[10px] font-bold text-soft-lilac-deep bg-soft-lilac-soft border border-soft-lilac-border px-2 sm:px-2.5 py-0.5 rounded-full shrink-0">Inter</span>`
+        : `<span class="text-[9px] sm:text-[10px] font-bold text-soft-blue-deep bg-soft-blue-soft border border-soft-blue-border px-2 sm:px-2.5 py-0.5 rounded-full shrink-0">Nacional</span>`;
 
       const badgeCategoria = ehSobras
-        ? `<span class="text-[10px] font-bold text-soft-lilac-deep bg-white/90 border border-soft-lilac-border px-2.5 py-0.5 rounded-full shadow-2xs">Sobra BigHug</span>`
-        : `<span class="text-[10px] font-bold text-soft-pink-deep bg-white/90 border border-soft-pink-border px-2.5 py-0.5 rounded-full shadow-2xs">Repasse de Joiner</span>`;
+        ? `<span class="text-[9px] sm:text-[10px] font-bold text-soft-lilac-deep bg-white/90 border border-soft-lilac-border px-2 sm:px-2.5 py-0.5 rounded-full shadow-2xs truncate max-w-full">Sobra BigHug</span>`
+        : `<span class="text-[9px] sm:text-[10px] font-bold text-soft-pink-deep bg-white/90 border border-soft-pink-border px-2 sm:px-2.5 py-0.5 rounded-full shadow-2xs truncate max-w-full">Repasse de Joiner</span>`;
 
       const subtitulo = ehSobras ? (anuncio.descricao || "") : (anuncio.item || "");
       const msgWpp = ehSobras
@@ -287,8 +287,8 @@ const VendasPublico = (() => {
       const atraso = Math.min(idx * 55, 330);
 
       return `
-        <article class="vendas-card ceg-card-enter bg-white rounded-[26px] border border-soft-border shadow-card overflow-hidden flex flex-col" style="--delay: ${atraso}ms;">
-         <div class="relative aspect-[2/3] w-full bg-soft-bg/80 p-2.5 overflow-hidden group flex items-center justify-center">
+        <article class="vendas-card ceg-card-enter bg-white rounded-2xl sm:rounded-[26px] border border-soft-border shadow-card overflow-hidden flex flex-col min-w-0" style="--delay: ${atraso}ms;">
+          <div class="relative aspect-[3/4] sm:aspect-[2/3] w-full bg-soft-bg/80 p-1.5 sm:p-2.5 overflow-hidden group flex items-center justify-center">
             <button
               type="button"
               onclick="VendasPublico.abrirFotoCard('${abaAtual}', ${idx}, this.querySelector('img'))"
@@ -298,48 +298,48 @@ const VendasPublico = (() => {
                 src="${escaparHtml(anuncio.fotoUrl)}"
                 alt="${escaparHtml(subtitulo || anuncio.cegNome)}"
                 loading="lazy"
-                class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-xs transition-transform duration-500 group-hover:scale-[1.03]">
+                class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl sm:rounded-2xl shadow-xs transition-transform duration-500 group-hover:scale-[1.03]">
             </button>
-            <div class="absolute top-3 left-3 flex items-center gap-1.5 pointer-events-none">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 max-w-[calc(100%-1rem)] flex items-center gap-1.5 pointer-events-none">
               ${badgeCategoria}
             </div>
-            <div class="absolute bottom-3 right-3 pointer-events-none">
-              <span class="vendas-price-pill font-display text-base font-semibold text-soft-ink bg-white/95 border border-soft-pink-border px-3.5 py-1 rounded-full shadow-card tabular-nums">
+            <div class="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 max-w-[calc(100%-1rem)] pointer-events-none">
+              <span class="vendas-price-pill inline-block max-w-full truncate font-display text-xs sm:text-base font-semibold text-soft-ink bg-white/95 border border-soft-pink-border px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full shadow-card tabular-nums">
                 ${escaparHtml(anuncio.valor)}
               </span>
             </div>
           </div>
 
-          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
+          <div class="p-2.5 sm:p-5 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3.5 min-w-0">
+            <div class="space-y-1.5 sm:space-y-2 min-w-0">
+              <div class="flex items-center justify-between gap-1 sm:gap-2 flex-wrap">
                 ${badgeTipo}
-                <span class="text-[11px] font-bold text-soft-pink-deep font-display">${escaparHtml(anuncio.valor)}</span>
+                <span class="text-[10px] sm:text-[11px] font-bold text-soft-pink-deep font-display tabular-nums truncate">${escaparHtml(anuncio.valor)}</span>
               </div>
 
-              <div>
-                <p class="text-[10px] font-bold uppercase tracking-wider text-soft-faint">CEG</p>
-                <h3 class="font-display text-base font-semibold text-soft-ink leading-snug line-clamp-2" title="${escaparHtml(anuncio.cegNome)}">
+              <div class="min-w-0">
+                <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-soft-faint">CEG</p>
+                <h3 class="font-display text-[13px] sm:text-base font-semibold text-soft-ink leading-tight sm:leading-snug line-clamp-2 break-words" title="${escaparHtml(anuncio.cegNome)}">
                   ${escaparHtml(anuncio.cegNome)}
                 </h3>
               </div>
 
               ${subtitulo ? `
-                <div class="bg-soft-bg border border-soft-divider rounded-2xl px-3 py-2">
-                  <p class="text-[10px] font-bold uppercase tracking-wider text-soft-faint">${ehSobras ? "Item / Descrição" : "Item"}</p>
-                  <p class="text-xs font-bold text-soft-ink leading-relaxed mt-0.5">${escaparHtml(subtitulo)}</p>
+                <div class="bg-soft-bg border border-soft-divider rounded-xl sm:rounded-2xl px-2 sm:px-3 py-1.5 sm:py-2 min-w-0">
+                  <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-soft-faint">${ehSobras ? "Item / Descrição" : "Item"}</p>
+                  <p class="text-[11px] sm:text-xs font-bold text-soft-ink leading-snug sm:leading-relaxed mt-0.5 break-words">${escaparHtml(subtitulo)}</p>
                 </div>` : ``}
             </div>
 
-            <div class="pt-2 border-t border-soft-divider">
+            <div class="pt-1.5 sm:pt-2 border-t border-soft-divider">
               <a
                 href="${linkWpp}"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-ripple
                 onclick="SoundFX.play('click')"
-                class="btn-interactive btn-sheen w-full inline-flex items-center justify-center gap-2 bg-soft-mint hover:bg-soft-mint-deep text-white font-display font-medium text-sm py-2.5 px-4 rounded-2xl shadow-[0_6px_16px_-6px_rgba(66,186,143,0.5)]">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                class="btn-interactive btn-sheen w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-soft-mint hover:bg-soft-mint-deep text-white font-display font-medium text-[11px] sm:text-sm leading-tight text-center py-2 sm:py-2.5 px-2 sm:px-4 rounded-xl sm:rounded-2xl shadow-[0_6px_16px_-6px_rgba(66,186,143,0.5)]">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none">
                   <path d="M19.5 11.5C19.5 15.4 16.1 18.6 12 18.6C10.8 18.6 9.6 18.3 8.6 17.8L4.5 19L5.6 15.4C4.9 14.3 4.5 12.9 4.5 11.5C4.5 7.6 7.9 4.4 12 4.4C16.1 4.4 19.5 7.6 19.5 11.5Z" fill="#FFFFFF" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
                   <circle cx="9.5" cy="11.5" r="0.9" fill="currentColor"/>
                   <circle cx="12" cy="11.5" r="0.9" fill="currentColor"/>
